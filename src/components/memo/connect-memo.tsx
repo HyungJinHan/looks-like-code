@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useShell } from "@/components/editor/shell-context";
@@ -22,11 +22,21 @@ const known = (): Memo => (isTemplateSite ? {} : { blog: site.url, account: admi
 /** 오른쪽 칸이 있어 본문을 가리지 않는 너비 */
 const ROOMY = "(width >= 80rem)";
 
+const SLOT = "article [data-memo]";
 const findSlots = (): Slot[] =>
-  [...document.querySelectorAll<HTMLElement>("article [data-memo]")].flatMap((element) => {
+  [...document.querySelectorAll<HTMLElement>(SLOT)].flatMap((element) => {
     const field = MEMO_FIELDS.find((name) => name === element.dataset.memo);
     return field ? [{ field, step: element.dataset.step, element }] : [];
   });
+
+const noChanges = () => () => {};
+const firstSlot = () => document.querySelector(SLOT);
+
+/** 다른 글에서 옮겨 오면 처음 그릴 때는 아직 앞의 글이 놓여 있다. 이 글이 놓인 뒤에 첫 칸이 달라졌는지 보고 다시 찾는다 */
+function useSlots() {
+  const first = useSyncExternalStore(noChanges, firstSlot);
+  return useMemo(() => (first ? findSlots() : []), [first]);
+}
 
 /** 코드 상자의 예시를 내 값으로 바꾼다. 무엇이 예시인지는 글의 칸에 적혀 있다 */
 function useFilledCode(slots: Slot[], memo: Memo, account?: string) {
@@ -55,7 +65,7 @@ export default function ConnectMemo() {
   const { t } = useTranslation();
   const { panel, setPanel } = useShell();
   const isDesktop = useIsDesktop();
-  const [slots] = useState(findSlots);
+  const slots = useSlots();
   const [written, setWritten] = useState<Memo>(() => ({ ...loadMemo(), ...readAddress(location.search) }));
   const [isOpen, setIsOpen] = useState(() => matchMedia(ROOMY).matches);
   /** 모두 지우면 칸에 쓰던 것까지 비운다 */
