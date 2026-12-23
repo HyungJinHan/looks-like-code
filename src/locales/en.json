@@ -136,7 +136,6 @@
   "지울 말": "text to strike",
   "~~틀린 설명~~ 맞는 설명": "~~Wrong explanation~~ Right explanation",
   "link url 주소": "link url address",
-  "[MDN 문서](https://developer.mozilla.org)": "[MDN docs](https://developer.mozilla.org)",
   "다른 글로 연결": "Link to another post",
   "내 블로그의 다른 글로 이동합니다": "Goes to another post on your blog",
   "글 제목": "post title",
@@ -233,7 +232,7 @@
   "3계층의 이름은 <span class=\"blank\">네트워크 계층</span>이다.": "Layer 3 is called the <span class=\"blank\">network layer</span>.",
   "각주": "Footnote",
   "글 맨 아래에 설명을 답니다": "Adds a note at the bottom of the post",
-  "이름": "name",
+  "이름": "Name",
   "트리는 `DAG`[^dag]의 한 종류이다.\n\n[^dag]: 방향성이 있고 순환하지 않는 그래프": "A tree is a kind of `DAG`[^dag].\n\n[^dag]: A directed graph with no cycles",
   "기술 아이콘": "Tech icons",
   "skill icon tech stack 스택": "skill icon tech stack",
@@ -983,5 +982,12 @@
   "파비콘": "Favicon",
   "제목, 공유 그림, 파비콘, 화면 언어, 댓글, 조회수, 광고를 글 관리에서 바꿔요. 켠 것만 바깥 사이트를 불러요. 적용한 뒤에도 되돌릴 수 있어요.": "Change the title, share image, favicon, interface languages, comments, view counts and ads in the post manager. Only what you turn on calls outside sites. You can go back even after applying.",
   "블로그 주소": "Blog address",
-  "블로그 주소와 저장소 이름은 GitHub에서 저절로 읽어요. 파일에 적지 않아도 돼요.": "The blog reads its address and repository name from GitHub. You do not have to write them in a file."
+  "블로그 주소와 저장소 이름은 GitHub에서 저절로 읽어요. 파일에 적지 않아도 돼요.": "The blog reads its address and repository name from GitHub. You do not have to write them in a file.",
+  "새 창에서 열기": "Open in a new window",
+  "비워 두면 주소가 그대로 보입니다": "Leave empty to show the address itself",
+  "켜면 읽던 글을 그대로 두고 새 창을 엽니다": "Keeps the post open and opens a new window",
+  "다른 사이트의 주소라서 켜 두었습니다": "Turned on because this is another site",
+  "내 블로그의 주소라서 꺼 두었습니다": "Turned off because this is your own blog",
+  "이름과 주소, 새 창에서 열지를 정합니다": "Set the name, the address and whether to open a new window",
+  "[MDN 문서](https://developer.mozilla.org){: target=\"_blank\" }": "[MDN docs](https://developer.mozilla.org){: target=\"_blank\" }"
 }
