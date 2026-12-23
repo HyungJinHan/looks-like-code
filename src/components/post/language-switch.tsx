@@ -15,7 +15,7 @@ export function LanguageSwitch({ current, urls }: LanguageSwitchProps) {
     // 처음 그릴 때의 language 는 아직 기본 언어다. 고른 언어는 html 에 먼저 적혀 있다
     const chosen = document.documentElement.dataset.language as Language;
     const url = urls[chosen];
-    if (chosen !== current && url) router.replace(url, { scroll: false });
+    if (chosen !== current && url) router.replace(url + location.search, { scroll: false });
   }, [language, current, urls, router]);
   return null;
 }
