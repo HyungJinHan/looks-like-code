@@ -98,8 +98,8 @@ export async function findProblems({ post, about, photos }: Plan, original: Mana
   return findBroken(document, `/posts/${encodeURIComponent(document.slug)}/`, document.image?.path);
 }
 
-/** 글이 블로그에서 사라지면 열리지 않게 되는 링크가 있는 글 */
-export function findLinking(file: string, posts: ManagedPost[]) {
-  const slug = parseFileName(file)?.slug;
-  return posts.filter((post) => slug && post.file !== file && post.status === "published" && post.links.includes(slug));
+/** 글들이 블로그에서 사라지면 열리지 않게 되는 링크가 있는 글 */
+export function findLinking(files: string[], posts: ManagedPost[]) {
+  const slugs = files.flatMap((file) => parseFileName(file)?.slug ?? []);
+  return posts.filter((post) => !files.includes(post.file) && post.status === "published" && slugs.some((slug) => post.links.includes(slug)));
 }

@@ -13,10 +13,11 @@ export type Draft = {
 };
 
 /** 다음에 발행할 때 지울 글. 고치던 내용은 그대로 두어 되돌리면 이어서 쓴다 */
-export type Removal = { id: string; /** 지우기로 했을 때의 지문 */ sha: string; savedAt: number };
+export type Removal = { id: string; /** 지우기로 했을 때의 지문 */ sha: string; savedAt: number; /** 예시 글을 한 번에 지운 것. 발행할 때도 함께 올린다 */ isSample?: boolean };
 
 /** 정보 화면은 하나뿐이다. 사진도 이 이름으로 묶는다 */
 export const ABOUT_ID = "about";
+export const SAMPLES_ID = "samples";
 export type AboutDraft = { id: string; /** 고치기 시작한 파일의 지문 */ sha?: string; savedAt: number; document: AboutDocument };
 
 const NEW = "new-";

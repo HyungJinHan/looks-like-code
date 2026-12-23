@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
 import type { Blank } from "@/lib/admin/blanks";
-import type { Change } from "@/lib/admin/changes";
+import { savedFiles, type Change } from "@/lib/admin/changes";
 import { findLinking } from "@/lib/admin/check";
 import type { ManagedPost } from "@/lib/admin/posts";
 import { editPath } from "@/lib/admin/route";
@@ -25,7 +25,7 @@ export function StaleNotice({ change, onAccept, onUndo }: { change: Change; onAc
       <p className="mt-1">{t("달라진 부분을 확인하고 어떻게 할지 골라 주세요.")}</p>
       <div className="mt-2.5 flex gap-2">
         <button type="button" onClick={onAccept} className={SMALL}>
-          {change.kind === "delete" ? t("그래도 삭제") : change.kind === "about" ? t("내 것으로 덮어쓰기") : t("내 글로 덮어쓰기")}
+          {change.kind === "delete" || change.kind === "samples" ? t("그래도 삭제") : change.kind === "about" ? t("내 것으로 덮어쓰기") : t("내 글로 덮어쓰기")}
         </button>
         <button type="button" onClick={onUndo} className={SMALL}>
           {t("되돌리기")}
@@ -60,8 +60,8 @@ export const PrivateNotice = ({ isLeaving, disabled, onMakePublic }: PrivateNoti
 export function LinkNotice({ change, posts }: { change: Change; posts: ManagedPost[] }) {
   const { t } = useTranslation();
   if (change.kind === "about") return null;
-  const leaves = change.post?.status === "published" && (change.kind === "delete" || !change.draft?.document.published);
-  const linking = leaves ? findLinking(change.id, posts) : [];
+  const leaves = change.kind === "samples" || (change.post?.status === "published" && (change.kind === "delete" || !change.draft.document.published));
+  const linking = leaves ? findLinking(savedFiles(change).map(({ path }) => path), posts) : [];
   if (!linking.length) return null;
   return (
     <Notice color="border-syntax-number/60">

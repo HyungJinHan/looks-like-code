@@ -48,7 +48,7 @@ export function usePlan({ change, posts, token, refresh, onExpire }: Options) {
   }, [token, refresh, attempt, fail]);
 
   // 목록은 그릴 때마다 새로 만들어진다. 내용이 바뀌었을 때만 다시 확인한다
-  const key = change && JSON.stringify([change.id, change.kind, savedFiles(change), change.kind === "delete" || change.draft.savedAt]);
+  const key = change && JSON.stringify([change.id, change.kind, savedFiles(change), change.kind === "delete" || change.kind === "samples" || change.draft.savedAt]);
   useEffect(() => {
     if (!files || !change) return;
     let stale = false;

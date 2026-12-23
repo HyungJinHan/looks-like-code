@@ -104,10 +104,11 @@ function publishDate(original: PostDocument | null, next: PostDocument, now: str
 
 /** 바뀐 것 하나를 올리면 저장소가 어떻게 달라지는지 정한다. 아직 아무것도 올리지 않는다 */
 export async function makePlan(change: Change, repository: Repository, token: string): Promise<Plan> {
-  if (change.kind === "delete") {
-    const { file, sha } = change.post;
-    const translations = repository.files.filter(({ path }) => isTranslationOf(path, file));
-    const removed = [{ path: file, sha }, ...translations];
+  if (change.kind === "delete" || change.kind === "samples") {
+    const originals = savedFiles(change);
+    const translationsOf = (file: string) => repository.files.filter(({ path }) => isTranslationOf(path, file));
+    const translations = originals.flatMap(({ path }) => translationsOf(path));
+    const removed = originals.flatMap((file) => [file, ...translationsOf(file.path)]);
     return {
       texts: await Promise.all(removed.map(async ({ path, sha }) => ({ path, before: await readFile(token, sha), after: "" }))),
       photos: [],

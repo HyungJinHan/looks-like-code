@@ -5,7 +5,7 @@ import type { Confirm } from "../confirm-dialog";
 
 /** 되돌리면 사라지는 내용이 있을 때만 묻는다 */
 export function toUndo(change: Change): Confirm | null {
-  if (change.kind === "delete") return null;
+  if (change.kind === "delete" || change.kind === "samples") return null;
   const run = () => discardDraft(change.id);
   if (change.kind === "about") {
     return {

@@ -28,6 +28,7 @@
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
     "test": "vitest run",
+    "samples": "tsx scripts/samples.ts",
     "release:notes": "tsx scripts/release-notes.ts"
   },
   "dependencies": {

@@ -10,6 +10,7 @@ const KIND = {
   new: { label: "새 글", color: "text-code" },
   edit: { label: "수정", color: "text-syntax-number" },
   about: { label: "수정", color: "text-syntax-number" },
+  samples: { label: "삭제", color: "text-hash" },
   delete: { label: "삭제", color: "text-hash" },
 };
 
@@ -39,7 +40,7 @@ export const ChangeList = ({ changes, current, onUndo }: ChangeListProps) => {
                 href={changesPath(change.id)}
                 title={change.title}
                 aria-current={isCurrent ? "true" : undefined}
-                className={cn("flex-1 truncate after:absolute after:inset-0", change.kind === "delete" && "line-through")}
+                className={cn("flex-1 truncate after:absolute after:inset-0", (change.kind === "delete" || change.kind === "samples") && "line-through")}
               >
                 {change.title}
               </a>

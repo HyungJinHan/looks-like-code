@@ -1,4 +1,5 @@
 import { t } from "@/lib/i18n";
+import type { Change } from "./changes";
 import { draftStore, ABOUT_ID, aboutStore, removalStore } from "./drafts";
 import { photoStore } from "./photos/store";
 import type { Row } from "./rows";
@@ -8,6 +9,12 @@ export function discardDraft(id: string) {
   if (id === ABOUT_ID) aboutStore.remove(id);
   else draftStore.remove(id);
   photoStore.removeOf(id).catch(() => {});
+}
+
+/** 지우기로 한 글을 목록에 되돌린다 */
+export function restore(change: Change) {
+  if (change.kind === "delete") removalStore.remove(change.id);
+  if (change.kind === "samples") for (const { id } of change.removals) removalStore.remove(id);
 }
 
 /** 글을 지울 때 묻는 말과 할 일. GitHub 에 있는 글은 다음에 발행할 때 지운다 */

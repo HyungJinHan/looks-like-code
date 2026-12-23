@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ConnectionError } from "@/lib/admin/auth";
-import { isPrivate, savedFiles, type Change } from "@/lib/admin/changes";
+import { isPrivate, removedFiles, savedFiles, type Change } from "@/lib/admin/changes";
 import { cleanUp } from "@/lib/admin/clean-up";
 import { DeployError, followDeploy, type DeployStep } from "@/lib/admin/deploy";
 import { commit, contentSha, RequestError, TokenRejectedError, type RepoFile } from "@/lib/admin/github";
@@ -75,7 +75,7 @@ export function usePublish({ posts, token, renew, refresh, onContent, onExpire }
       const blob = (await Promise.all(texts.map(({ after }) => contentSha(after)))).join(" ");
       const next = post ? readPost({ path: post.file, sha: blob }, texts[0].after) : null;
       onContent(({ posts }) =>
-        change.kind === "about" ? { aboutSha: blob } : { posts: replacePost(posts, savedFiles(change)[0]?.path ?? change.id, next) },
+        change.kind === "about" ? { aboutSha: blob } : { posts: change.kind === "samples" ? posts.filter(({ file }) => !removedFiles(change).includes(file)) : replacePost(posts, savedFiles(change)[0]?.path ?? change.id, next) },
       );
       await cleanUp(change, plan, blob);
       // 바로 앞에서 본 글이 브라우저에 남아 있어도 새 글이 보이게 한다

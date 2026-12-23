@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { ConnectionError } from "./auth";
 import { findBlanks } from "./blanks";
-import { defaultMessage, isPrivate, toChanges, toAboutChange } from "./changes";
+import { defaultMessage, isPrivate, removedFiles, toChanges, toAboutChange } from "./changes";
+import { findLinking } from "./check";
 import { followDeploy } from "./deploy";
 import { diffLines } from "./diff";
 import { BLANK, toDocument, type PostDocument } from "./document";
@@ -293,4 +294,24 @@ test("글을 지우거나 주소를 바꾸면 번역도 따라간다", async () 
 
   const [same] = toChanges([post()], [draft(FILE, { ...read(), title: "새 제목" }, "old")], []);
   expect((await makePlan(same, repository, "t")).files.map(({ path }) => path)).toEqual([FILE]);
+});
+
+test("예시 글은 하나로 묶어 번역까지 함께 지운다", async () => {
+  vi.stubGlobal("fetch", async () => new Response("글"));
+  const other = "_posts/cs/2024-07-23-graph.md";
+  const translation = FILE.replace(".md", ".en.md");
+  const files = [{ path: FILE, sha: "old" }, { path: translation, sha: "en" }, { path: other, sha: "g" }];
+  const posts = [post(), post({ file: other, sha: "g" }), post({ file: "_posts/mine.md", links: ["graph"] })];
+  const removals = [{ id: FILE, sha: "old", savedAt: 1, isSample: true }, { id: other, sha: "g", savedAt: 2, isSample: true }, { id: "_posts/gone.md", sha: "x", savedAt: 3, isSample: true }];
+  const changes = toChanges(posts, [], removals);
+  expect(changes).toMatchObject([{ kind: "samples", title: "예시 글 2개", isStale: false }]);
+  expect(defaultMessage(changes[0])).toBe("예시 글 2개 삭제");
+  expect(removedFiles(changes[0])).toEqual([FILE, other]);
+  expect(findLinking([FILE, other], posts)).toEqual([posts[2]]);
+
+  const plan = await makePlan(changes[0], { files, posts, photos: new Map() }, "t");
+  expect(plan.files).toEqual([FILE, translation, other].map((path) => ({ path, content: null })));
+  expect(() => assertFresh(changes[0], plan, files)).not.toThrow();
+  expect(() => assertFresh(changes[0], plan, files.map((file) => ({ ...file, sha: `${file.sha}2` })))).toThrow(ConflictError);
+  expect(toChanges([{ ...posts[0], sha: "new" }], [], removals)[0].isStale).toBe(true);
 });

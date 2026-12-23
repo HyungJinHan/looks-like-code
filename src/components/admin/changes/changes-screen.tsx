@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { usePlan } from "@/hooks/use-plan";
 import type { usePublish } from "@/hooks/use-publish";
 import type { Change } from "@/lib/admin/changes";
-import { removalStore } from "@/lib/admin/drafts";
+import { restore } from "@/lib/admin/discard";
 import type { RepoFile } from "@/lib/admin/github";
 import type { ManagedPost } from "@/lib/admin/posts";
 import { accept, makePublic } from "@/lib/admin/settle";
@@ -46,7 +46,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
   const undo = (target: Change) => {
     const question = toUndo(target);
     if (question) setConfirm(question);
-    else removalStore.remove(target.id);
+    else restore(target);
   };
 
   const steps = <PublishSteps publishing={publishing} action={actionOf(change)} />;
