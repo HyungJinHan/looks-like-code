@@ -15,6 +15,9 @@ tags: [글 관리, 설정]
 - **GitHub 계정과 [Cloudflare](https://dash.cloudflare.com) 계정**. 둘 다 무료입니다.
 - **인터넷에서 열리는 내 블로그**. 아직 없다면 [내 블로그로 바꾸기]({{site.url}}/posts/getting-started/)를 먼저 합니다.
 
+> 내 도메인을 쓸 생각이면 [도메인부터 연결]({{site.url}}/posts/domain-and-features/)합니다. 아래에서 블로그 주소를 두 번 적는데, 나중에 주소를 바꾸면 다시 적어야 합니다.
+{: .prompt-info }
+
 따라 하면서 아래 값이 하나씩 생깁니다. 메모장에 적어 두면 편합니다.
 
 | 값 | 생기는 곳 | 쓰는 곳 |

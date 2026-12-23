@@ -10,29 +10,40 @@ tags: [도메인, 댓글, 광고, 설정]
 
 ## 내 도메인 연결하기
 
-도메인을 산 곳의 DNS 설정에 아래 값을 넣습니다. `example.com`처럼 앞에 아무것도 없는 주소는 A 레코드 네 개를 넣습니다.
+산 도메인이 있을 때만 합니다. 없으면 `https://내아이디.github.io`를 그대로 쓰면 됩니다.
 
-```text
-A  @  185.199.108.153
-A  @  185.199.109.153
-A  @  185.199.110.153
-A  @  185.199.111.153
-```
+### 1. 도메인 쪽에 적기
 
-`www.example.com`이나 `blog.example.com`처럼 앞에 붙는 주소는 CNAME 레코드 하나를 넣습니다.
+도메인을 산 곳의 **DNS 설정**을 엽니다. Cloudflare에서 관리한다면 도메인을 누르고 **DNS → Records**로 갑니다. 쓸 주소에 맞는 것 하나만 넣습니다.
 
-```text
-CNAME  www  내아이디.github.io
-```
+**`blog.example.com`처럼 앞에 이름이 붙는 주소**는 한 줄을 넣습니다. 저장소 이름이 무엇이든 값은 `내아이디.github.io`입니다.
 
-그다음 순서대로 합니다.
+| 종류 | 이름 | 값 |
+| :-- | :-- | :-- |
+| CNAME | `blog` | `내아이디.github.io` |
 
-1. 저장소의 **Settings → Pages → Custom domain**에 도메인을 적고 **Save**를 누릅니다. 확인되기까지 길면 하루가 걸립니다.
-2. **Enforce HTTPS**를 켭니다.
-3. **Actions → Build and Deploy → Run workflow**를 눌러 다시 배포합니다. 블로그가 새 주소를 읽습니다.
-4. 글 관리를 쓰고 있다면 Cloudflare의 `BLOG`도 새 주소로 바꿉니다.
+**`example.com`처럼 앞에 아무것도 없는 주소**는 네 줄을 넣습니다.
 
-> 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)도 함께 봅니다.
+| 종류 | 이름 | 값 |
+| :-- | :-- | :-- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
+
+### 2. GitHub 쪽에 적기
+
+1. 저장소의 **Settings → Pages → Custom domain**에 쓸 주소를 적고 **Save**를 누릅니다. 앞에 `https://`는 붙이지 않습니다.
+2. **Actions → Build and Deploy → Run workflow**를 눌러 다시 배포합니다. 블로그가 새 주소를 읽습니다.
+3. **Settings → Pages**의 **Enforce HTTPS**를 켭니다. 아직 눌리지 않으면 인증서를 만드는 중이니 나중에 켭니다. 켜지 않아도 블로그는 열리지만, 켜 두면 언제나 안전한 주소(`https`)로 열립니다.
+
+확인되기까지 보통 몇 분, 길면 하루가 걸립니다. 그동안 경고가 나올 수 있습니다.
+
+글 관리를 이미 연결했다면 Cloudflare 로그인 서버의 `BLOG`도 새 주소로 바꿉니다.
+
+> 네 줄의 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)도 함께 봅니다.
 {: .prompt-info }
 
 ## 골라 쓰는 기능 켜기
@@ -60,7 +71,7 @@ CNAME  www  내아이디.github.io
 
 ### 파일로 켜기
 
-글 관리를 연결하지 않았다면 `src/config/blog.json`을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
+글 관리를 연결하지 않았다면 [blog.json]({{site.repo}}/blob/main/src/config/blog.json)을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
 
 ```json
 "comments": {

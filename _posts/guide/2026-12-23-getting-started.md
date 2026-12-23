@@ -7,22 +7,27 @@ tags: [github-pages, 설정]
 pin: true
 ---
 
-처음부터 블로그를 여는 데까지 1~3번만 하면 됩니다. 나머지는 필요할 때 봅니다.
+1~3번만 하면 내 블로그가 열립니다. 내 도메인은 없어도 됩니다. 나머지는 필요할 때 봅니다.
 
 이 글은 예시입니다. 다 읽은 뒤에는 글 관리의 **예시 글 모두 지우기**를 누르거나, `_posts` 폴더 안의 파일을 모두 지우고 내 글을 쓰면 됩니다.
 
 ## 1. 저장소 만들기
 
-[템플릿 저장소](https://github.com/HyungJinHan/looks-like-code)에서 **Use this template → Create a new repository**를 누릅니다. 이름은 `내아이디.github.io`로 짓고 **Public**을 고릅니다. 이 이름이 그대로 블로그 주소가 됩니다.
+[템플릿 저장소](https://github.com/HyungJinHan/looks-like-code)에서 **Use this template → Create a new repository**를 누릅니다. **Public**을 고르고, 이름은 쓸 주소에 맞춰 짓습니다.
 
-> 내 도메인을 연결할 때만 다른 이름을 써도 됩니다. 도메인 없이 이름을 `blog`로 지으면 블로그를 만들지 못하고 멈춥니다.
+| 쓸 주소 | 저장소 이름 |
+| :-- | :-- |
+| 무료 주소 `https://내아이디.github.io` | `내아이디.github.io` |
+| 내 도메인 `https://blog.example.com` | 마음대로 |
+
+> 내 도메인 없이 이름을 `blog`처럼 지으면 블로그를 만들지 못하고 멈춥니다.
 {: .prompt-warning }
 
 ## 2. 인터넷에 올리기
 
-1. 내 저장소의 **Settings → Pages**에서 **Source**를 **GitHub Actions**로 바꿉니다.
+1. 내 저장소의 **Settings → Pages**에서 **Source**를 **GitHub Actions**로 바꿉니다. 내 도메인을 쓴다면 여기서 [도메인을 연결]({{site.url}}/posts/domain-and-features/)하고 돌아옵니다.
 2. 저장소 위쪽의 **Actions**에서 왼쪽의 **Build and Deploy**를 고르고 **Run workflow**를 누릅니다.
-3. 몇 분 뒤 초록색이 되면 `https://내아이디.github.io`를 엽니다.
+3. 몇 분 뒤 초록색이 되면 블로그 주소를 엽니다.
 
 저장소를 만들자마자 실패한 기록이 하나 있을 수 있습니다. 1번을 하기 전에 한 번 돌아간 것이니 그대로 두면 됩니다.
 
