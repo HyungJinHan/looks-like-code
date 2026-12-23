@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@/components/icons";
 import { useCurrentPath } from "@/hooks/use-navigation";
 import { isCurrent } from "@/config/navigation";
+import { isPostPath } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 import { BOTTOM_ITEM, CURRENT } from "./nav-style";
 import { PANEL_BUTTONS, useShell, type Panel } from "./shell-context";
@@ -41,7 +42,7 @@ export function BottomNav() {
       >
         {link("home", t("홈"), "/")}
         {/* 글에서는 탐색기를 왼쪽 위의 버튼으로 연다 */}
-        {pathname.startsWith("/posts/") ? button("outline", t("목차"), "outline") : button("files", t("탐색기"), "drawer")}
+        {isPostPath(pathname) ? button("outline", t("목차"), "outline") : button("files", t("탐색기"), "drawer")}
         {button("search", t("검색"), "search")}
         {link("tag", t("태그"), "/tags/")}
         {button("settings", t("설정"), "settings")}

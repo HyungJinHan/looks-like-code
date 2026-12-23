@@ -5,16 +5,15 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FolderIcon, Icon, MarkdownIcon } from "@/components/icons";
 import { Collapse } from "@/components/ui/collapse";
+import { localize, type Translated } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 
-export type CategoryItem = {
-  type: "folder" | "post";
-  href: string;
-  name: string;
-  count?: number;
-  summary?: string;
-  date: string;
-};
+type Title = Translated<{ title: string; url: string }>;
+
+export type CategoryItem = { date: string } & (
+  | { type: "folder"; href: string; name: string; count: number; /** 최근 글 몇 개 */ latest: Title[] }
+  | { type: "post"; post: Title }
+);
 
 type CategoryGroupProps = { name: string; count: number; items: CategoryItem[] };
 
@@ -44,7 +43,7 @@ export function CategoryGroup({ name, count, items }: CategoryGroupProps) {
       <Collapse open={open}>
         <ul className="grid py-1 sm:grid-cols-2 sm:gap-x-5">
           {items.map((item) => (
-            <li key={item.href} className="min-w-0">
+            <li key={item.type === "post" ? item.post.url : item.href} className="min-w-0">
               <CategoryRow {...item} />
             </li>
           ))}
@@ -54,8 +53,14 @@ export function CategoryGroup({ name, count, items }: CategoryGroupProps) {
   );
 }
 
-function CategoryRow({ type, href, name, count, summary, date }: CategoryItem) {
-  const { t } = useTranslation();
+function CategoryRow(item: CategoryItem) {
+  const { t, i18n } = useTranslation();
+  const titleOf = (post: Title) => localize(post, i18n.language);
+  const { type, date } = item;
+  const { href, name, count, summary } =
+    item.type === "folder"
+      ? { ...item, summary: item.latest.map((post) => titleOf(post).title).join(", ") }
+      : { href: titleOf(item.post).url, name: titleOf(item.post).title };
   return (
     <Link
       href={href}

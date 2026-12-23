@@ -7,6 +7,7 @@ import { isCurrent } from "@/config/navigation";
 import { useCurrentPath, useLoading } from "@/hooks/use-navigation";
 import { useScrollPercent } from "@/hooks/use-scroll";
 import { toggleTerminal, useHasOpenedTerminal, useTerminalHeight } from "@/hooks/use-terminal";
+import { isPostPath } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 
 export function StatusBar({ postCount }: { postCount: number }) {
@@ -43,7 +44,7 @@ export function StatusBar({ postCount }: { postCount: number }) {
       {path && (
         <span className="flex items-center gap-1.5">
           <Icon name="sync" size={12} className="animate-spin" />
-          {path.startsWith("/posts/") ? t("글을 불러오는 중") : t("글 목록을 불러오는 중")}
+          {isPostPath(path) ? t("글을 불러오는 중") : t("글 목록을 불러오는 중")}
         </span>
       )}
       <span className="ml-auto tabular-nums">{percent}%</span>

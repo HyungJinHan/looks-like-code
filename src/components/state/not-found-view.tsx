@@ -8,11 +8,12 @@ import { PANEL_BUTTONS, useShell } from "@/components/editor/shell-context";
 import { Icon, MarkdownIcon } from "@/components/icons";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { lastSegment } from "@/lib/posts/find";
+import { localize, type Translated } from "@/lib/posts/translation";
 import { findSimilar } from "@/lib/search/similar";
 import { Message } from "./message";
 import { NotFoundTerminal } from "./not-found-terminal";
 
-export type Candidate = { name: string; title: string; url: string; category: string };
+export type Candidate = Translated<{ title: string; url: string }> & { name: string; category: string };
 
 /** 404.html 은 어느 주소에서나 같은 파일이므로 주소는 브라우저에서 읽는다 */
 const useAddress = () =>
@@ -23,10 +24,11 @@ const useAddress = () =>
   );
 
 export function NotFoundView({ candidates }: { candidates: Candidate[] }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { setPanel } = useShell();
   const address = useAddress();
-  const similar = address ? findSimilar(candidates, lastSegment(address)) : undefined;
+  const found = address ? findSimilar(candidates, lastSegment(address)) : undefined;
+  const similar = found && localize(found, i18n.language);
   return (
     <EditorPage
       title="404"

@@ -8,11 +8,12 @@ import type { Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
 import { categoryPath } from "@/lib/posts/paths";
 import { slugify } from "@/lib/posts/slug";
+import { originalPath } from "@/lib/posts/translation";
 import { fullTitle } from "./post-title";
 
-/** 조회 수는 블로그 주소와 글 주소로 쌓인다. 둘 중 하나가 바뀌면 처음부터 다시 센다 */
+/** 조회 수는 블로그 주소와 글 주소로 쌓인다. 번역은 원본과 함께 센다. 둘 중 하나가 바뀌면 처음부터 다시 센다 */
 const viewBadge = (post: Post) =>
-  `https://myhits.vercel.app/api/hit/${slugify(site.url)}${encodeURIComponent(slugify(decodeURI(post.url)))}?color=blue&label=${encodeURIComponent("\u00a0VIEW\u00a0")}&size=medium`;
+  `https://myhits.vercel.app/api/hit/${slugify(site.url)}${encodeURIComponent(slugify(decodeURI(originalPath(post.url))))}?color=blue&label=${encodeURIComponent("\u00a0VIEW\u00a0")}&size=medium`;
 
 export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
   const published = formatDate(post.date);

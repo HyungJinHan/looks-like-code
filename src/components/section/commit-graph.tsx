@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
+import { PostLink, PostText } from "@/components/post/translated";
 import { T } from "@/components/ui/t";
 import { buildGraph, type Branch } from "@/lib/archive/graph";
-import type { Post } from "@/lib/posts";
+import { toTexts, type Post } from "@/lib/posts";
 import { categoryColor } from "@/lib/posts/categories";
 import { formatDate, toKstIso } from "@/lib/posts/date";
 
@@ -63,16 +63,17 @@ export function CommitGraph({ posts }: { posts: Post[] }) {
 }
 
 function Commit({ post, lane, isTip }: { post: Post; lane: number; isTip: boolean }) {
-  const { title, url, date, categories } = post;
+  const { date, categories } = post;
+  const texts = toTexts(post);
   const color = categoryColor(categories[0]);
   const day = formatDate(date);
   const label = isTip && <BranchLabel name={categories[0]} color={color} />;
   return (
-    <Link href={url} prefetch={false} className={`${ROW} relative transition-colors hover:bg-hover active:bg-selected lg:pr-2.5`}>
+    <PostLink post={texts} prefetch={false} className={`${ROW} relative transition-colors hover:bg-hover active:bg-selected lg:pr-2.5`}>
       <Dot lane={lane} color={color} />
       <span className="flex min-w-0 flex-1 flex-col lg:flex-row lg:items-center lg:gap-2.5">
         {label && <span className="hidden shrink-0 lg:flex">{label}</span>}
-        <span className="truncate text-[15px] leading-[1.35] text-link lg:text-sm">{title}</span>
+        <span className="truncate text-[15px] leading-[1.35] text-link lg:text-sm"><PostText post={texts} /></span>
         <span className="mt-0.5 flex items-center gap-2 text-xs leading-[18px] text-text-dim lg:hidden">
           <time dateTime={toKstIso(date)}>{day.slice(5)}</time>
           {label || <span className="truncate">{categories.at(-1)}</span>}
@@ -82,7 +83,7 @@ function Commit({ post, lane, isTip }: { post: Post; lane: number; isTip: boolea
       <time dateTime={toKstIso(date)} className="hidden w-[74px] shrink-0 text-right text-xs text-text-dim lg:block">
         {day}
       </time>
-    </Link>
+    </PostLink>
   );
 }
 

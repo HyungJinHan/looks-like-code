@@ -1,4 +1,6 @@
-export type ExplorerPost = { title: string; url: string; date: string; updated: string | null };
+import { localize, type Translated } from "./translation";
+
+export type ExplorerPost = Translated<{ title: string; url: string }> & { date: string; updated: string | null };
 export type ExplorerFolder<T = ExplorerPost> = { name: string; count: number; folders: ExplorerFolder<T>[]; posts: T[] };
 
 /** 카테고리 → 하위 카테고리 → 글. 글은 받은 순서대로 늘어놓는다 */
@@ -22,3 +24,11 @@ function sortFolders<T>({ folders }: ExplorerFolder<T>) {
   folders.sort((a, b) => (a.name < b.name ? -1 : 1));
   folders.forEach(sortFolders);
 }
+
+/** 제목과 주소를 고른 언어의 것으로 바꾼다 */
+export const localizeFolders = (folders: ExplorerFolder[], language: string): ExplorerFolder[] =>
+  folders.map((folder) => ({
+    ...folder,
+    folders: localizeFolders(folder.folders, language),
+    posts: folder.posts.map((post) => localize(post, language)),
+  }));

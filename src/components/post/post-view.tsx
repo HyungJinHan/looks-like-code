@@ -1,0 +1,47 @@
+import { EditorPage } from "@/components/editor/editor-page";
+import { MarkdownIcon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { LANGUAGES } from "@/lib/languages";
+import { renderPlain, renderPost } from "@/lib/markdown";
+import { hasMath } from "@/lib/markdown/math";
+import { extractToc } from "@/lib/markdown/toc";
+import { getPostUrls, type Post } from "@/lib/posts";
+import { categoryPath } from "@/lib/posts/paths";
+import { readingMinutes } from "@/lib/posts/reading-time";
+import { postVersion } from "@/lib/posts/version";
+import { postJsonLd } from "@/lib/seo/metadata";
+import { LanguageSwitch } from "./language-switch";
+import { OutlineSheet } from "./outline-sheet";
+import { PostContent } from "./post-content";
+import { PostFooter } from "./post-footer";
+import { PostHeader } from "./post-header";
+import { PostPanel } from "./post-panel";
+import { Toc } from "./toc";
+
+/** 글 하나. 원본과 번역이 함께 쓴다 */
+export function PostView({ post }: { post: Post }) {
+  const html = renderPost(post.slug, post.language);
+  const urls = getPostUrls(post);
+  const toc = extractToc(html);
+  return (
+    <EditorPage
+      title={post.title}
+      homeTab
+      icon={<MarkdownIcon size={11} />}
+      crumbs={[...post.categories.map((label) => ({ label, href: categoryPath(label) })), { label: post.title }]}
+      aside={toc.length > 0 && <Toc items={toc} />}
+      panel={<PostPanel post={post} />}
+    >
+      {urls && <LanguageSwitch current={post.language} urls={urls} />}
+      <JsonLd data={postJsonLd(post)} />
+      {/* eslint-disable-next-line @next/next/no-css-tags -- 수식이 있는 글 몇 개에서만 받도록 따로 부른다 */}
+      {hasMath(html) && <link rel="stylesheet" href="/katex/katex.min.css" precedence="default" />}
+      <article lang={LANGUAGES[post.language].tag} data-url={post.url} data-version={postVersion(post)}>
+        <PostHeader post={post} minutes={readingMinutes(renderPlain(post.markdown))} />
+        <PostContent html={html} language={post.language} />
+      </article>
+      <PostFooter post={post} />
+      <OutlineSheet items={toc} />
+    </EditorPage>
+  );
+}

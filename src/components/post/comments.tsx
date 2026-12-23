@@ -4,6 +4,8 @@ import Giscus from "@giscus/react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { absoluteUrl, type features } from "@/config/site";
+import { usePathname } from "next/navigation";
+import { isPostPath, originalPath } from "@/lib/posts/translation";
 import { useRootData } from "@/hooks/use-root-data";
 
 const GISCUS_ORIGIN = "https://giscus.app";
@@ -14,6 +16,8 @@ type CommentsProps = { settings: NonNullable<typeof features.comments>; onCount:
 export function Comments({ settings, onCount }: CommentsProps) {
   const { i18n } = useTranslation();
   const theme = useRootData("theme", "dark");
+  const pathname = usePathname();
+  const isTranslation = isPostPath(pathname) && originalPath(pathname) !== pathname;
   const color = useRootData("color", "one");
 
   useEffect(() => {
@@ -29,7 +33,8 @@ export function Comments({ settings, onCount }: CommentsProps) {
   return (
     <Giscus
       {...settings}
-      mapping="pathname"
+      // 번역한 글의 댓글은 원본과 한곳에 모은다. 원본은 giscus 가 주소를 읽는 방식 그대로 이름을 만든다
+      {...(isTranslation ? { mapping: "specific", term: new URL(originalPath(pathname), location.href).pathname.slice(1) } : { mapping: "pathname" })}
       strict="0"
       reactionsEnabled="1"
       emitMetadata="1"

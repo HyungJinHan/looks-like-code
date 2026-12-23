@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { calendarCells, type Calendar, type CalendarDay } from "@/lib/archive/calendar";
+import { localize } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 
 /** 글이 몇 개 없는 해는 거의 비어 보이므로 처음에는 이만큼 쓴 가장 최근 해를 보인다 */
@@ -73,7 +74,7 @@ function Years({ years, legend }: Calendar) {
 type GridProps = { year: string; days: CalendarDay[]; from: number; to: number; weekdays?: boolean };
 
 function Grid({ year, days, from, to, weekdays }: GridProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const cells = calendarCells(year, from, to);
   const written = new Map(days.map((day) => [day.date, day]));
   const left = weekdays ? LEFT : 0;
@@ -113,7 +114,7 @@ function Grid({ year, days, from, to, weekdays }: GridProps) {
             rx={2}
             style={{ fill: post?.color ?? "var(--skeleton)" }}
           >
-            {post && <title>{`${date.replaceAll("-", ".")} · ${post.titles.join(", ")}`}</title>}
+            {post && <title>{`${date.replaceAll("-", ".")} · ${post.titles.map((item) => localize(item, i18n.language).title).join(", ")}`}</title>}
           </rect>
         );
       })}

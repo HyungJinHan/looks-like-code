@@ -42,6 +42,19 @@ image:
 
 글 주소를 그대로 적습니다. [내 블로그로 바꾸기]({{site.url}}/posts/getting-started/)처럼 됩니다.
 
+## 다른 언어로 옮기기
+
+글 옆에 번역 파일을 두면, 방문자가 언어를 바꿨을 때 그 글도 바뀝니다. 이름은 `2026-12-22-writing-posts.en.md`처럼 끝에 언어(`en`, `ja`)를 붙입니다. 번역이 없는 글은 원본 그대로 보입니다.
+
+```yaml
+---
+title: "Writing posts"
+description: "File names, front matter and common syntax"
+---
+```
+
+카테고리, 태그, 날짜는 원본을 따릅니다. 대표 이미지도 적지 않으면 원본의 것을 씁니다. 영어 글의 주소는 `/en/posts/writing-posts/`입니다. 글 관리에서 원본을 지우거나 주소를 바꾸면 번역도 함께 바뀝니다. 번역을 쓰고 고치는 것은 파일로 합니다.
+
 ## 목록과 표
 
 - [x] 다 한 일

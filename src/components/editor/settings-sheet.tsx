@@ -80,7 +80,7 @@ const LanguageList = () => {
       command="lang"
       options={LANGUAGE_NAMES}
       renderNote={(option) => option === site.languages[0] && <span className="font-sans text-[13px] text-text-dim">{t("기본", { context: "language" })}</span>}
-      note={t("메뉴와 버튼만 바뀝니다. 글은 쓴 언어 그대로 보입니다.")}
+      note={t("메뉴와 버튼이 바뀝니다. 글은 번역이 있으면 고른 언어로, 없으면 쓴 언어 그대로 보입니다.")}
     />
   );
 };

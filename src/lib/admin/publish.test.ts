@@ -269,3 +269,28 @@ test("비워도 되는 항목은 공개하는 글에서만 알려 준다", () =>
   expect(findBlanks({ ...document, published: false })).toEqual([]);
   expect(findBlanks({ ...document, tags: ["tree"], image: { path: "/a.png", alt: "" }, body: "본문" })).toEqual([]);
 });
+
+test("글을 지우거나 주소를 바꾸면 번역도 따라간다", async () => {
+  const contents: Record<string, string> = { old: SOURCE, en: "---\ntitle: Tree\n---\n" };
+  vi.stubGlobal("fetch", async (url: string) => new Response(contents[String(url).split("/").at(-1)!]));
+  const translation = FILE.replace(".md", ".en.md");
+  const files = [{ path: FILE, sha: "old" }, { path: translation, sha: "en" }, { path: "_posts/cs/2024-07-22-tree-2.en.md", sha: "x" }];
+  const repository = { files, posts: [post()], photos: new Map() };
+
+  const [removal] = toChanges([post()], [], [{ id: FILE, sha: "old", savedAt: 1 }]);
+  const removed = await makePlan(removal, repository, "t");
+  expect(removed.files).toEqual([{ path: FILE, content: null }, { path: translation, content: null }]);
+  expect(() => assertFresh(removal, removed, files)).not.toThrow();
+  expect(() => assertFresh(removal, removed, [files[0], { path: translation, sha: "new" }])).toThrow(ConflictError);
+
+  const [edit] = toChanges([post()], [draft(FILE, { ...read(), slug: "tree-3" }, "old")], []);
+  const moved = await makePlan(edit, repository, "t");
+  expect(moved.files.map(({ path, content }) => [path, content === null])).toEqual([
+    [FILE, true], [translation, true], ["_posts/cs/2024-07-22-tree-3.md", false], ["_posts/cs/2024-07-22-tree-3.en.md", false],
+  ]);
+  expect(moved.files[3].content).toBe(contents.en);
+  expect(() => assertFresh(edit, moved, files)).not.toThrow();
+
+  const [same] = toChanges([post()], [draft(FILE, { ...read(), title: "새 제목" }, "old")], []);
+  expect((await makePlan(same, repository, "t")).files.map(({ path }) => path)).toEqual([FILE]);
+});

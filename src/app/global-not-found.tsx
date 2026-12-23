@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import { HtmlDocument } from "./html-document";
 import { NotFoundView } from "@/components/state/not-found-view";
 import { site } from "@/config/site";
-import { getPosts } from "@/lib/posts";
+import { getPosts, toTitles } from "@/lib/posts";
 import { metadata as base } from "./layout";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
@@ -17,7 +17,7 @@ export const metadata: Metadata = { ...base, title: `${t("페이지를 찾을 �
 export default function GlobalNotFound() {
   const candidates = getPosts()
     .filter((post) => post.listed)
-    .map(({ slug, title, url, categories }) => ({ name: slug, title, url, category: categories.at(-1) ?? "" }));
+    .map((post) => ({ name: post.slug, ...toTitles(post), category: post.categories.at(-1) ?? "" }));
   return (
     <HtmlDocument>
       <BlogShell>

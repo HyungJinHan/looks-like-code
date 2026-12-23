@@ -1,9 +1,10 @@
 import { EditorPage } from "@/components/editor/editor-page";
 import { FolderIcon, Icon } from "@/components/icons";
 import { TagLink } from "@/components/post/tag-link";
+import { PostTitles } from "@/components/post/translated";
 import { T } from "@/components/ui/t";
 import { navigation } from "@/config/navigation";
-import type { Term } from "@/lib/posts";
+import { toTexts, type Term } from "@/lib/posts";
 import { formatDate } from "@/lib/posts/date";
 import { getParentCategory, getTagsUsedWith } from "@/lib/posts/related";
 import { ChipList, DetailFacts, DetailHeader, DetailSection, type Fact } from "./detail";
@@ -72,8 +73,6 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
 }
 
 /** 따로 적어 둔 설명이 없으므로 먼저 쓴 글의 제목으로 대신한다 */
-function summarize({ posts }: Term) {
-  const titles = posts.slice(-SUMMARY_LIMIT).reverse().map(({ title }) => title).join(", ");
-  const rest = posts.length - SUMMARY_LIMIT;
-  return rest > 0 ? <T k="{{titles}} 외 {{count}}개" values={{ titles, count: rest }} /> : titles;
-}
+const summarize = ({ posts }: Term) => (
+  <PostTitles posts={posts.slice(-SUMMARY_LIMIT).reverse().map(toTexts)} rest={posts.length - SUMMARY_LIMIT} />
+);

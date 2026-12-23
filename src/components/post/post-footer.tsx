@@ -1,13 +1,13 @@
-import Link from "next/link";
 import { Icon, MarkdownIcon } from "@/components/icons";
 import { Labeled } from "@/components/ui/labeled";
 import { T } from "@/components/ui/t";
 import { absoluteUrl, site } from "@/config/site";
-import type { Post } from "@/lib/posts";
+import { toTexts, type Post } from "@/lib/posts";
 import { getNeighbors } from "@/lib/posts/related";
 import { cn } from "@/lib/utils";
 import { CopyLink } from "./copy-link";
 import { TagLink } from "./tag-link";
+import { PostLink, PostText } from "./translated";
 
 function shareLinks(post: Post) {
   const title = encodeURIComponent(`${post.title} - ${site.title}`);
@@ -71,8 +71,8 @@ type NeighborProps = { post: Post; label: string; arrow: string; className?: str
 
 function Neighbor({ post, label, arrow, className }: NeighborProps) {
   return (
-    <Link
-      href={post.url}
+    <PostLink
+      post={toTexts(post)}
       prefetch={false}
       className={cn(
         "flex h-[52px] min-w-0 flex-1 items-center gap-2.5 px-3.5 text-[15px] transition-colors hover:bg-hover active:bg-selected max-sm:flex-none lg:h-11 lg:text-sm",
@@ -81,10 +81,12 @@ function Neighbor({ post, label, arrow, className }: NeighborProps) {
     >
       <span aria-hidden="true">{arrow}</span>
       <MarkdownIcon size={12} />
-      <span className="truncate text-text-strong">{post.title}</span>
+      <span className="truncate text-text-strong">
+        <PostText post={toTexts(post)} />
+      </span>
       <span className="shrink-0 text-xs">
         <T k={label} />
       </span>
-    </Link>
+    </PostLink>
   );
 }
