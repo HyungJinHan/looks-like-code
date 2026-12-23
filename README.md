@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-http://localhost:4870 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 발행해도 파일과 GitHub는 바뀌지 않습니다.
+http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 발행해도 파일과 GitHub는 바뀌지 않습니다.
 
 ## 바꾸는 곳
 
@@ -37,6 +37,8 @@ http://localhost:4870 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 | `assets/img/` | 로고, 프로필 사진, 파비콘, 공유 그림 |
 | `src/static/` | `ads.txt`, 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
 | `_posts/` | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다 |
+
+`src/config/template.ts`와 `contact-worker/`는 템플릿의 새 버전 알림과 문의하기에 쓰는 것이라 고치지 않아도 됩니다. 새 버전을 가져오는 방법은 [여기](_posts/guide/2026-12-23-updating.md)에 있습니다.
 
 ## 라이선스
 

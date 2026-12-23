@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useShell } from "@/components/editor/shell-context";
 import { useSetting } from "@/hooks/use-root-data";
+import { useTerminalRequest } from "@/hooks/use-terminal";
 import { complete, prompt, run, WELCOME, type Line, type Owner } from "@/lib/terminal/commands";
 
 export type Game = "race" | "swim";
@@ -16,6 +17,13 @@ export function useShellSession(owner: Owner, onGame: (game: Game) => void) {
   const [, setTheme] = useSetting("themeChoice", "auto");
   const [lines, setLines] = useState<Line[]>([WELCOME]);
   const [input, setInput] = useState("");
+  const request = useTerminalRequest();
+  const [started, setStarted] = useState<typeof request>(null);
+  // 명령을 부탁받으면 치던 것을 지우고 새로 친다 (use-typed-command.ts)
+  if (request && request !== started) {
+    setStarted(request);
+    setInput("");
+  }
   const [cwd, setCwd] = useState<string[]>([]);
   const [history, setHistory] = useState<string[]>([]);
   /** 위 화살표로 거슬러 올라간 자리. history.length 면 새로 치는 중 */

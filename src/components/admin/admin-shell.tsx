@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
 import { ExplorerToggle } from "@/components/editor/explorer-toggle";
 import { CURRENT, SIDE_ITEM } from "@/components/editor/nav-style";
-import { SettingsMenu } from "@/components/editor/settings-menu";
 import { WindowButtons } from "@/components/editor/window-buttons";
 import { Tip, TipArea } from "@/components/ui/tip";
 import { admin } from "@/config/admin";
@@ -13,6 +12,7 @@ import { ABOUT_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
 import { AccountMenu, type Account } from "./account-menu";
 import { DemoBadge } from "./demo-badge";
+import { AdminSettings } from "./news/help-menu";
 
 /** 새 탭으로 연다. 같은 탭에서 열면 블로그의 광고 스크립트가 이 탭에 둔 로그인 정보에 닿을 수 있다 */
 export const BLOG = { href: "/", target: "_blank", rel: "noopener" };
@@ -70,7 +70,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
           </nav>
           <div className="pb-1.5">
             <AccountMenu {...account} side="right" className={SIDE_ITEM} imageClass="size-[18px]" />
-            <SettingsMenu className={SIDE_ITEM} />
+            <AdminSettings className={SIDE_ITEM} />
           </div>
         </div>
       </TipArea>

@@ -1,0 +1,24 @@
+import { site } from "./site";
+
+/**
+ * 이 블로그의 바탕인 템플릿. 새 버전 소식과 문의하기가 여기를 본다. 내 블로그로 바꿀 때 고치지 않아도 된다.
+ */
+export const template = {
+  name: "looks-like-code",
+  repo: "HyungJinHan/looks-like-code",
+  site: "https://template.hyungjinhan.com",
+  /** 문의를 GitHub 에 대신 올리는 서버(contact-worker). 둘 중 하나라도 비면 GitHub 의 새 이슈 화면으로 보낸다 */
+  contactServer: "https://template-contact.han1210-36.workers.dev/" as string,
+  /** Cloudflare Turnstile 의 사이트 키. 공개해도 되는 값이다 */
+  turnstileKey: "0x4AAAAAAG9rFSIIscQXi7W7" as string,
+} as const;
+
+/** 템플릿을 설명하는 사이트인지. site.ts 의 주소를 바꾸면 릴리스 노트와 문의하기 화면이 함께 빠진다 */
+export const isTemplateSite = (site.url as string) === template.site;
+
+export const templateLinks = {
+  releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,
+  olderReleases: `https://github.com/${template.repo}/releases`,
+  updating: `${template.site}/posts/updating/`,
+  contact: (version: string) => `${template.site}/contact/?version=${version}`,
+};

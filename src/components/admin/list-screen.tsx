@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { AccountMenu, type Account } from "./account-menu";
 import { DemoBar } from "./demo-badge";
 import { MobileNav } from "./mobile-nav";
+import { HelpSheet } from "./news/help-menu";
 
 type ListScreenProps = { account: Account; onNew?: () => void; changeCount?: number; isLoading?: boolean; children: ReactNode };
 
@@ -14,7 +15,9 @@ export const ListScreen = ({ account, onNew, changeCount, isLoading, children }:
     <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
       <div className="flex h-12 items-center">
         <AccountMenu {...account} side="bottom" className="flex size-12 items-center justify-center" imageClass="size-5" />
+        <HelpSheet className="flex size-12 items-center justify-center text-text-dim" />
         <span className="flex-1 truncate text-center font-medium text-text-strong">글 목록</span>
+        <span className="w-12" />
         {onNew ? (
           <button type="button" aria-label="새 글 쓰기" onClick={onNew} className="flex size-12 items-center justify-center text-link">
             <Icon name="plus" size={22} />

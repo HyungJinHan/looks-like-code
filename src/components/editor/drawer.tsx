@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Sheet } from "@/components/ui/sheet";
-import { isCurrent, navigation } from "@/config/navigation";
+import { isCurrent, navigation, templateMenu } from "@/config/navigation";
 import { useCurrentPath } from "@/hooks/use-navigation";
 import { findPost } from "@/lib/posts/find";
 import { cn } from "@/lib/utils";
 import { ExplorerTree, useExplorer } from "./explorer";
+import { TemplateTitle } from "./settings-menu";
 import { useShell } from "./shell-context";
 import { Timeline, type RecentUpdate } from "./timeline";
 
@@ -19,7 +20,7 @@ function showCurrentPost(box: HTMLDivElement | null) {
   if (bottom > box.clientHeight) box.scrollTop = bottom - box.clientHeight / 2;
 }
 
-export function Drawer({ recent }: { recent: RecentUpdate[] }) {
+export function Drawer({ recent, version }: { recent: RecentUpdate[]; version: string }) {
   const { panel, setPanel, folders } = useShell();
   const pathname = useCurrentPath();
   const { open, toggle, closeAll } = useExplorer(folders);
@@ -63,6 +64,27 @@ export function Drawer({ recent }: { recent: RecentUpdate[] }) {
         </nav>
       </div>
       <Timeline post={findPost(folders, pathname)?.post} recent={recent} defaultOpen={false} onNavigate={close} />
+      {templateMenu.length > 0 && (
+        <nav aria-label="템플릿" className="shrink-0 border-t">
+          <div className="px-1.5">
+            <TemplateTitle version={version} />
+          </div>
+          <div className="flex divide-x">
+            {templateMenu.map(({ icon, label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={close}
+                aria-current={isCurrent(href, pathname) ? "page" : undefined}
+                className="flex h-[50px] flex-1 items-center justify-center gap-2 text-[15px] active:bg-selected aria-[current]:text-text-strong"
+              >
+                <Icon name={icon} className="shrink-0 text-text-dim" />
+                {label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </Sheet>
   );
 }

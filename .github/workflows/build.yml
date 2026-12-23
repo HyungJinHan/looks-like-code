@@ -47,6 +47,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Worker tests
+        run: node --test login-worker/*.test.mjs contact-worker/*.test.mjs
+
       - name: Build
         run: npm run build
 
