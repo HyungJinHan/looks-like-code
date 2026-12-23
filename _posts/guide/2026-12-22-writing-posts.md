@@ -8,25 +8,43 @@ tags: [마크다운, 문법]
 
 파일로 글을 쓰는 방법입니다. 브라우저에서 쓰는 방법은 [글 관리에서 글 쓰기]({{site.url}}/posts/writing-in-admin/)에, 사진은 [사진과 동영상 넣기]({{site.url}}/posts/photos-and-videos/)에 있습니다.
 
-## 파일 만들기
+## 한눈에 보기
 
-[_posts에 새 파일 만들기]({{site.repo}}/new/main/_posts){: target="_blank" }를 열고, 이름 칸에 `2026-01-01-first-post.md`처럼 **날짜-주소.md**를 적습니다. 그러면 글의 주소는 `/posts/first-post/`가 됩니다. 폴더는 마음대로 나눠도 됩니다.
+글 하나는 파일 하나입니다. 아래 파일을 올리면 이런 글이 됩니다. 같은 번호끼리 짝입니다.
 
-맨 위에는 머리말을 적습니다. `title`, `description`, `categories`, `tags`는 꼭 있어야 합니다. `image`는 대표 이미지이고, 없으면 두 줄을 지웁니다.
-
-```yaml
+```markdown
 ---
-title: "글 제목"
-description: "목록과 검색 결과에 보이는 설명"
+title: "첫 글"
+categories: [일기, 개발]
+description: "블로그를 시작하며"
 date: 2026-01-01 10:00:00 +0900
-categories: [큰 카테고리, 작은 카테고리]
-tags: [태그1, 태그2]
 image:
-  path: /assets/img/대표-이미지.png
+  path: /assets/img/share.png
+tags: [시작, 블로그]
 ---
-```
 
-머리말 아래에 본문을 쓰고 **Commit changes**를 누르면 올라갑니다. 몇 분 뒤 블로그에 나옵니다.
+오늘 **블로그**를 만들었습니다.
+
+## 앞으로 쓸 글
+
+- 공부한 것
+- 만든 것
+```
+{: .post-example file="2026-01-01-first-post.md" }
+
+`---` 사이는 글의 정보인 **머리말**이고, 그 아래가 **본문**입니다. 제목과 설명은 글 목록과 검색 결과에도 나옵니다. 카테고리는 글 탐색기의 폴더가 되고, 소제목은 목차가 됩니다.
+
+## 파일 만들어 올리기
+
+1. [_posts에 새 파일 만들기]({{site.repo}}/new/main/_posts){: target="_blank" }를 엽니다.
+2. 이름 칸에 `2026-01-01-first-post.md`처럼 **날짜-주소.md**를 적습니다. 주소는 영어로 짧게 짓습니다.
+3. 위의 파일을 복사해 붙여 넣고 내 글로 바꿉니다.
+4. **Commit changes**를 누릅니다. 몇 분 뒤 블로그에 나옵니다.
+
+> 꼭 GitHub 사이트에서 하지 않아도 됩니다. VS Code 같은 IDE나 텍스트 에디터에서 파일을 만들고 고친 다음, 커밋하고 푸시해도 똑같이 올라갑니다.
+{: .prompt-info }
+
+`title`, `description`, `categories`, `tags`는 꼭 있어야 합니다. 대표 이미지가 없으면 `image`와 `path` 두 줄을 지웁니다. 파일은 `_posts` 안에서 폴더로 나눠도 됩니다.
 
 ## 안내 상자
 

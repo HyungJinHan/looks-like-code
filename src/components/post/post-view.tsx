@@ -7,6 +7,7 @@ import { renderPlain, renderPost } from "@/lib/markdown";
 import { hasMath } from "@/lib/markdown/math";
 import { extractToc } from "@/lib/markdown/toc";
 import { getPostUrls, type Post } from "@/lib/posts";
+import { splitExample } from "@/lib/posts/example";
 import { categoryPath } from "@/lib/posts/paths";
 import { readingMinutes } from "@/lib/posts/reading-time";
 import { postVersion } from "@/lib/posts/version";
@@ -15,6 +16,7 @@ import { LanguageSwitch } from "./language-switch";
 import { Name } from "./name";
 import { OutlineSheet } from "./outline-sheet";
 import { PostContent } from "./post-content";
+import { PostExample } from "./post-example";
 import { PostFooter } from "./post-footer";
 import { PostHeader } from "./post-header";
 import { PostPanel } from "./post-panel";
@@ -23,6 +25,7 @@ import { Toc } from "./toc";
 /** 글 하나. 원본과 번역이 함께 쓴다 */
 export function PostView({ post }: { post: Post }) {
   const html = renderPost(post.slug, post.language);
+  const example = splitExample(html);
   const urls = getPostUrls(post);
   const toc = extractToc(html);
   return (
@@ -40,7 +43,13 @@ export function PostView({ post }: { post: Post }) {
       {hasMath(html) && <link rel="stylesheet" href="/katex/katex.min.css" precedence="default" />}
       <article lang={LANGUAGES[post.language].tag} data-url={post.url} data-version={postVersion(post)}>
         <PostHeader post={post} minutes={readingMinutes(renderPlain(post.markdown))} />
-        <PostContent html={html} language={post.language} />
+        <PostContent html={example?.before ?? html} language={post.language} />
+        {example && (
+          <>
+            <PostExample figure={example.figure} post={example.post} />
+            <PostContent html={example.after} language={post.language} />
+          </>
+        )}
       </article>
       {html.includes("data-memo=") && <ConnectMemo />}
       <PostFooter post={post} />

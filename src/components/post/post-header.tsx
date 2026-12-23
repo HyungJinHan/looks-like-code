@@ -8,30 +8,51 @@ import type { Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
 import { categoryPath } from "@/lib/posts/paths";
 import { slugify } from "@/lib/posts/slug";
+import { PARTS, type PartName } from "@/lib/posts/example";
 import { originalPath } from "@/lib/posts/translation";
+import { cn } from "@/lib/utils";
 import { Name } from "./name";
 
 /** 조회 수는 블로그 주소와 글 주소로 쌓인다. 번역은 원본과 함께 센다. 둘 중 하나가 바뀌면 처음부터 다시 센다 */
-const viewBadge = (post: Post) =>
+const viewBadge = (post: Pick<Post, "url">) =>
   `https://myhits.vercel.app/api/hit/${slugify(site.url)}${encodeURIComponent(slugify(decodeURI(originalPath(post.url))))}?color=blue&label=${encodeURIComponent("\u00a0VIEW\u00a0")}&size=medium`;
 
-export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
+type PostHeaderProps = {
+  post: Pick<Post, "url" | "title" | "description" | "categories" | "date" | "updatedAt" | "image">;
+  minutes: number;
+  /** 설명 글에 넣는 예시. 없는 글이라 누를 수 없고, 자리마다 번호가 붙는다 */
+  isExample?: boolean;
+};
+
+const CATEGORY = "inline-flex items-center gap-2 text-[17px] text-link lg:text-lg";
+
+export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
+  const Title = isExample ? "p" : "h1";
+  const part = (name: PartName) => (isExample ? { "data-part": PARTS[name] } : undefined);
+  const category = (
+    <>
+      <Icon name="folder" size={20} />
+      <Name of={post.categories} />
+    </>
+  );
   const published = formatDate(post.date);
   const updated = post.updatedAt && formatDate(post.updatedAt);
   return (
     <header className="pb-1">
-      <h1 className="mb-3.5 text-2xl leading-[1.3] font-bold text-heading lg:mb-5 lg:text-[32px]">
+      <Title {...part("title")} className="mb-3.5 text-2xl leading-[1.3] font-bold text-heading lg:mb-5 lg:text-[32px]">
         [<Name of={post.categories[1] ?? post.categories[0]} />] {post.title}
-      </h1>
-      <Link
-        href={categoryPath(post.categories.at(-1)!)}
-        className="inline-flex items-center gap-2 text-[17px] text-link hover:underline lg:text-lg"
-      >
-        <Icon name="folder" size={20} />
-        <Name of={post.categories} />
-      </Link>
-      <p className="mt-2 mb-3 text-[17px] text-heading">{post.description}</p>
-      <div className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-text-dim">
+      </Title>
+      {isExample ? (
+        <span {...part("categories")} className={CATEGORY}>
+          {category}
+        </span>
+      ) : (
+        <Link href={categoryPath(post.categories.at(-1)!)} className={cn(CATEGORY, "hover:underline")}>
+          {category}
+        </Link>
+      )}
+      <p {...part("description")} className="mt-2 mb-3 text-[17px] text-heading">{post.description}</p>
+      <div {...part("date")} className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-text-dim">
         <span>
           <T k="게시 <time>{{date}}</time>" values={{ date: published }} parts={{ time: { as: "time", dateTime: toKstIso(post.date), className: "font-bold" } }} />
         </span>
@@ -40,22 +61,25 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
             · <T k="업데이트 <time>{{date}}</time>" values={{ date: updated! }} parts={{ time: { as: "time", dateTime: toKstIso(post.updatedAt), className: "font-bold" } }} />
           </span>
         )}
-        {features.viewCounter && <img src={viewBadge(post)} alt={t("조회 수")} height={20} className="ml-auto h-5" />}
+        {features.viewCounter && !isExample && <img src={viewBadge(post)} alt={t("조회 수")} height={20} className="ml-auto h-5" />}
       </div>
       {post.image && (
-        <img
-          src={post.image.path}
-          alt={post.image.alt}
-          {...getImageSize(post.image.path)}
-          {...getImageSources(post.image.path)}
-          fetchPriority="high"
-          className="h-[200px] w-full rounded-md bg-white object-contain lg:h-[340px]"
-        />
+        <div {...part("image")}>
+          <img
+            src={post.image.path}
+            alt={post.image.alt}
+            {...getImageSize(post.image.path)}
+            {...getImageSources(post.image.path)}
+            fetchPriority={isExample ? undefined : "high"}
+            loading={isExample ? "lazy" : undefined}
+            className="h-[200px] w-full rounded-md bg-white object-contain lg:h-[340px]"
+          />
+        </div>
       )}
       <div className="mt-4 flex justify-between text-sm text-text-dim">
         <span>
           By{" "}
-          {site.authorUrl ? (
+          {site.authorUrl && !isExample ? (
             <a href={site.authorUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-text hover:underline">
               {site.author}
             </a>
