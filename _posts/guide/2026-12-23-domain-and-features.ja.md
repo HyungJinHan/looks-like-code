@@ -7,29 +7,40 @@ description: "自分のドメインをつなぎ、コメント、閲覧数、広
 
 ## 自分のドメインをつなぐ
 
-ドメインを買ったところの DNS 設定に、次の値を入れます。`example.com` のように前に何も付かないアドレスには、A レコードを 4 つ入れます。
+ドメインを買った場合だけ行います。なければ `https://自分のID.github.io` をそのまま使います。
 
-```text
-A  @  185.199.108.153
-A  @  185.199.109.153
-A  @  185.199.110.153
-A  @  185.199.111.153
-```
+### 1. ドメイン側に書く
 
-`www.example.com` や `blog.example.com` のように前に何か付くアドレスには、CNAME レコードを 1 つ入れます。
+ドメインを買ったところの **DNS 設定**を開きます。Cloudflare で管理している場合は、ドメインを押して **DNS → Records** に進みます。使うアドレスに合うものを 1 つだけ入れます。
 
-```text
-CNAME  www  自分のID.github.io
-```
+**`blog.example.com` のように前に名前が付くアドレス**には、1 行入れます。リポジトリの名前が何でも、値は `自分のID.github.io` です。
 
-その後、順番に進めます。
+| 種類 | 名前 | 値 |
+| :-- | :-- | :-- |
+| CNAME | `blog` | `自分のID.github.io` |
 
-1. リポジトリの **Settings → Pages → Custom domain** にドメインを書いて **Save** を押します。確認が終わるまで、長いと 1 日かかります。
-2. **Enforce HTTPS** をオンにします。
-3. **Actions → Build and Deploy → Run workflow** を押して、もう一度デプロイします。ブログが新しいアドレスを読み取ります。
-4. 記事の管理を使っている場合は、Cloudflare の `BLOG` も新しいアドレスに変えます。
+**`example.com` のように前に何も付かないアドレス**には、4 行入れます。
 
-> 値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" }も一緒に確認します。
+| 種類 | 名前 | 値 |
+| :-- | :-- | :-- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+Cloudflare では、**Proxy status** を **DNS only**(灰色の雲)にします。
+
+### 2. GitHub 側に書く
+
+1. リポジトリの **Settings → Pages → Custom domain** に使うアドレスを書いて **Save** を押します。前に `https://` は付けません。
+2. **Actions → Build and Deploy → Run workflow** を押して、もう一度デプロイします。ブログが新しいアドレスを読み取ります。
+3. **Settings → Pages** の **Enforce HTTPS** をオンにします。まだ押せないときは証明書を作っているところなので、後でオンにします。オンにしなくてもブログは開きますが、オンにするといつも安全なアドレス(`https`)で開きます。
+
+確認には普通は数分、長いと 1 日かかります。その間は警告が表示されることがあります。
+
+記事の管理をすでに接続している場合は、Cloudflare のログインサーバーの `BLOG` も新しいアドレスに変えます。
+
+> 4 行の値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" }も一緒に確認します。
 {: .prompt-info }
 
 ## 必要な機能をオンにする
@@ -57,7 +68,7 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 
 ### ファイルでオンにする
 
-記事の管理を接続していない場合は、`src/config/blog.json` を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
+記事の管理を接続していない場合は、[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
 
 ```json
 "comments": {
@@ -79,6 +90,6 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 サイトマップ(`/sitemap.xml`)と RSS(`/feed.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
 
 - **Google**: [Search Console](https://search.google.com/search-console){: target="_blank" } にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
-- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }に登録し、受け取った確認ファイルを `src/static/` に入れてデプロイします。確認できたら、サイトマップと RSS のアドレスを送信します。
+- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }に登録し、受け取った確認ファイルを [src/static フォルダーにアップロード]({{site.repo}}/upload/main/src/static){: target="_blank" }します。ドラッグ&ドロップして **Commit changes** を押します。確認できたら、サイトマップと RSS のアドレスを送信します。
 
 登録してから検索に表示されるまでは、数日から数週間かかります。
