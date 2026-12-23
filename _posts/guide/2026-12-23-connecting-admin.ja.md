@@ -5,7 +5,7 @@ description: "ブラウザーで記事を書いてアップロードできるよ
 
 記事の管理(`/admin/`)を接続すると、ブラウザーやスマートフォンで記事を書いてアップロードできます。接続しなくてもブログはそのまま動き、記事は `_posts` フォルダーにファイルで書けます。
 
-GitHub アカウントと、無料の [Cloudflare](https://dash.cloudflare.com) アカウントが必要です。先にブログを[公開してから]({{site.url}}/posts/getting-started/)始めます。
+GitHub アカウントと、無料の [Cloudflare](https://dash.cloudflare.com){: target="_blank" } アカウントが必要です。先にブログを[公開してから]({{site.url}}/posts/getting-started/)始めます。
 
 > 接続する前に試したいときは、自分のパソコンで `npm run dev` を実行して `http://localhost:4871/admin/` を開きます。
 {: .prompt-tip }
@@ -14,7 +14,7 @@ GitHub アカウントと、無料の [Cloudflare](https://dash.cloudflare.com) 
 
 記事の管理が、自分のブログのリポジトリにだけ記事をアップロードできるように許可する段階です。
 
-[GitHub アプリを作る画面](https://github.com/settings/apps/new)を開いて、次のように入力します。書いていない項目はそのままにします。
+[GitHub アプリを作る画面](https://github.com/settings/apps/new){: target="_blank" }を開いて、次のように入力します。書いていない項目はそのままにします。
 
 | 項目 | 入れる値 |
 | :-- | :-- |
@@ -32,7 +32,7 @@ GitHub アカウントと、無料の [Cloudflare](https://dash.cloudflare.com) 
 2. 左のメニューの **Install App** で、自分のアカウントの横にある **Install** を押します。
 3. **Only select repositories** を選び、ブログのリポジトリを 1 つだけ選びます。
 
-アプリの設定画面は手順 2 でまた使います。[自分の GitHub アプリの一覧](https://github.com/settings/apps)で **Edit** を押すと開きます。
+アプリの設定画面は手順 2 でまた使います。[自分の GitHub アプリの一覧](https://github.com/settings/apps){: target="_blank" }で **Edit** を押すと開きます。
 
 ## 2. ログインサーバーを用意する
 

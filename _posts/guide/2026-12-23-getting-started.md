@@ -13,7 +13,7 @@ pin: true
 
 ## 1. 저장소 만들기
 
-[템플릿 저장소](https://github.com/HyungJinHan/looks-like-code)에서 **Use this template → Create a new repository**를 누릅니다. **Public**을 고르고, 이름은 쓸 주소에 맞춰 짓습니다.
+[템플릿 저장소](https://github.com/HyungJinHan/looks-like-code){: target="_blank" }에서 **Use this template → Create a new repository**를 누릅니다. **Public**을 고르고, 이름은 쓸 주소에 맞춰 짓습니다.
 
 | 쓸 주소 | 저장소 이름 |
 | :-- | :-- |
@@ -33,7 +33,7 @@ pin: true
 
 ## 3. 제목과 소개 바꾸기
 
-[blog.json]({{site.repo}}/blob/main/src/config/blog.json)을 열고 오른쪽 위의 연필 버튼을 누릅니다. 제목과 소개를 고치고 **Commit changes**를 누르면 저장되고, 몇 분 뒤 블로그가 바뀝니다. 앞으로 파일을 고칠 때도 똑같이 하면 됩니다.
+[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. 제목과 소개를 고치고 **Commit changes**를 누르면 저장되고, 몇 분 뒤 블로그가 바뀝니다. 앞으로 파일을 고칠 때도 똑같이 하면 됩니다.
 
 ```json
 "title": "내 블로그",
@@ -45,9 +45,9 @@ pin: true
 
 | 바꿀 것 | 파일 |
 | :-- | :-- |
-| 이름, 직업, 링크, 이메일 | [profile.json]({{site.repo}}/blob/main/src/config/profile.json) |
-| 정보 화면의 글 | [about.md]({{site.repo}}/blob/main/src/config/about.md) |
-| 로고, 프로필 사진 | [assets/img]({{site.repo}}/tree/main/assets/img) |
+| 이름, 직업, 링크, 이메일 | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
+| 정보 화면의 글 | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
+| 로고, 프로필 사진 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
 | 공유 그림, 파비콘 | 글 관리의 **블로그 설정** |
 
 자세한 것은 [정보 화면과 로고 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
@@ -74,7 +74,7 @@ pin: true
 
 하나만 남기면 언어를 고르는 메뉴가 사라집니다.
 
-카테고리와 태그 이름은 [site.ts]({{site.repo}}/blob/main/src/config/site.ts)의 `names`에 적은 것만 바뀝니다.
+카테고리와 태그 이름은 [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }의 `names`에 적은 것만 바뀝니다.
 
 ```ts
 글쓰기: { en: "Writing", ja: "書き方" },
@@ -83,4 +83,4 @@ pin: true
 
 ## 골라 쓰는 기능
 
-댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 [blog.json]({{site.repo}}/blob/main/src/config/blog.json)에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.
+댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.

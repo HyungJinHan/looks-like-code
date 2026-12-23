@@ -43,7 +43,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 글 관리를 이미 연결했다면 Cloudflare 로그인 서버의 `BLOG`도 새 주소로 바꿉니다.
 
-> 네 줄의 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)도 함께 봅니다.
+> 네 줄의 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" }도 함께 봅니다.
 {: .prompt-info }
 
 ## 골라 쓰는 기능 켜기
@@ -52,18 +52,18 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 ### 댓글
 
-[giscus](https://giscus.app/ko)를 씁니다. 댓글은 내 저장소의 GitHub Discussions에 쌓이고, 방문자는 GitHub 계정으로 씁니다.
+[giscus](https://giscus.app/ko){: target="_blank" }를 씁니다. 댓글은 내 저장소의 GitHub Discussions에 쌓이고, 방문자는 GitHub 계정으로 씁니다.
 
 1. 공개 저장소의 **Settings → General → Features**에서 **Discussions**를 켭니다.
-2. [giscus 앱](https://github.com/apps/giscus)을 그 저장소에 설치합니다.
-3. [giscus.app](https://giscus.app/ko)에 저장소를 적고 카테고리를 고르면 아래쪽에 코드가 나옵니다. 그 코드를 통째로 복사합니다.
+2. [giscus 앱](https://github.com/apps/giscus){: target="_blank" }을 그 저장소에 설치합니다.
+3. [giscus.app](https://giscus.app/ko){: target="_blank" }에 저장소를 적고 카테고리를 고르면 아래쪽에 코드가 나옵니다. 그 코드를 통째로 복사합니다.
 4. **블로그 설정**에서 **댓글**을 켜고 붙여넣습니다. 필요한 값은 블로그가 골라냅니다.
 
 글을 어떤 방식으로 잇는지, 언어와 색은 블로그가 알아서 정합니다. 내 컴퓨터에서 볼 때는 색이 다를 수 있고, 배포하면 맞춰집니다.
 
 ### 조회수
 
-켜면 글마다 조회수가 나옵니다. [myhits](https://myhits.vercel.app)가 세며, 블로그 주소나 글 주소가 바뀌면 처음부터 다시 셉니다.
+켜면 글마다 조회수가 나옵니다. [myhits](https://myhits.vercel.app){: target="_blank" }가 세며, 블로그 주소나 글 주소가 바뀌면 처음부터 다시 셉니다.
 
 ### 광고
 
@@ -71,7 +71,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 ### 파일로 켜기
 
-글 관리를 연결하지 않았다면 [blog.json]({{site.repo}}/blob/main/src/config/blog.json)을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
+글 관리를 연결하지 않았다면 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
 
 ```json
 "comments": {
@@ -92,7 +92,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 사이트맵(`/sitemap.xml`)과 RSS(`/feed.xml`)는 저절로 만들어집니다. 검색 엔진에 블로그를 알려 주기만 하면 됩니다.
 
-- **구글**: [Search Console](https://search.google.com/search-console)에 주소를 등록합니다. **HTML 태그**로 받은 줄을 **블로그 설정**의 **구글 검색 확인**에 그대로 붙여넣고 적용합니다. 확인되면 사이트맵 주소를 제출합니다.
-- **네이버**: [서치어드바이저](https://searchadvisor.naver.com)에 등록하고, 받은 확인 파일을 `src/static/`에 넣어 배포합니다. 확인되면 사이트맵과 RSS 주소를 제출합니다.
+- **구글**: [Search Console](https://search.google.com/search-console){: target="_blank" }에 주소를 등록합니다. **HTML 태그**로 받은 줄을 **블로그 설정**의 **구글 검색 확인**에 그대로 붙여넣고 적용합니다. 확인되면 사이트맵 주소를 제출합니다.
+- **네이버**: [서치어드바이저](https://searchadvisor.naver.com){: target="_blank" }에 등록하고, 받은 확인 파일을 `src/static/`에 넣어 배포합니다. 확인되면 사이트맵과 RSS 주소를 제출합니다.
 
 등록한 뒤 검색에 나오기까지는 며칠에서 몇 주가 걸립니다.

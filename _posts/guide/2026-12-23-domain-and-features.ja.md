@@ -29,7 +29,7 @@ CNAME  www  自分のID.github.io
 3. **Actions → Build and Deploy → Run workflow** を押して、もう一度デプロイします。ブログが新しいアドレスを読み取ります。
 4. 記事の管理を使っている場合は、Cloudflare の `BLOG` も新しいアドレスに変えます。
 
-> 値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)も一緒に確認します。
+> 値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" }も一緒に確認します。
 {: .prompt-info }
 
 ## 必要な機能をオンにする
@@ -38,18 +38,18 @@ CNAME  www  自分のID.github.io
 
 ### コメント
 
-[giscus](https://giscus.app/ja) を使います。コメントは自分のリポジトリの GitHub Discussions にたまり、訪問者は GitHub アカウントで書きます。
+[giscus](https://giscus.app/ja){: target="_blank" } を使います。コメントは自分のリポジトリの GitHub Discussions にたまり、訪問者は GitHub アカウントで書きます。
 
 1. 公開リポジトリの **Settings → General → Features** で **Discussions** をオンにします。
-2. [giscus アプリ](https://github.com/apps/giscus)をそのリポジトリにインストールします。
-3. [giscus.app](https://giscus.app/ja) にリポジトリを書いてカテゴリーを選ぶと、下のほうにコードが表示されます。そのコードをすべてコピーします。
+2. [giscus アプリ](https://github.com/apps/giscus){: target="_blank" }をそのリポジトリにインストールします。
+3. [giscus.app](https://giscus.app/ja){: target="_blank" } にリポジトリを書いてカテゴリーを選ぶと、下のほうにコードが表示されます。そのコードをすべてコピーします。
 4. **ブログの設定**で**コメント**をオンにして貼り付けます。必要な値はブログが取り出します。
 
 記事との結び付け方、言語、色はブログが自動で決めます。自分のパソコンで見るときは色が違うことがありますが、デプロイすると合います。
 
 ### 閲覧数
 
-オンにすると、記事ごとに閲覧数が表示されます。数えるのは [myhits](https://myhits.vercel.app) です。ブログや記事のアドレスが変わると、最初から数え直します。
+オンにすると、記事ごとに閲覧数が表示されます。数えるのは [myhits](https://myhits.vercel.app){: target="_blank" } です。ブログや記事のアドレスが変わると、最初から数え直します。
 
 ### 広告
 
@@ -78,7 +78,7 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 
 サイトマップ(`/sitemap.xml`)と RSS(`/feed.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
 
-- **Google**: [Search Console](https://search.google.com/search-console) にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
-- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com)に登録し、受け取った確認ファイルを `src/static/` に入れてデプロイします。確認できたら、サイトマップと RSS のアドレスを送信します。
+- **Google**: [Search Console](https://search.google.com/search-console){: target="_blank" } にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
+- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }に登録し、受け取った確認ファイルを `src/static/` に入れてデプロイします。確認できたら、サイトマップと RSS のアドレスを送信します。
 
 登録してから検索に表示されるまでは、数日から数週間かかります。

@@ -35,7 +35,7 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 ```
 {% endraw %}
 
-**技術アイコン**は [skillicons.dev](https://skillicons.dev) の画像です。アドレスの `i=` の後ろに、名前をコンマで区切って書きます。
+**技術アイコン**は [skillicons.dev](https://skillicons.dev){: target="_blank" } の画像です。アドレスの `i=` の後ろに、名前をコンマで区切って書きます。
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)

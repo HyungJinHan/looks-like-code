@@ -12,7 +12,7 @@ tags: [글 관리, 설정]
 
 두 가지가 필요합니다.
 
-- **GitHub 계정과 [Cloudflare](https://dash.cloudflare.com) 계정**. 둘 다 무료입니다.
+- **GitHub 계정과 [Cloudflare](https://dash.cloudflare.com){: target="_blank" } 계정**. 둘 다 무료입니다.
 - **인터넷에서 열리는 내 블로그**. 아직 없다면 [내 블로그로 바꾸기]({{site.url}}/posts/getting-started/)를 먼저 합니다.
 
 > 내 도메인을 쓸 생각이면 [도메인부터 연결]({{site.url}}/posts/domain-and-features/)합니다. 아래에서 블로그 주소를 두 번 적는데, 나중에 주소를 바꾸면 다시 적어야 합니다.
@@ -30,16 +30,16 @@ tags: [글 관리, 설정]
 
 로그인을 확인해 주는 작은 서버입니다. Cloudflare에 만듭니다.
 
-1. [Cloudflare](https://dash.cloudflare.com)의 **Workers & Pages**에서 **Create application**을 누르고 **Hello World**로 시작합니다.
+1. [Cloudflare](https://dash.cloudflare.com){: target="_blank" }의 **Workers & Pages**에서 **Create application**을 누르고 **Hello World**로 시작합니다.
 2. 이름을 `blog-login`처럼 짓고 **Deploy**를 누릅니다.
 3. `https://blog-login.내계정.workers.dev` 같은 주소가 생깁니다. **이 주소를 적어 둡니다.** 아래에서는 «서버 주소»라고 부릅니다.
 4. **Edit code**를 누르고, 들어 있던 코드를 모두 지웁니다.
-5. [worker.js]({{site.repo}}/blob/main/login-worker/worker.js)를 열고 코드 오른쪽 위의 복사 버튼을 누릅니다.
+5. [worker.js]({{site.repo}}/blob/main/login-worker/worker.js){: target="_blank" }를 열고 코드 오른쪽 위의 복사 버튼을 누릅니다.
 6. Cloudflare로 돌아와 붙여 넣고 **Deploy**를 누릅니다.
 
 ## 2. GitHub 앱 만들기
 
-글 관리가 내 블로그 저장소에 글을 올릴 수 있게 허락하는 앱입니다. [GitHub 앱 만들기](https://github.com/settings/apps/new)를 열고 아래 칸만 채웁니다. 나머지는 그대로 둡니다.
+글 관리가 내 블로그 저장소에 글을 올릴 수 있게 허락하는 앱입니다. [GitHub 앱 만들기](https://github.com/settings/apps/new){: target="_blank" }를 열고 아래 칸만 채웁니다. 나머지는 그대로 둡니다.
 
 | 칸 | 넣을 값 |
 | :-- | :-- |
@@ -62,7 +62,7 @@ https://blog-login.내계정.workers.dev/callback
 1. **Install App**: 내 계정 옆의 **Install**을 누르고, **Only select repositories**에서 블로그 저장소만 고릅니다.
 2. **Credentials**: **Client ID**를 적어 둡니다. `Iv`로 시작하는 값입니다. 숫자만 있는 App ID가 아닙니다.
 
-이 화면은 닫지 말고 그대로 둡니다. 닫았다면 [내 GitHub 앱](https://github.com/settings/apps)에서 **Edit**를 누릅니다.
+이 화면은 닫지 말고 그대로 둡니다. 닫았다면 [내 GitHub 앱](https://github.com/settings/apps){: target="_blank" }에서 **Edit**를 누릅니다.
 
 ## 3. 서버에 값 넣기
 
@@ -96,7 +96,7 @@ https://api.github.com/users/내아이디
 
 ## 4. 블로그에 적기
 
-[login.json]({{site.repo}}/blob/main/src/config/login.json)을 열고 오른쪽 위의 연필 버튼을 누릅니다. 빈 따옴표 안에 두 값을 넣습니다. 둘 다 공개해도 되는 값입니다.
+[login.json]({{site.repo}}/blob/main/src/config/login.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. 빈 따옴표 안에 두 값을 넣습니다. 둘 다 공개해도 되는 값입니다.
 
 ```json
 {
@@ -106,7 +106,7 @@ https://api.github.com/users/내아이디
 ```
 {: file="src/config/login.json" }
 
-**Commit changes**를 누르면 저장되고 블로그가 새로 만들어집니다. [진행 상황]({{site.repo}}/actions)이 초록색이 되면 끝난 것입니다.
+**Commit changes**를 누르면 저장되고 블로그가 새로 만들어집니다. [진행 상황]({{site.repo}}/actions){: target="_blank" }이 초록색이 되면 끝난 것입니다.
 
 내 블로그 주소 뒤에 `/admin/`을 붙여 열고 **GitHub로 로그인**을 누릅니다. 글 목록이 나오면 성공입니다.
 

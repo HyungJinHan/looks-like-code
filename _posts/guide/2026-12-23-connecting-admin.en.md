@@ -5,7 +5,7 @@ description: "Set up a GitHub App and a sign-in server to write and upload posts
 
 Connect the post manager (`/admin/`) to write and upload posts from a browser or a phone. The blog works without it: just write posts as files in the `_posts` folder.
 
-You need a GitHub account and a free [Cloudflare](https://dash.cloudflare.com) account. [Publish the blog first]({{site.url}}/posts/getting-started/), then start here.
+You need a GitHub account and a free [Cloudflare](https://dash.cloudflare.com){: target="_blank" } account. [Publish the blog first]({{site.url}}/posts/getting-started/), then start here.
 
 > To try it before connecting, run `npm run dev` on your computer and open `http://localhost:4871/admin/`.
 {: .prompt-tip }
@@ -14,7 +14,7 @@ You need a GitHub account and a free [Cloudflare](https://dash.cloudflare.com) a
 
 This allows the post manager to upload posts to your blog repository, and nowhere else.
 
-Open [the page for creating a GitHub App](https://github.com/settings/apps/new) and fill it in as below. Leave everything else as it is.
+Open [the page for creating a GitHub App](https://github.com/settings/apps/new){: target="_blank" } and fill it in as below. Leave everything else as it is.
 
 | Field | Value |
 | :-- | :-- |
@@ -32,7 +32,7 @@ Press **Create GitHub App** to open the app's settings page.
 2. Open **Install App** in the left menu and press **Install** next to your account.
 3. Choose **Only select repositories** and select only your blog repository.
 
-You will need the app's settings page again in step 2. To open it, press **Edit** in [your list of GitHub Apps](https://github.com/settings/apps).
+You will need the app's settings page again in step 2. To open it, press **Edit** in [your list of GitHub Apps](https://github.com/settings/apps){: target="_blank" }.
 
 ## 2. Set up the sign-in server
 

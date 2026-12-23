@@ -38,7 +38,7 @@ tags: [프로필, 설정]
 ```
 {% endraw %}
 
-**기술 아이콘**은 [skillicons.dev](https://skillicons.dev)의 그림입니다. 주소의 `i=` 뒤에 이름을 쉼표로 이어 적습니다.
+**기술 아이콘**은 [skillicons.dev](https://skillicons.dev){: target="_blank" }의 그림입니다. 주소의 `i=` 뒤에 이름을 쉼표로 이어 적습니다.
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)

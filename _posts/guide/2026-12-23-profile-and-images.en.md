@@ -35,7 +35,7 @@ Write it in Markdown in `src/config/about.md`. Everything that works in posts wo
 ```
 {% endraw %}
 
-**Tech icons** come from [skillicons.dev](https://skillicons.dev). List the names after `i=` in the address, separated by commas.
+**Tech icons** come from [skillicons.dev](https://skillicons.dev){: target="_blank" }. List the names after `i=` in the address, separated by commas.
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)

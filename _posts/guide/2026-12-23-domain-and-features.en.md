@@ -29,7 +29,7 @@ Then follow these steps.
 3. Press **Actions → Build and Deploy → Run workflow** to deploy again. The blog picks up the new address.
 4. If you use the post manager, change `BLOG` in Cloudflare to the new address too.
 
-> These values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) as well.
+> These values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" } as well.
 {: .prompt-info }
 
 ## Turn on optional features
@@ -38,18 +38,18 @@ Turn them on and off in **Blog settings** in the post manager. Your changes reac
 
 ### Comments
 
-Comments use [giscus](https://giscus.app). They are stored in your repository's GitHub Discussions, and visitors write with their GitHub accounts.
+Comments use [giscus](https://giscus.app){: target="_blank" }. They are stored in your repository's GitHub Discussions, and visitors write with their GitHub accounts.
 
 1. In your public repository, go to **Settings → General → Features** and turn on **Discussions**.
-2. Install the [giscus app](https://github.com/apps/giscus) on that repository.
-3. On [giscus.app](https://giscus.app), enter the repository and choose a category. Code appears near the bottom. Copy all of it.
+2. Install the [giscus app](https://github.com/apps/giscus){: target="_blank" } on that repository.
+3. On [giscus.app](https://giscus.app){: target="_blank" }, enter the repository and choose a category. Code appears near the bottom. Copy all of it.
 4. In **Blog settings**, turn on **Comments** and paste the code. The blog picks out the values it needs.
 
 The blog decides how posts are matched, and the language and colors. Colors can look different on your computer. They match once the blog is deployed.
 
 ### View counts
 
-When this is on, every post shows its view count. [myhits](https://myhits.vercel.app) does the counting. If the address of the blog or a post changes, its count starts again from zero.
+When this is on, every post shows its view count. [myhits](https://myhits.vercel.app){: target="_blank" } does the counting. If the address of the blog or a post changes, its count starts again from zero.
 
 ### Ads
 
@@ -78,7 +78,7 @@ The four values for comments are `data-repo`, `data-repo-id`, `data-category` an
 
 The sitemap (`/sitemap.xml`) and RSS (`/feed.xml`) are made for you. All you have to do is tell search engines about your blog.
 
-- **Google**: Register the address in [Search Console](https://search.google.com/search-console). Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
-- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com), put the verification file in `src/static/` and deploy. Once verified, submit the sitemap and RSS addresses.
+- **Google**: Register the address in [Search Console](https://search.google.com/search-console){: target="_blank" }. Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
+- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com){: target="_blank" }, put the verification file in `src/static/` and deploy. Once verified, submit the sitemap and RSS addresses.
 
 It takes from a few days to a few weeks to appear in search.
