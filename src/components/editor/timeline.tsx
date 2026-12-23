@@ -6,9 +6,10 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Collapse } from "@/components/ui/collapse";
 import type { ExplorerPost } from "@/lib/posts/explorer-tree";
+import { localize, type Translated } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 
-export type RecentUpdate = { title: string; url: string; date: string };
+export type RecentUpdate = Translated<{ title: string; url: string }> & { date: string };
 
 type TimelineProps = {
   /** 보고 있는 글. 없으면 최근 업데이트를 보인다 */
@@ -19,7 +20,7 @@ type TimelineProps = {
 };
 
 export function Timeline({ post, recent, defaultOpen, onNavigate }: TimelineProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(defaultOpen);
   const history = post && [
     ...(post.updated && post.updated !== post.date ? [{ label: t("수정"), date: post.updated }] : []),
@@ -49,7 +50,7 @@ export function Timeline({ post, recent, defaultOpen, onNavigate }: TimelineProp
                   <time className="text-xs text-text-dim">{date}</time>
                 </li>
               ))
-            : recent.map(({ title, url, date }, index) => (
+            : recent.map((item) => localize(item, i18n.language)).map(({ title, url, date }, index) => (
                 <li key={url}>
                   <Link
                     href={url}

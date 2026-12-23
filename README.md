@@ -8,13 +8,13 @@
 - 색 테마 네 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
 - 검색, 카테고리, 태그, RSS, 사이트맵, 공유 미리보기
 - 코드 강조, 수식, Mermaid 그래프
-- 브라우저에서 글을 쓰고 발행하는 글 관리 (골라 쓰기)
+- 브라우저에서 글을 쓰고 올리는 글 관리 (골라 쓰기)
 - 댓글, 조회수, 광고 (골라 쓰기)
 
 ## 시작하기
 
 1. **Use this template**으로 새 저장소를 만듭니다. 도메인을 따로 쓰지 않으면 이름을 `내아이디.github.io`로 짓습니다.
-2. `src/config/site.ts`에서 주소, 제목, 소개를 바꿉니다.
+2. `src/config/site.ts`에서 주소를, `src/config/blog.json`에서 제목과 소개를 바꿉니다.
 3. **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다.
 4. `main`에 커밋하면 블로그가 만들어집니다.
 
@@ -25,19 +25,20 @@ npm ci
 npm run dev
 ```
 
-http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 발행해도 파일과 GitHub는 바뀌지 않습니다.
+http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 업로드해도 파일과 GitHub는 바뀌지 않습니다.
 
 ## 바꾸는 곳
 
 | 위치 | 내용 |
 | :-- | :-- |
-| `src/config/site.ts` | 주소, 제목, 소개, 화면의 언어, 골라 쓰는 기능 |
+| `src/config/site.ts` | 주소, 글의 라이선스, 카테고리와 태그의 번역 |
+| `src/config/blog.json` | 제목, 소개, 공유 그림, 파비콘, 화면의 언어, 댓글·조회수·광고. 글 관리의 **블로그 설정**에서도 바꿉니다 |
 | `src/locales/` | 메뉴와 버튼의 영어·일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
 | `src/config/profile.json` · `about.md` | 이름, 링크, 정보 화면의 글 |
-| `src/config/admin.ts` | 글 관리 연결 |
-| `assets/img/` | 로고, 프로필 사진, 파비콘, 공유 그림 |
-| `src/static/` | `ads.txt`, 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
-| `_posts/` | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다 |
+| `src/config/admin.ts` | 글 관리 연결. 순서는 [여기](_posts/guide/2026-12-23-connecting-admin.md)에 있습니다 |
+| `assets/img/` | 로고, 프로필 사진 |
+| `src/static/` | 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
+| `_posts/` | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다. `글.en.md`·`글.ja.md`는 그 글의 번역입니다 |
 
 `src/config/template.ts`와 `contact-worker/`는 템플릿의 새 버전 알림과 문의하기에 쓰는 것이라 고치지 않아도 됩니다. 새 버전을 가져오는 방법은 [여기](_posts/guide/2026-12-23-updating.md)에 있습니다.
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
+import type { SamplesChange } from "@/lib/admin/changes";
 import { toDeletion } from "@/lib/admin/discard";
 import { editPath } from "@/lib/admin/route";
 import type { PostStatus } from "@/lib/admin/posts";
@@ -12,14 +13,17 @@ import { buttonStyle } from "@/components/ui/button";
 import { ChangedDot } from "./changed-dot";
 import { ConfirmDialog, type Confirm } from "./confirm-dialog";
 import { LIST, ROW, TOOLS } from "./post-list-style";
+import { Samples } from "./samples";
 
 const FILTERS: { label: string; status?: PostStatus }[] = [
   { label: "전체" },
-  { label: "발행됨", status: "published" },
+  { label: "공개", status: "published" },
   { label: "비공개", status: "private" },
 ];
 
-export function PostList({ rows, onNew }: { rows: Row[]; onNew: () => void }) {
+type PostListProps = { rows: Row[]; samples: Row[]; removedSamples?: SamplesChange; onNew: () => void };
+
+export function PostList({ rows, samples, removedSamples, onNew }: PostListProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<PostStatus>();
@@ -57,13 +61,22 @@ export function PostList({ rows, onNew }: { rows: Row[]; onNew: () => void }) {
           className="h-11 w-full rounded border border-field-line bg-field px-3 text-base outline-none placeholder:text-text-dim focus:border-accent lg:h-8 lg:w-[300px] lg:text-sm"
         />
       </div>
-      <PostListColumns />
+      <Samples rows={rows} samples={samples} removed={removedSamples} onAsk={setDeleting} />
+      {rows.length > 0 && <PostListColumns />}
       <ul>
         {found.map((row) => (
           <PostRow key={row.id} row={row} onDelete={() => setDeleting(toDeletion(row))} />
         ))}
       </ul>
-      {found.length === 0 && <p className="py-12 text-center text-[15px] text-text-dim">{t("조건에 맞는 글이 없습니다.")}</p>}
+      {rows.length === 0 && (
+        <div className="flex flex-col items-center gap-4 border-t px-4 py-16 text-[15px] text-text-dim lg:py-22">
+          {t("아직 쓴 글이 없습니다.")}
+          <button type="button" onClick={onNew} className={buttonStyle()}>
+            <Icon name="plus" size={16} />{t("첫 글 쓰기")}
+          </button>
+        </div>
+      )}
+      {rows.length > 0 && found.length === 0 && <p className="py-12 text-center text-[15px] text-text-dim">{t("조건에 맞는 글이 없습니다.")}</p>}
       <ConfirmDialog confirm={deleting} onClose={() => setDeleting(null)} />
     </div>
   );
@@ -91,7 +104,7 @@ function PostRow({ row: { id, title, categories, date, status, writing, changed 
         <span className="mt-0.5 flex gap-2.5 text-[13px] text-text-dim lg:contents lg:text-sm">
           <span className="flex shrink-0 items-center gap-[5px] lg:order-3">
             {isPrivate && <Icon name="lock" size={14} />}
-            {isPrivate ? t("비공개") : t("발행됨")}
+            {isPrivate ? t("비공개") : t("공개")}
             {writing && <span className="text-link">{t("· 작성 중")}</span>}
           </span>
           <span className="truncate lg:order-1">{categories.at(-1)}</span>

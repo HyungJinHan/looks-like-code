@@ -26,6 +26,7 @@ export const BROWSER_COLOR: Record<RootData["color"], Record<RootData["theme"], 
 
 /**
  * 화면이 그려지기 전에 실행해 깜빡이지 않게 한다.
+ * 언어를 고른 적이 없으면 번역한 글(/en/posts/…)은 그 글의 언어로 연다.
  * 그 뒤로도 고른 것이나 기기의 밝기가 바뀌면 보이는 모양과 주소창 색을 맞춘다.
  */
 export const preferenceScript = `(()=>{
@@ -38,7 +39,8 @@ meta.content=colors[data.color][data.theme]};
 data.themeChoice=read("${STORAGE.themeChoice}",["dark","light"],"auto");
 data.color=read("${STORAGE.color}",Object.keys(colors),"one");
 data.osChoice=read("${STORAGE.osChoice}",["mac","windows","linux"],"auto");
-data.language=read("${STORAGE.language}",${JSON.stringify(site.languages)},"${site.languages[0]}");
+const languages=${JSON.stringify(site.languages)},first=location.pathname.split("/")[1];
+data.language=read("${STORAGE.language}",languages,languages.includes(first)?first:"${site.languages[0]}");
 root.lang=${JSON.stringify(Object.fromEntries(site.languages.map((language) => [language, LANGUAGES[language].tag])))}[data.language];
 if(data.language!=="${site.languages[0]}")data.translating="";
 data.explorer=read("${STORAGE.explorer}",["closed"],"open");

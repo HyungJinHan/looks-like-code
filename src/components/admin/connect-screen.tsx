@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
+import { templateLinks } from "@/config/template";
 import { isDemo } from "@/lib/admin/demo";
 import { LIST_PATH } from "@/lib/admin/route";
+import { cn } from "@/lib/utils";
 import { BackToBlog, Card, Detail, Title } from "./card";
 
 const Code = ({ children }: { children?: ReactNode }) => (
@@ -34,7 +36,7 @@ export const ConnectScreen = () => {
       </span>
       <Title>{t("글 관리를 아직 연결하지 않았습니다")}</Title>
       <Detail>
-        <Trans i18nKey="연결하지 않아도 블로그는 그대로 쓸 수 있습니다. 글은 <code>_posts</code> 폴더에 파일로 쓰면 됩니다. 브라우저에서 글을 쓰고 발행하려면 아래 순서로 연결하세요." components={CODE} />
+        <Trans i18nKey="연결하지 않아도 블로그는 그대로 쓸 수 있습니다. 글은 <code>_posts</code> 폴더에 파일로 쓰면 됩니다. 브라우저에서 글을 쓰고 업로드하려면 아래 순서로 연결하세요." components={CODE} />
       </Detail>
       <ol className="mb-[18px] border-b">
         {STEPS.map(({ name, detail }, index) => (
@@ -49,8 +51,12 @@ export const ConnectScreen = () => {
           </li>
         ))}
       </ol>
+      <a href={templateLinks.connecting} target="_blank" rel="noopener" className={cn(buttonStyle(), "mb-3.5 w-full")}>
+        <Icon name="external" size={15} />
+        {t("자세한 안내 보기")}
+      </a>
       {isDemo ? (
-        <a href={LIST_PATH} className={buttonStyle("outline")}>
+        <a href={LIST_PATH} className={cn(buttonStyle("outline"), "w-full")}>
           {t("체험으로 돌아가기")}
         </a>
       ) : (

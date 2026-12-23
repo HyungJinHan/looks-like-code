@@ -20,6 +20,10 @@ const clean = (slug: string) => slug.normalize("NFC").replace(/[^\p{L}\p{N}_]+/g
 /** 정보 화면에 넣는 사진 */
 export const ABOUT_PREFIX = "/assets/img/about/about-";
 
+/** 블로그 설정에서 올리는 그림 */
+export const SHARE_PREFIX = "/assets/img/blog/share-";
+export const ICON_PREFIX = "/assets/img/blog/icon-";
+
 /** 새 사진이 들어갈 자리의 앞부분. 주소를 아직 정하지 않은 글은 글마다 다른 이름을 쓴다 */
 export function photoPrefix(slug: string, id: string) {
   if (id === ABOUT_ID) return ABOUT_PREFIX;

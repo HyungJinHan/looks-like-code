@@ -32,7 +32,7 @@ export function usePickedPhotos({ request, id, slug, token, onExpire }: Options)
   const add = (photo: PickedPhoto) =>
     setPhotos((list) => (isCover ? [photo] : list.some(({ path }) => path === photo.path) ? list : [...list, photo]));
 
-  /** 저장소에 이미 있는 이름. 읽지 못하면 이 브라우저에 있는 것만 피한다. 발행할 때 다시 확인한다 */
+  /** 저장소에 이미 있는 이름. 읽지 못하면 이 브라우저에 있는 것만 피한다. 올릴 때 다시 확인한다 */
   const findTaken = async () => {
     if (!taken.current) {
       const paths = await listPhotos(token).catch((error) => {

@@ -15,7 +15,7 @@ type Options<T> = {
   /** 새로 쓸 때 처음 내용 */
   blank?: T;
   draft?: Saved<T>;
-  store: { save: (item: Saved<T>) => void; remove: (id: string) => void };
+  store: { all: () => Saved<T>[]; save: (item: Saved<T>) => void; remove: (id: string) => void };
   /** 저장소에서 읽는다. 내용을 알 수 없으면 까닭을 담아 오류를 낸다 */
   read: (token: string, sha: string) => Promise<T>;
   isSame: (a: T, b: T) => boolean;
@@ -50,16 +50,18 @@ export function useDocument<T extends object>({ id, sha, blank, draft, store, re
 
   const saved = original.name === "ready" ? original.document : undefined;
   const document = draft?.document ?? saved;
-  const baseSha = draft?.sha ?? sha;
 
   const update = useCallback(
     (change: Partial<T>) => {
+      // 사진을 줄이는 사이에 다른 칸을 고쳤을 수 있어, 화면이 기억하는 것이 아니라 방금 저장한 것에 더한다
+      const latest = store.all().find((item) => item.id === id);
+      const document = latest?.document ?? saved;
       if (!document) return;
       const next = { ...document, ...change };
       if (saved && isSame(next, saved)) store.remove(id);
-      else store.save({ id, sha: baseSha, savedAt: Date.now(), document: next });
+      else store.save({ id, sha: latest ? latest.sha : sha, savedAt: Date.now(), document: next });
     },
-    [document, saved, id, baseSha, store, isSame],
+    [saved, id, sha, store, isSame],
   );
 
   return {

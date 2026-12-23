@@ -10,7 +10,7 @@ import { Tip, TipArea } from "@/components/ui/tip";
 import { admin } from "@/config/admin";
 import { site } from "@/config/site";
 import { isDemo } from "@/lib/admin/demo";
-import { ABOUT_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
+import { ABOUT_PATH, BLOG_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { AccountMenu, type Account } from "./account-menu";
@@ -22,7 +22,7 @@ export const BLOG = { href: "/", target: "_blank", rel: "noopener" };
 
 type AdminShellProps = {
   account: Account;
-  screen: "list" | "edit" | "changes" | "about";
+  screen: "list" | "edit" | "changes" | "update" | "about" | "blog";
   /** 아직 올리지 않은 것의 수 */
   changeCount?: number;
   /** 목록에서 글 쓰기 메뉴를 누르면 갈 곳 */
@@ -60,7 +60,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
             ) : (
               editPath && <SideLink icon="files" label={t("글 쓰기")} href={editPath} />
             )}
-            <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes"}>
+            <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes" || screen === "update"}>
               {changeCount > 0 && (
                 <span
                   aria-hidden="true"
@@ -71,6 +71,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
               )}
             </SideLink>
             <SideLink icon="info" label={t("정보")} href={ABOUT_PATH} isCurrent={screen === "about"} />
+            <SideLink icon="sliders" label={t("블로그 설정")} href={BLOG_PATH} isCurrent={screen === "blog"} />
           </nav>
           <div className="pb-1.5">
             <AccountMenu {...account} side="right" className={SIDE_ITEM} imageClass="size-[18px]" />

@@ -13,17 +13,17 @@ import { COLORS, THEMES } from "./settings-menu";
 const LANGUAGE_NAMES = Object.fromEntries(site.languages.map((language) => [language, LANGUAGES[language].name]));
 const SWATCHES = ["bg-syntax-keyword", "bg-syntax-string", "bg-syntax-function", "bg-syntax-number", "bg-hash"];
 
-type SettingsSheetProps = { open: boolean; onOpenChange: (open: boolean) => void };
+type SettingsSheetProps = { open: boolean; onOpenChange: (open: boolean) => void; /** 고르는 것 위에 둘 것과 그 높이 */ head?: ReactNode; headHeight?: number };
 
 /** 휴대폰 아래 메뉴의 «설정». 창 버튼이 없어 화면 모양은 고르지 않는다 */
-export const SettingsSheet = (props: SettingsSheetProps) => {
+export const SettingsSheet = ({ headHeight = 0, ...props }: SettingsSheetProps) => {
   const { t } = useTranslation();
   return (
     <BottomPanel
       {...props}
       title={t("설정")}
-      height={269}
-      closeBelow={190}
+      height={269 + headHeight}
+      closeBelow={190 + headHeight}
       resize="fixed"
       tabs={[
         { label: t("밝기"), content: <BrightnessList /> },
@@ -80,7 +80,7 @@ const LanguageList = () => {
       command="lang"
       options={LANGUAGE_NAMES}
       renderNote={(option) => option === site.languages[0] && <span className="font-sans text-[13px] text-text-dim">{t("기본", { context: "language" })}</span>}
-      note={t("메뉴와 버튼만 바뀝니다. 글은 쓴 언어 그대로 보입니다.")}
+      note={t("메뉴와 버튼이 바뀝니다. 글은 번역이 있으면 고른 언어로, 없으면 쓴 언어 그대로 보입니다.")}
     />
   );
 };

@@ -4,6 +4,7 @@ import { parseFileName } from "@/lib/posts/file-name";
 import type { Profile } from "@/lib/profile";
 import { isWebAddress } from "@/lib/sites";
 import { toSource } from "./about";
+import { findMistakes } from "./blog-form";
 import type { PostDocument } from "./document";
 import type { RepoFile } from "./github";
 import type { Plan } from "./plan";
@@ -76,7 +77,7 @@ function checkProfile({ name, job, tagline, links, email }: Profile) {
 }
 
 /** 이대로 올리면 안 되는 까닭. 비공개 글은 블로그에 만들지 않으므로 글 정보만 본다 */
-export async function findProblems({ post, about, photos }: Plan, original: ManagedPost | undefined, files: RepoFile[], posts: ManagedPost[]) {
+export async function findProblems({ post, about, blog, photos }: Plan, original: ManagedPost | undefined, files: RepoFile[], posts: ManagedPost[]) {
   const paths = new Set([...files.map(({ path }) => `/${path}`), ...photos.map(({ path }) => path)]);
   const slugs = new Set(posts.filter(({ status }) => status === "published").map(({ file }) => parseFileName(file)!.slug));
   const findBroken = async (document: PreviewSource, pageUrl: string, picture?: string) => {
@@ -86,6 +87,7 @@ export async function findProblems({ post, about, photos }: Plan, original: Mana
     if (picture?.startsWith("/") && !paths.has(picture) && !paths.has(decode(picture).replace(/\/{2,}/g, "/"))) broken.unshift(picture);
     return broken.map((address) => t("없는 사진이나 글을 가리킵니다: {{address}}", { address: decode(address) }));
   };
+  if (blog) return Object.values(findMistakes(blog));
   if (about) {
     const problems = checkProfile(about);
     return problems.length ? problems : findBroken(toSource(about), "/about/", about.avatar);
@@ -98,8 +100,8 @@ export async function findProblems({ post, about, photos }: Plan, original: Mana
   return findBroken(document, `/posts/${encodeURIComponent(document.slug)}/`, document.image?.path);
 }
 
-/** 글이 블로그에서 사라지면 열리지 않게 되는 링크가 있는 글 */
-export function findLinking(file: string, posts: ManagedPost[]) {
-  const slug = parseFileName(file)?.slug;
-  return posts.filter((post) => slug && post.file !== file && post.status === "published" && post.links.includes(slug));
+/** 글들이 블로그에서 사라지면 열리지 않게 되는 링크가 있는 글 */
+export function findLinking(files: string[], posts: ManagedPost[]) {
+  const slugs = files.flatMap((file) => parseFileName(file)?.slug ?? []);
+  return posts.filter((post) => !files.includes(post.file) && post.status === "published" && slugs.some((slug) => post.links.includes(slug)));
 }

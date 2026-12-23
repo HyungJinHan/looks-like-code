@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { getImageSources } from "@/lib/markdown/image";
-import type { Post } from "@/lib/posts";
+import { toTexts, type Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
 import { CodeLine, Declare } from "./home-code";
+import { Name } from "./name";
+import { PostLink, PostText } from "./translated";
 
 const IMAGE_SIZES = "(min-width: 640px) 120px, 76px";
 
@@ -34,10 +35,11 @@ export const PostList = ({ posts, name, start }: PostListProps) => (
 );
 
 function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirst: boolean }) {
-  const { url, title, description, date, categories, image } = post;
+  const { description, date, categories, image } = post;
+  const texts = toTexts(post);
   return (
-    <Link
-      href={url}
+    <PostLink
+      post={texts}
       prefetch={false}
       className="flex items-center gap-3 py-2 pr-2 transition-colors hover:bg-hover active:bg-selected sm:gap-6 sm:py-[7px] sm:pr-3"
     >
@@ -47,11 +49,13 @@ function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirs
           <span aria-hidden="true" className="px-2">
             |
           </span>
-          {categories.length > 1 && <span className="max-sm:hidden">{categories.slice(0, -1).join(" / ")} / </span>}
-          {categories.at(-1)}
+          {categories.length > 1 && <span className="max-sm:hidden"><Name of={categories.slice(0, -1)} /> / </span>}
+          <Name of={categories.at(-1)!} />
         </div>
         <h2 data-line={number} className="code-line code-indent text-base leading-[26px] font-medium sm:text-lg sm:leading-7">
-          <span className="quoted text-syntax-string">{title}</span>
+          <span className="quoted text-syntax-string">
+            <PostText post={texts} />
+          </span>
           <span aria-hidden="true">,</span>
         </h2>
         <div data-line={number + 1} className="code-line code-indent leading-[22px] sm:leading-6">
@@ -60,7 +64,7 @@ function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirs
               <span aria-hidden="true" className="font-mono">
                 {"// "}
               </span>
-              {description}
+              <PostText post={texts} field="description" />
             </p>
           )}
         </div>
@@ -76,6 +80,6 @@ function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirs
           className="h-[52px] w-19 shrink-0 rounded bg-white object-contain sm:h-[66px] sm:w-30"
         />
       )}
-    </Link>
+    </PostLink>
   );
 }

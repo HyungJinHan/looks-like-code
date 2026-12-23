@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
 import type { Blank } from "@/lib/admin/blanks";
-import type { Change } from "@/lib/admin/changes";
+import { isRemovalKind, isSetting, savedFiles, type Change } from "@/lib/admin/changes";
 import { findLinking } from "@/lib/admin/check";
 import type { ManagedPost } from "@/lib/admin/posts";
 import { editPath } from "@/lib/admin/route";
@@ -15,17 +15,17 @@ export const Notice = ({ color, children }: { color: string; children: ReactNode
   </div>
 );
 
-const SMALL = cn(buttonStyle("outline"), "h-11 px-3 text-sm lg:h-[30px] lg:px-3 lg:text-[13px]");
+export const SMALL = cn(buttonStyle("outline"), "h-11 px-3 text-sm lg:h-[30px] lg:px-3 lg:text-[13px]");
 
 export function StaleNotice({ change, onAccept, onUndo }: { change: Change; onAccept: () => void; onUndo: () => void }) {
   const { t } = useTranslation();
   return (
     <Notice color="border-syntax-number/60">
-      <p className="font-bold text-syntax-number">{change.kind === "about" ? t("그 사이 GitHub의 정보가 바뀌었습니다") : t("그 사이 GitHub의 글이 바뀌었습니다")}</p>
+      <p className="font-bold text-syntax-number">{change.kind === "about" ? t("그 사이 GitHub의 정보가 바뀌었습니다") : change.kind === "blog" ? t("그 사이 GitHub의 설정이 바뀌었습니다") : t("그 사이 GitHub의 글이 바뀌었습니다")}</p>
       <p className="mt-1">{t("달라진 부분을 확인하고 어떻게 할지 골라 주세요.")}</p>
       <div className="mt-2.5 flex gap-2">
         <button type="button" onClick={onAccept} className={SMALL}>
-          {change.kind === "delete" ? t("그래도 삭제") : change.kind === "about" ? t("내 것으로 덮어쓰기") : t("내 글로 덮어쓰기")}
+          {isRemovalKind(change.kind) ? t("그래도 삭제") : isSetting(change) ? t("내 것으로 덮어쓰기") : t("내 글로 덮어쓰기")}
         </button>
         <button type="button" onClick={onUndo} className={SMALL}>
           {t("되돌리기")}
@@ -59,25 +59,25 @@ export const PrivateNotice = ({ isLeaving, disabled, onMakePublic }: PrivateNoti
 /** 블로그에서 사라지는 글을 다른 글이 링크하고 있으면 알린다 */
 export function LinkNotice({ change, posts }: { change: Change; posts: ManagedPost[] }) {
   const { t } = useTranslation();
-  if (change.kind === "about") return null;
-  const leaves = change.post?.status === "published" && (change.kind === "delete" || !change.draft?.document.published);
-  const linking = leaves ? findLinking(change.id, posts) : [];
+  if (isSetting(change)) return null;
+  const leaves = change.kind === "samples" || (change.post?.status === "published" && (change.kind === "delete" || !change.draft.document.published));
+  const linking = leaves ? findLinking(savedFiles(change).map(({ path }) => path), posts) : [];
   if (!linking.length) return null;
   return (
     <Notice color="border-syntax-number/60">
       <p className="font-bold text-syntax-number">{t("이 글로 가는 링크가 있는 글 {{count}}개", { count: linking.length })}</p>
-      <p className="mt-1">{t("{{titles}}. 발행하면 그 링크는 열리지 않습니다.", { titles: linking.map(({ title }) => title).join(", ") })}</p>
+      <p className="mt-1">{t("{{titles}}. 이 글이 사라지면 그 링크는 열리지 않습니다.", { titles: linking.map(({ title }) => title).join(", ") })}</p>
     </Notice>
   );
 }
 
-/** 비워도 되는 항목이라 발행을 막지 않는다 */
+/** 비워도 되는 항목이라 업로드를 막지 않는다 */
 export const BlankNotice = ({ id, blanks }: { id: string; blanks: Blank[] }) => {
   const { t } = useTranslation();
   return (
     <section aria-label={t("비어 있는 항목")} className="rounded-md border border-syntax-number/60 px-3 pt-2.5 pb-1 text-sm leading-relaxed lg:text-[13px]">
       <p className="font-bold text-syntax-number">{t("비어 있는 항목이 있습니다")}</p>
-      <p className="mb-2">{t("채우지 않아도 발행할 수 있습니다.")}</p>
+      <p className="mb-2">{t("채우지 않아도 업로드할 수 있습니다.")}</p>
       <ul>
         {blanks.map(({ part, name, detail }) => (
           <li key={part} className="border-t py-2">

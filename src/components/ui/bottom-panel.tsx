@@ -22,6 +22,8 @@ type BottomPanelProps = {
   /** fixed 는 끌어 내려 닫기만 하고, locked 는 끌 수 없다 */
   resize?: "free" | "fixed" | "locked";
   tabs: { label: string; content: ReactNode }[];
+  /** 탭 위에 늘 보이는 것 */
+  head?: ReactNode;
 };
 
 /** 휴대폰에서 아래 메뉴 위로 올라오는 창. PC 의 터미널처럼 윗줄을 끌어 크기를 바꾼다. 바꾼 크기는 닫았다 열어도 남는다 */
@@ -45,13 +47,13 @@ export function BottomPanel({ open, onOpenChange, title, height, ...body }: Bott
   );
 }
 
-type PanelBodyProps = Pick<BottomPanelProps, "closeBelow" | "resize" | "tabs"> & {
+type PanelBodyProps = Pick<BottomPanelProps, "closeBelow" | "resize" | "tabs" | "head"> & {
   size: number;
   onResize: (size: number) => void;
   onClose: () => void;
 };
 
-function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs }: PanelBodyProps) {
+function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs, head }: PanelBodyProps) {
   const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const start = useRef<{ y: number; height: number } | null>(null);
@@ -89,19 +91,22 @@ function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs 
         onPointerMove={drag}
         onPointerUp={drop}
         onPointerCancel={drop}
-        className="relative flex h-[45px] shrink-0 touch-none items-center justify-between border-b px-4 select-none"
+        className="relative shrink-0 touch-none border-b select-none"
       >
         <span aria-hidden="true" className="absolute top-[5px] left-1/2 h-[3px] w-9 -translate-x-1/2 rounded-full bg-guide" />
-        <Tabs.List aria-label={title(tabs)} className="flex gap-[22px]">
-          {tabs.map(({ label }, index) => (
-            <TabTrigger key={index} value={`${index}`} className="h-11 text-sm">
-              {label}
-            </TabTrigger>
-          ))}
-        </Tabs.List>
-        <Dialog.Close aria-label={t("닫기")} className="-mr-3.5 flex size-11 items-center justify-center text-text-dim">
-          <Icon name="close" size={18} />
-        </Dialog.Close>
+        {head}
+        <div className="flex h-11 items-center justify-between px-4">
+          <Tabs.List aria-label={title(tabs)} className="flex gap-[22px]">
+            {tabs.map(({ label }, index) => (
+              <TabTrigger key={index} value={`${index}`} className="h-11 text-sm">
+                {label}
+              </TabTrigger>
+            ))}
+          </Tabs.List>
+          <Dialog.Close aria-label={t("닫기")} className="-mr-3.5 flex size-11 items-center justify-center text-text-dim">
+            <Icon name="close" size={18} />
+          </Dialog.Close>
+        </div>
       </div>
       {/* 언어를 바꾸면 이름이 달라지므로 차례로 구분한다 */}
       {tabs.map(({ content }, index) => (

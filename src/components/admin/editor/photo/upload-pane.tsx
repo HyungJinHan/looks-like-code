@@ -10,7 +10,7 @@ import { ACCEPT } from "@/lib/admin/photos/prepare";
 const NOTES: { icon: IconName; text: string }[] = [
   { icon: "image", text: "PNG · JPG · WebP · GIF, 한 장에 10MB까지" },
   { icon: "lock", text: "저장소가 공개라 사진에 담긴 촬영 위치는 지우고, 너비 1600px보다 큰 사진은 줄입니다. 움직이는 GIF는 그대로 둡니다." },
-  { icon: "branch", text: "사진은 글을 발행할 때 함께 GitHub에 올라갑니다. 그 전에는 이 브라우저에만 있습니다." },
+  { icon: "branch", text: "사진은 글을 업로드할 때 함께 GitHub에 올라갑니다. 그 전에는 이 브라우저에만 있습니다." },
 ];
 
 export function UploadPane({ multiple, onFiles }: { multiple: boolean; onFiles: (files: File[]) => void }) {

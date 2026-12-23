@@ -21,6 +21,8 @@ export default function CategoriesPage() {
   );
 }
 
+const toTitle = ({ title, url, translations }: ExplorerPost) => ({ title, url, translations });
+
 const allPosts = ({ folders, posts }: ExplorerFolder): ExplorerPost[] => [...posts, ...folders.flatMap(allPosts)];
 
 function toFolder(folder: ExplorerFolder): CategoryItem {
@@ -33,9 +35,9 @@ function toFolder(folder: ExplorerFolder): CategoryItem {
     href: categoryPath(name),
     name,
     count,
-    summary: latest.map(({ title }) => title).join(", "),
+    latest: latest.map(toTitle),
     date: latest[0].date,
   };
 }
 
-const toPost = ({ title, url, date }: ExplorerPost): CategoryItem => ({ type: "post", href: url, name: title, date });
+const toPost = (post: ExplorerPost): CategoryItem => ({ type: "post", post: toTitle(post), date: post.date });

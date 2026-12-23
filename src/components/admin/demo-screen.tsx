@@ -8,8 +8,8 @@ import { BackToBlog, Card, Detail, Title } from "./card";
 
 const POINTS = [
   { icon: "check", color: "text-code", text: "내 컴퓨터에 있는 글과 사진이 그대로 보입니다" },
-  { icon: "check", color: "text-code", text: "글쓰기, 미리보기, 발행 화면을 모두 써 볼 수 있습니다" },
-  { icon: "close", color: "text-hash", text: "발행해도 저장되지 않습니다. 파일도 GitHub도 바뀌지 않습니다" },
+  { icon: "check", color: "text-code", text: "글쓰기, 미리보기, 업로드 화면을 모두 써 볼 수 있습니다" },
+  { icon: "close", color: "text-hash", text: "업로드해도 저장되지 않습니다. 파일도 GitHub도 바뀌지 않습니다" },
 ] as const;
 
 /** 로컬에서 로그인 대신 나온다 */

@@ -1,6 +1,6 @@
-// 이미지와 src/static 의 파일을 Next.js 가 내보내는 public/ 으로 옮긴다. ads.txt 나 검색 엔진 확인 파일은 src/static 에 넣는다.
+// 이미지와 src/static 의 파일을 Next.js 가 내보내는 public/ 으로 옮긴다. 검색 엔진 확인 파일은 src/static 에 넣는다.
 // 원본은 그대로 두므로 글은 지금처럼 assets/img 를 쓴다.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const files = ["assets/img", "THIRD_PARTY_NOTICES.md"];
 
@@ -8,6 +8,14 @@ rmSync("public", { recursive: true, force: true });
 mkdirSync("public/assets", { recursive: true });
 cpSync("src/static", "public", { recursive: true });
 for (const file of files) cpSync(file, `public/${file}`, { recursive: true });
+
+// 애드센스 번호를 적었으면 ads.txt 를 만든다. src/static 에 직접 넣은 것이 있으면 빠진 줄만 더한다
+const { adsenseClient } = JSON.parse(readFileSync("src/config/blog.json", "utf8"));
+if (adsenseClient) {
+  const publisher = adsenseClient.replace("ca-", "");
+  const written = existsSync("public/ads.txt") ? readFileSync("public/ads.txt", "utf8").trimEnd() : "";
+  if (!written.includes(publisher)) writeFileSync("public/ads.txt", `${written && `${written}\n`}google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
+}
 
 // 수식 모양과 글꼴. 수식이 있는 글에서만 불러온다
 const katex = "node_modules/katex/dist";

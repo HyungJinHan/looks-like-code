@@ -1,9 +1,11 @@
 import { EditorPage } from "@/components/editor/editor-page";
 import { FolderIcon, Icon } from "@/components/icons";
+import { Name } from "@/components/post/name";
 import { TagLink } from "@/components/post/tag-link";
+import { PostTitles } from "@/components/post/translated";
 import { T } from "@/components/ui/t";
 import { navigation } from "@/config/navigation";
-import type { Term } from "@/lib/posts";
+import { toTexts, type Term } from "@/lib/posts";
 import { formatDate } from "@/lib/posts/date";
 import { getParentCategory, getTagsUsedWith } from "@/lib/posts/related";
 import { ChipList, DetailFacts, DetailHeader, DetailSection, type Fact } from "./detail";
@@ -21,9 +23,9 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
   const latest = formatDate(posts[0].date);
   return (
     <EditorPage
-      title={name}
+      title={<Name of={name} />}
       icon={<Icon name={isTag ? "tag" : "folder"} size={14} />}
-      crumbs={[{ label: <T k={section.label} />, href: section.href }, { label: name }]}
+      crumbs={[{ label: <T k={section.label} />, href: section.href }, { label: <Name of={name} /> }]}
       stackAside
       aside={
         <>
@@ -32,7 +34,7 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
               [<T key="posts" k="글" />, <T key="count" k="{{count}}개" values={{ count: posts.length }} />],
               [<T key="first" k="첫 글" />, formatDate(posts[posts.length - 1].date)],
               [<T key="latest" k="최근 글" />, latest],
-              ...(parent ? [[<T key="parent" k="상위 카테고리" />, parent] as Fact] : []),
+              ...(parent ? [[<T key="parent" k="상위 카테고리" />, <Name key="name" of={parent} />] as Fact] : []),
             ]}
           />
           {tags.length > 0 && (
@@ -53,9 +55,9 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
             {isTag ? <Icon name="tag" size={64} strokeWidth={1.4} className="text-link" /> : <FolderIcon size={64} />}
           </span>
         }
-        name={name}
+        name={<Name of={name} />}
         meta={[
-          parent ?? <T k={section.label} />,
+          parent ? <Name key="parent" of={parent} /> : <T key="kind" k={section.label} />,
           <T key="posts" k="글 {{count}}" values={{ count: posts.length }} />,
           <T key="latest" k="최근 글 {{date}}" values={{ date: latest }} />,
         ]}
@@ -72,8 +74,6 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
 }
 
 /** 따로 적어 둔 설명이 없으므로 먼저 쓴 글의 제목으로 대신한다 */
-function summarize({ posts }: Term) {
-  const titles = posts.slice(-SUMMARY_LIMIT).reverse().map(({ title }) => title).join(", ");
-  const rest = posts.length - SUMMARY_LIMIT;
-  return rest > 0 ? <T k="{{titles}} 외 {{count}}개" values={{ titles, count: rest }} /> : titles;
-}
+const summarize = ({ posts }: Term) => (
+  <PostTitles posts={posts.slice(-SUMMARY_LIMIT).reverse().map(toTexts)} rest={posts.length - SUMMARY_LIMIT} />
+);

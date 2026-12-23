@@ -46,7 +46,7 @@ export function LanguageMenu() {
               </RadioGroup.Item>
             ))}
           </RadioGroup.Root>
-          <p className="mt-1 border-t px-2.5 pt-2 pb-1.5 text-xs leading-normal break-keep text-text-dim">{t("메뉴와 버튼만 바뀝니다. 글은 쓴 언어 그대로 보입니다.")}</p>
+          <p className="mt-1 border-t px-2.5 pt-2 pb-1.5 text-xs leading-normal break-keep text-text-dim">{t("메뉴와 버튼이 바뀝니다. 글은 번역이 있으면 고른 언어로, 없으면 쓴 언어 그대로 보입니다.")}</p>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

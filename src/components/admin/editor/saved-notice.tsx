@@ -9,10 +9,10 @@ import { t } from "@/lib/i18n";
 export const savedText = (hasFailed: boolean, isChanged: boolean) =>
   hasFailed ? t("저장하지 못했습니다. 브라우저의 저장 공간을 확인하세요") : isChanged ? t("이 브라우저에 임시 저장됨") : t("바뀐 내용 없음");
 
-type SavedNoticeProps = { hasFailed: boolean; isChanged: boolean };
+type SavedNoticeProps = { hasFailed: boolean; isChanged: boolean; /** 글이 아니라 정보나 설정 */ isSetting?: boolean };
 
 /** 저장을 누르면 잠깐 보인다. 블로그에 올라간 것으로 잘못 알지 않게 한다 */
-export function SavedNotice({ hasFailed, isChanged }: SavedNoticeProps) {
+export function SavedNotice({ hasFailed, isChanged, isSetting }: SavedNoticeProps) {
   const { t } = useTranslation();
   const [isShown, setIsShown] = useState(true);
   useEffect(() => {
@@ -23,7 +23,7 @@ export function SavedNotice({ hasFailed, isChanged }: SavedNoticeProps) {
   const [title, detail] = hasFailed
     ? [t("저장하지 못했습니다"), t("브라우저의 저장 공간을 확인하세요.")]
     : isChanged
-      ? [t("이 브라우저에 저장했습니다"), t("블로그에는 발행해야 나옵니다.")]
+      ? [t("이 브라우저에 저장했습니다"), isSetting ? t("블로그에는 적용해야 나옵니다.") : t("블로그에는 업로드해야 나옵니다.")]
       : [t("바뀐 내용이 없습니다"), ""];
   return (
     <div

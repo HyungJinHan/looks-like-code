@@ -4,6 +4,7 @@ import { AboutContent } from "@/components/section/about-content";
 import { ChipList, DetailFacts, DetailSection, type Fact } from "@/components/section/detail";
 import { PostCalendar } from "@/components/section/post-calendar";
 import { ProfileContact, ProfileHeader } from "@/components/section/profile";
+import { Name } from "@/components/post/name";
 import { ChipLink } from "@/components/post/tag-link";
 import { T } from "@/components/ui/t";
 import { getAbout } from "@/lib/about";
@@ -51,7 +52,7 @@ export default function AboutPage() {
               <ChipList>
                 {topCategories.map(({ name }) => (
                   <ChipLink key={name} href={categoryPath(name)}>
-                    {name}
+                    <Name of={name} />
                   </ChipLink>
                 ))}
               </ChipList>

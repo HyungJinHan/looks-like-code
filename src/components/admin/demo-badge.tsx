@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { isDemo } from "@/lib/admin/demo";
 
-const NOTICE = "발행해도 저장되지 않습니다";
+const NOTICE = "업로드해도 저장되지 않습니다";
 
 export const DemoBadge = (): ReactNode => {
   const { t } = useTranslation();

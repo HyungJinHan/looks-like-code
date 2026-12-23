@@ -20,6 +20,17 @@ const schema = z.object({
   image: z.object({ path: z.string(), alt: z.string().default("Preview Image") }).optional(),
 });
 
+/** 번역에는 옮긴 것만 적는다. 카테고리와 태그, 날짜는 원본을 따르고 나머지도 적지 않으면 원본을 따른다 */
+const translationSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  math: z.boolean().optional(),
+  mermaid: z.boolean().optional(),
+  published: z.boolean().default(true),
+  "image-path": z.string().optional(),
+  image: schema.shape.image,
+});
+
 export type FrontMatter = z.infer<typeof schema>;
 
 const FENCE = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
@@ -30,11 +41,14 @@ export function splitSource(source: string) {
   return match && { header: match[1], body: text.slice(match[0].length) };
 }
 
-/** 머리말이 없으면 글이 아니므로 null */
-export function parseFrontMatter(source: string, name: string) {
+function parse<T>(type: z.ZodType<T>, source: string, name: string) {
   const parts = splitSource(source);
   if (!parts) return null;
-  const result = schema.safeParse(load(parts.header));
+  const result = type.safeParse(load(parts.header));
   if (!result.success) throw new Error(`${name} ${t("머리말 오류")}\n${z.prettifyError(result.error)}`);
   return { data: result.data, body: parts.body };
 }
+
+/** 머리말이 없으면 글이 아니므로 null */
+export const parseFrontMatter = (source: string, name: string) => parse(schema, source, name);
+export const parseTranslation = (source: string, name: string) => parse(translationSchema, source, name);
