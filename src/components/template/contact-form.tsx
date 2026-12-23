@@ -13,7 +13,13 @@ import { cn } from "@/lib/utils";
 const FIELD =
   "block w-full rounded border border-field-line bg-field px-3 text-base text-text-strong outline-none placeholder:text-text-dim focus:border-accent lg:text-sm";
 
-const ERRORS: Record<SendError, string> = {
+/** 문의 서버는 설명 사이트에서 온 것만 받으므로 로컬에서는 올리지 않는다 */
+const isLocal = process.env.NODE_ENV === "development";
+
+type Problem = SendError | "local";
+
+const ERRORS: Record<Problem, string> = {
+  local: "로컬에서는 올리지 않습니다. 배포한 사이트에서 올릴 수 있습니다.",
   not_human: "사람이 보낸 것인지 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.",
   failed: "올리지 못했습니다. 적은 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.",
 };
@@ -44,9 +50,9 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [picked, setPicked] = useState<string>();
-  const [status, setStatus] = useState<"idle" | "sending" | SendError>("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | Problem>("idle");
   const versionInUrl = useVersionInUrl();
-  const { box, getToken, renew } = useTurnstile(hasServer ? template.turnstileKey : "");
+  const { box, getToken, renew } = useTurnstile(hasServer && !isLocal ? template.turnstileKey : "");
   const version = picked ?? versionInUrl ?? versions[0];
   const options = versionInUrl && !versions.includes(versionInUrl) ? [versionInUrl, ...versions] : versions;
   const isReady = title.trim() !== "" && body.trim() !== "";
@@ -59,6 +65,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
       open(newIssueUrl(contact), "_blank", "noopener");
       return;
     }
+    if (isLocal) return setStatus("local");
     setStatus("sending");
     const token = await getToken();
     const result = token ? await sendContact(contact, token) : { error: "not_human" as const };
@@ -137,7 +144,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
       <div ref={box} />
       {status in ERRORS && (
         <p role="alert" className="mb-3.5 text-[15px] text-hash lg:text-sm">
-          {ERRORS[status as SendError]}
+          {ERRORS[status as Problem]}
         </p>
       )}
       <button type="submit" disabled={!isReady || status === "sending"} className={cn(buttonStyle(), "w-full lg:h-9 lg:w-auto lg:px-[22px]")}>

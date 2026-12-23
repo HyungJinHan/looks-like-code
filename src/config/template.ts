@@ -8,7 +8,7 @@ export const template = {
   repo: "HyungJinHan/looks-like-code",
   site: "https://template.hyungjinhan.com",
   /** 문의를 GitHub 에 대신 올리는 서버(contact-worker). 둘 중 하나라도 비면 GitHub 의 새 이슈 화면으로 보낸다 */
-  contactServer: "" as string,
+  contactServer: "https://template-contact.han1210-36.workers.dev/" as string,
   /** Cloudflare Turnstile 의 사이트 키. 공개해도 되는 값이다 */
   turnstileKey: "0x4AAAAAAG9rFSIIscQXi7W7" as string,
 } as const;
