@@ -1,0 +1,42 @@
+---
+title: "A look around the screen"
+description: "The explorer, search, terminal and shortcuts"
+---
+
+This is what your visitors see. They can read it as a blog even if they have never used a code editor.
+
+## On a computer
+
+| Place | What it does |
+| :-- | :-- |
+| Top | Search posts. Pressing `/` opens it too |
+| Far left | Go to Home, Categories, Tags, Archives and About. Your profile and settings (gear) are at the bottom |
+| Post explorer | Categories appear as folders and posts as files |
+| Timeline | When the current post was published and edited. On other screens, recently changed posts |
+| Right of a post | On this page (outline) |
+| Bottom | The status bar. Press **Terminal** to open the terminal |
+
+## On a phone
+
+Use the menu at the bottom to move around. While you read a post, it also shows **Outline**. The menu at the top left opens the post explorer.
+
+## Terminal
+
+On a computer, `Ctrl` + `` ` `` opens and closes it too. Type a command, or press the words on the screen to run them.
+
+| Command | What it does |
+| :-- | :-- |
+| `ls` | List posts and folders |
+| `cd folder` | Go into a folder. `cd ..` goes up |
+| `open post` | Open a post. Part of the title is enough |
+| `grep word` | Find posts by title |
+| `theme` | Switch between light and dark |
+| `whoami` | About the blog's owner |
+| `game` | Play a game |
+| `clear` | Clear the screen |
+
+Press `Tab` while typing a name to complete it. If you forget a command, type `help`.
+
+## Settings
+
+Use the gear to choose the color theme, light or dark, and the language. Your choices are saved only in that browser, so other visitors' screens do not change.

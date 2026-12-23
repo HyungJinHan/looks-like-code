@@ -1,0 +1,69 @@
+---
+title: "Write in the post manager"
+description: "Write, upload, edit and delete posts in your browser"
+---
+
+Open your blog's address with `/admin/` at the end. If you have not connected it yet, start with [Connect the post manager]({{site.url}}/posts/connecting-admin/). It works on computers and phones.
+
+## Write a new post
+
+1. Press **New post**.
+2. In **Post info**, enter the title, description, address, category and tags. Keep the address short and in English. You cannot change it once the post is public.
+3. Write the post. **Preview** shows how it will look on the blog.
+
+Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
+
+> Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
+{: .prompt-info }
+
+## Drafts
+
+Your writing is saved as you go, and you can leave and come back to it. But it is saved **only in the browser you are using**.
+
+- You cannot continue on another device. To do that, save the post as private.
+- If you clear the browser's site data, drafts are cleared too.
+
+## Upload
+
+In **Changes**, choose a post to see the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
+
+Only the post you choose is uploaded, even if you edited several. Unfinished posts are not uploaded with it.
+
+The commit message is written for you from what you did, such as `docs: add Balancing trees`. You can change it before uploading.
+
+If something is missing or a link is broken, you are told before you upload.
+
+### Private posts
+
+New posts start as private. Press **Save as private** to save a post to GitHub without showing it on the blog. To show it on the blog, press **Make public** and upload.
+
+> If your repository is public, anyone can see private posts on GitHub. Do not write anything that must stay secret.
+{: .prompt-warning }
+
+## Edit and delete
+
+Press a post in the list to edit it, or the trash can to delete it. Either way, the blog changes only after you press **Upload** or **Delete** in **Changes**. Until then, you can undo it.
+
+Deleted posts and earlier versions stay in the commit history on GitHub. If you delete a post that has translation files, they are deleted too.
+
+## Change About and blog settings
+
+In **About** in the left menu, edit your name, links and the text of the About page. In **Blog settings**, change the title, share image and favicon, and turn languages, comments, view counts and ads on or off. On a phone, both are under **Settings** at the bottom.
+
+They appear separately from posts, under **Settings** in **Changes**, and the blog changes only after you press **Apply**. After you apply blog settings, press the **Revert** button that appears to go back to the previous settings. Posts you uploaded since then stay.
+
+For the steps to turn on comments and ads, see [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/).
+
+## Common shortcuts
+
+On a Mac, press `⌘` instead of `Ctrl`.
+
+| Shortcut | What it does |
+| :-- | :-- |
+| `Ctrl` + `S` | Save. The blog changes only after you upload |
+| `Ctrl` + `Enter` | Go to upload |
+| `Ctrl` + `B` | Bold |
+| `Ctrl` + `K` | Link |
+| `Alt` + `↑` `↓` | Move the line |
+
+The rest are in the **Shortcuts** tab on a computer.
