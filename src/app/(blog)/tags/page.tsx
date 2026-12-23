@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Name } from "@/components/post/name";
 import { SectionPage } from "@/components/section/section-page";
 import { t } from "@/lib/i18n";
 import { getTags } from "@/lib/posts";
@@ -19,7 +20,7 @@ export default function TagsPage() {
               prefetch={false}
               className="flex h-9 items-center gap-[7px] rounded border border-field-line px-[11px] text-[15px] text-link transition-colors hover:bg-hover active:bg-selected lg:h-[30px] lg:px-2.5 lg:text-sm"
             >
-              {name}
+              <Name of={name} />
               <span className="text-xs text-text-dim">{posts.length}</span>
             </Link>
           </li>

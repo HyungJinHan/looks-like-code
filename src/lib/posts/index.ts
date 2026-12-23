@@ -50,7 +50,11 @@ function findTranslations(files: string[]) {
     const name = parseTranslationName(file);
     if (!name) continue;
     const { language, original } = name;
-    if (!files.includes(original)) throw new Error(t("{{file}}: 원본 글이 없습니다. {{original}} 파일이 있어야 합니다.", { file, original }));
+    // 원본만 지웠을 때 남은 번역이 블로그를 멈추거나 따로 보이지 않게 한다
+    if (!files.includes(original)) {
+      console.warn(t("{{file}}: 원본 글({{original}})이 없어 보이지 않습니다. 지워도 됩니다.", { file, original }));
+      continue;
+    }
     if (language === defaultLanguage || !site.languages.includes(language)) continue;
     translations.set(original, [...(translations.get(original) ?? []), { language, file }]);
   }

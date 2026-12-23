@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type DetailHeaderProps = {
   icon: ReactNode;
-  name: string;
+  name: ReactNode;
   meta: ReactNode[];
   description: ReactNode;
   actions?: ReactNode;

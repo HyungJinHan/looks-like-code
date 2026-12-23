@@ -1,5 +1,6 @@
 import { EditorPage } from "@/components/editor/editor-page";
 import { FolderIcon, Icon } from "@/components/icons";
+import { Name } from "@/components/post/name";
 import { TagLink } from "@/components/post/tag-link";
 import { PostTitles } from "@/components/post/translated";
 import { T } from "@/components/ui/t";
@@ -22,9 +23,9 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
   const latest = formatDate(posts[0].date);
   return (
     <EditorPage
-      title={name}
+      title={<Name of={name} />}
       icon={<Icon name={isTag ? "tag" : "folder"} size={14} />}
-      crumbs={[{ label: <T k={section.label} />, href: section.href }, { label: name }]}
+      crumbs={[{ label: <T k={section.label} />, href: section.href }, { label: <Name of={name} /> }]}
       stackAside
       aside={
         <>
@@ -33,7 +34,7 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
               [<T key="posts" k="글" />, <T key="count" k="{{count}}개" values={{ count: posts.length }} />],
               [<T key="first" k="첫 글" />, formatDate(posts[posts.length - 1].date)],
               [<T key="latest" k="최근 글" />, latest],
-              ...(parent ? [[<T key="parent" k="상위 카테고리" />, parent] as Fact] : []),
+              ...(parent ? [[<T key="parent" k="상위 카테고리" />, <Name key="name" of={parent} />] as Fact] : []),
             ]}
           />
           {tags.length > 0 && (
@@ -54,9 +55,9 @@ export function TermPage({ kind, term }: { kind: "category" | "tag"; term: Term 
             {isTag ? <Icon name="tag" size={64} strokeWidth={1.4} className="text-link" /> : <FolderIcon size={64} />}
           </span>
         }
-        name={name}
+        name={<Name of={name} />}
         meta={[
-          parent ?? <T k={section.label} />,
+          parent ? <Name key="parent" of={parent} /> : <T key="kind" k={section.label} />,
           <T key="posts" k="글 {{count}}" values={{ count: posts.length }} />,
           <T key="latest" k="최근 글 {{date}}" values={{ date: latest }} />,
         ]}

@@ -9,7 +9,7 @@ import { formatDate, toKstIso } from "@/lib/posts/date";
 import { categoryPath } from "@/lib/posts/paths";
 import { slugify } from "@/lib/posts/slug";
 import { originalPath } from "@/lib/posts/translation";
-import { fullTitle } from "./post-title";
+import { Name } from "./name";
 
 /** 조회 수는 블로그 주소와 글 주소로 쌓인다. 번역은 원본과 함께 센다. 둘 중 하나가 바뀌면 처음부터 다시 센다 */
 const viewBadge = (post: Post) =>
@@ -20,13 +20,15 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
   const updated = post.updatedAt && formatDate(post.updatedAt);
   return (
     <header className="pb-1">
-      <h1 className="mb-3.5 text-2xl leading-[1.3] font-bold text-heading lg:mb-5 lg:text-[32px]">{fullTitle(post)}</h1>
+      <h1 className="mb-3.5 text-2xl leading-[1.3] font-bold text-heading lg:mb-5 lg:text-[32px]">
+        [<Name of={post.categories[1] ?? post.categories[0]} />] {post.title}
+      </h1>
       <Link
         href={categoryPath(post.categories.at(-1)!)}
         className="inline-flex items-center gap-2 text-[17px] text-link hover:underline lg:text-lg"
       >
         <Icon name="folder" size={20} />
-        {post.categories.join(" / ")}
+        <Name of={post.categories} />
       </Link>
       <p className="mt-2 mb-3 text-[17px] text-heading">{post.description}</p>
       <div className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-text-dim">

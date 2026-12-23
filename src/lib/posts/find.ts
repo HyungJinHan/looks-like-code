@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { nameOf, t } from "@/lib/i18n";
 import type { IconName } from "@/components/icons";
 import { isCurrent, navigation } from "@/config/navigation";
 import type { ExplorerFolder, ExplorerPost } from "./explorer-tree";
@@ -49,7 +49,7 @@ export function describePage(pathname: string, folders: ExplorerFolder[]): PageI
       kind: "post",
       icon: "markdown",
       title,
-      crumbs: [...categories.map((label) => ({ label, href: categoryPath(label) })), { label: title }],
+      crumbs: [...categories.map((name) => ({ label: nameOf(name), href: categoryPath(name) })), { label: title }],
     };
   }
   const section = navigation.find(({ href }) => isCurrent(href, pathname)) ?? navigation[0];
@@ -65,7 +65,7 @@ export function describePage(pathname: string, folders: ExplorerFolder[]): PageI
   }
   const slug = lastSegment(pathname);
   const isTag = section.icon === "tag";
-  const title = (!isTag && findFolderName(folders, slug)) || slug;
+  const title = nameOf((!isTag && findFolderName(folders, slug)) || slug);
   return {
     kind: "detail",
     icon: isTag ? "tag" : "folder",

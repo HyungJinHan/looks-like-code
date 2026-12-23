@@ -1,5 +1,6 @@
 import "server-only";
 
+import { nameOf } from "@/lib/i18n";
 import type { Language } from "@/lib/languages";
 import { renderPlain } from "@/lib/markdown";
 import { getPosts } from "@/lib/posts";
@@ -18,8 +19,8 @@ export const getSearchItems = (language: Language) =>
       ({ title, url, categories, tags, markdown }): SearchItem => ({
         title,
         url,
-        categories,
-        tags,
+        categories: categories.map((name) => nameOf(name, language)),
+        tags: tags.map((name) => nameOf(name, language)),
         text: toPlainText(renderPlain(markdown.replace(MERMAID, ""))),
       }),
     );

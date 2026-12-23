@@ -11,6 +11,7 @@ import { readingMinutes } from "@/lib/posts/reading-time";
 import { postVersion } from "@/lib/posts/version";
 import { postJsonLd } from "@/lib/seo/metadata";
 import { LanguageSwitch } from "./language-switch";
+import { Name } from "./name";
 import { OutlineSheet } from "./outline-sheet";
 import { PostContent } from "./post-content";
 import { PostFooter } from "./post-footer";
@@ -28,7 +29,7 @@ export function PostView({ post }: { post: Post }) {
       title={post.title}
       homeTab
       icon={<MarkdownIcon size={11} />}
-      crumbs={[...post.categories.map((label) => ({ label, href: categoryPath(label) })), { label: post.title }]}
+      crumbs={[...post.categories.map((name) => ({ label: <Name key={name} of={name} />, href: categoryPath(name) })), { label: post.title }]}
       aside={toc.length > 0 && <Toc items={toc} />}
       panel={<PostPanel post={post} />}
     >

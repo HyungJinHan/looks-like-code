@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FolderIcon, Icon, MarkdownIcon } from "@/components/icons";
+import { Name } from "@/components/post/name";
 import { Collapse } from "@/components/ui/collapse";
+import { nameOf } from "@/lib/i18n";
 import { localize, type Translated } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +36,7 @@ export function CategoryGroup({ name, count, items }: CategoryGroupProps) {
             size={12}
             className={cn("shrink-0 text-text-dim transition-transform", open && "rotate-90")}
           />
-          <span className="flex-1 truncate">{name}</span>
+          <span className="flex-1 truncate"><Name of={name} /></span>
           <span className="min-w-5 rounded-full bg-selected px-1.5 text-center text-[11px] leading-[18px] font-normal text-text">
             {count}
           </span>
@@ -59,7 +61,7 @@ function CategoryRow(item: CategoryItem) {
   const { type, date } = item;
   const { href, name, count, summary } =
     item.type === "folder"
-      ? { ...item, summary: item.latest.map((post) => titleOf(post).title).join(", ") }
+      ? { ...item, name: nameOf(item.name, i18n.language), summary: item.latest.map((post) => titleOf(post).title).join(", ") }
       : { href: titleOf(item.post).url, name: titleOf(item.post).title };
   return (
     <Link

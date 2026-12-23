@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { Name } from "@/components/post/name";
 import { calendarCells, type Calendar, type CalendarDay } from "@/lib/archive/calendar";
 import { localize } from "@/lib/posts/translation";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,7 @@ function Years({ years, legend }: Calendar) {
         {legend.map(({ name, color }) => (
           <li key={name} className="flex items-center gap-1.5">
             <span aria-hidden="true" style={{ background: color }} className="size-[9px] rounded-full" />
-            {name}
+            <Name of={name} />
           </li>
         ))}
       </ul>

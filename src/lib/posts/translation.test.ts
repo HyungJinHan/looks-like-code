@@ -49,10 +49,12 @@ test("옮긴 것만 바꾸고 나머지는 원본을 따른다", async () => {
   expect(toTexts(post)).toEqual({ url: "/posts/tree/", title: "트리", description: "설명", translations: { en: { url: "/en/posts/tree/", title: "Tree", description: "About trees" } } });
 });
 
-test("원본이 없는 번역은 어느 파일인지 알려 준다", async () => {
+test("원본을 지우면 남은 번역도 보이지 않는다", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   write("tree.en", TRANSLATED);
-  const { getPosts } = await import(".");
-  expect(() => getPosts()).toThrow("_posts/2026-01-01-tree.md");
+  const { getPosts, getTranslatedPosts } = await import(".");
+  expect([...getPosts(), ...getTranslatedPosts()]).toEqual([]);
+  expect(warn.mock.calls[0][0]).toContain("_posts/2026-01-01-tree.en.md");
 });
 
 test("목록은 고른 언어로 바꾸고, 어느 언어의 주소로 열어도 같은 글을 찾는다", () => {

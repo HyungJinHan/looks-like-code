@@ -34,6 +34,21 @@ export const site = {
   license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
 } as const;
 
+/** 카테고리와 태그를 다른 언어로 볼 때의 이름. 적지 않은 것은 글에 쓴 이름 그대로 보이고, 주소는 바뀌지 않는다 */
+export const names: Record<string, Partial<Record<Language, string>>> = {
+  사용법: { en: "Guide", ja: "使い方" },
+  시작하기: { en: "Getting started", ja: "はじめに" },
+  글쓰기: { en: "Writing", ja: "書き方" },
+  예시: { en: "Examples", ja: "例" },
+  템플릿: { en: "template", ja: "テンプレート" },
+  업데이트: { en: "updates", ja: "アップデート" },
+  마크다운: { en: "markdown", ja: "マークダウン" },
+  문법: { en: "syntax", ja: "文法" },
+  설정: { en: "settings", ja: "設定" },
+  코드: { en: "code", ja: "コード" },
+  수식: { en: "math", ja: "数式" },
+};
+
 type Features = {
   /** giscus.app 에서 만든 값. 댓글은 GitHub Discussions 에 글 주소로 저장된다 */
   comments: { repo: `${string}/${string}`; repoId: string; category: string; categoryId: string } | null;

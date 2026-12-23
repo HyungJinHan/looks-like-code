@@ -1,6 +1,7 @@
 import { FolderIcon, MarkdownIcon } from "@/components/icons";
 import { toTexts, type Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
+import { Name } from "./name";
 import { PostLink, PostText } from "./translated";
 
 /** 관련된 글을 탐색기처럼 카테고리 폴더 아래에 늘어놓는다 */
@@ -10,7 +11,7 @@ export function RelatedList({ posts }: { posts: Post[] }) {
     <section key={folder}>
       <h3 className="flex h-9 items-center gap-2 px-4 text-[15px] sm:px-6 lg:h-[26px] lg:px-9 lg:text-[13px]">
         <FolderIcon size={16} />
-        <span className="truncate">{folder}</span>
+        <span className="truncate"><Name of={items[0].categories} /></span>
       </h3>
       <ul>
         {items.map((post) => (

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
+import { Name } from "@/components/post/name";
 import { PostLink, PostText } from "@/components/post/translated";
 import { T } from "@/components/ui/t";
 import { buildGraph, type Branch } from "@/lib/archive/graph";
@@ -76,10 +77,10 @@ function Commit({ post, lane, isTip }: { post: Post; lane: number; isTip: boolea
         <span className="truncate text-[15px] leading-[1.35] text-link lg:text-sm"><PostText post={texts} /></span>
         <span className="mt-0.5 flex items-center gap-2 text-xs leading-[18px] text-text-dim lg:hidden">
           <time dateTime={toKstIso(date)}>{day.slice(5)}</time>
-          {label || <span className="truncate">{categories.at(-1)}</span>}
+          {label || <span className="truncate"><Name of={categories.at(-1)!} /></span>}
         </span>
       </span>
-      <span className="hidden w-[130px] shrink-0 truncate text-xs text-text-dim lg:block">{categories.at(-1)}</span>
+      <span className="hidden w-[130px] shrink-0 truncate text-xs text-text-dim lg:block"><Name of={categories.at(-1)!} /></span>
       <time dateTime={toKstIso(date)} className="hidden w-[74px] shrink-0 text-right text-xs text-text-dim lg:block">
         {day}
       </time>
@@ -94,7 +95,7 @@ function BranchLabel({ name, color }: { name: string; color: string }) {
       className="flex h-[18px] items-center gap-1 rounded border px-[7px] text-[11px] leading-none text-text-strong"
     >
       <Icon name="branch" size={10} style={{ color }} />
-      {name}
+      <Name of={name} />
     </span>
   );
 }

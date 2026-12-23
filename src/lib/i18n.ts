@@ -1,6 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { site } from "@/config/site";
+import { names, site } from "@/config/site";
 import initialWords from "@/locales/default";
 import type { Language } from "@/lib/languages";
 
@@ -23,6 +23,9 @@ export const t = i18n.t.bind(i18n);
 
 /** 글 문법이 든 문구. 본문의 {{ }} 를 채울 자리로 보지 않는다 */
 export const tRaw = (text: string) => (text ? t(text, { skipInterpolation: true }) : "");
+
+/** 카테고리나 태그를 고른 언어로 부르는 이름. 적어 두지 않았으면 그대로 (config/site.ts 의 names) */
+export const nameOf = (name: string, language = i18n.language) => names[name]?.[language as Language] ?? name;
 
 const LOAD: Record<Language, () => Promise<{ default: Record<string, string> }>> = {
   ko: async () => ({ default: {} }),

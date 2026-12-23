@@ -8,6 +8,7 @@ import { PANEL_BUTTONS, useShell } from "@/components/editor/shell-context";
 import { Icon, MarkdownIcon } from "@/components/icons";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { lastSegment } from "@/lib/posts/find";
+import { Name } from "@/components/post/name";
 import { localize, type Translated } from "@/lib/posts/translation";
 import { findSimilar } from "@/lib/search/similar";
 import { Message } from "./message";
@@ -70,7 +71,7 @@ export function NotFoundView({ candidates }: { candidates: Candidate[] }) {
             >
               <MarkdownIcon size={11} />
               <span className="flex-1">{similar.title}</span>
-              <span className="text-[13px] text-text-dim">{similar.category}</span>
+              <span className="text-[13px] text-text-dim"><Name of={similar.category} /></span>
             </Link>
           </div>
         )}

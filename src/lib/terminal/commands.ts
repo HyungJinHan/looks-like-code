@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { t } from "@/lib/i18n";
+import { nameOf, t } from "@/lib/i18n";
 import type { ExplorerFolder, ExplorerPost } from "@/lib/posts/explorer-tree";
 import type { RootData } from "@/lib/preferences";
 
@@ -61,7 +61,8 @@ export const welcome = () => sentence(t("«help»를 치거나 누르면 쓸 수
 /** 블로그 이름이 컴퓨터 이름처럼 나온다. 빈칸이 있으면 이어 붙인다 */
 const HOST = site.title.trim().replace(/\s+/g, "-");
 
-export function prompt(os: System, cwd: string[]): Line {
+export function prompt(os: System, folders: string[]): Line {
+  const cwd = folders.map((name) => nameOf(name));
   if (os === "windows") return [span(`PS C:\\${[HOST, ...cwd].join("\\")}> `)];
   if (os === "linux") return [span(`guest@${HOST}`, "string"), span(":"), span(["~", ...cwd].join("/"), "link"), span("$ ")];
   return [span([HOST, ...cwd].join("/"), "string"), span(" % ", "dim")];
@@ -104,7 +105,7 @@ export function run(input: string, context: Context): Result {
     case "ls":
     case "dir": {
       const { folders, posts } = here(context);
-      return { lines: [...folders.map((folder) => [span(`${folder.name}/`, "folder")]), ...posts.map((post) => [postLink(post)])] };
+      return { lines: [...folders.map((folder) => [span(`${nameOf(folder.name)}/`, "folder")]), ...posts.map((post) => [postLink(post)])] };
     }
     case "cd":
       return changeFolder(target, context);
@@ -172,7 +173,9 @@ function changeFolder(target: string, { folders, cwd }: Place): Result {
       next = next.slice(0, -1);
       continue;
     }
-    const folder = pick(here({ folders, cwd: next }).folders, ({ name }) => name, part);
+    const inside = here({ folders, cwd: next }).folders;
+    // 다른 언어로 보고 있어도 원래 이름으로 들어갈 수 있다
+    const folder = pick(inside, ({ name }) => nameOf(name), part) ?? pick(inside, ({ name }) => name, part);
     if (!folder) return fail(t("그런 폴더가 없습니다: {{target}}", { target }));
     next = [...next, folder.name];
   }
@@ -194,7 +197,7 @@ function grep(target: string, { folders }: Context): Result {
     const at = lower(post.title).indexOf(lower(target));
     const part = (from: number, to: number | undefined, tone: Tone): Span => ({ ...span(post.title.slice(from, to), tone), href: post.url });
     const end = at + target.length;
-    return [span(`${path.join("/")}/`, "dim"), part(0, at, "link"), part(at, end, "mark"), part(end, undefined, "link")];
+    return [span(`${path.map((name) => nameOf(name)).join("/")}/`, "dim"), part(0, at, "link"), part(at, end, "mark"), part(end, undefined, "link")];
   });
   return { lines: [...lines, [span(found.length ? t("글 {{count}}개를 찾았습니다.", { count: found.length }) : t("찾은 글이 없습니다."), "dim")]] };
 }
@@ -204,7 +207,7 @@ export function complete(input: string, place: Place): { input: string; choices:
   const [, command, typed] = /^(\S+\s+)?(.*)$/.exec(input)!;
   const query = lower(typed);
   const inside = here(place);
-  const folders = inside.folders.map(({ name }) => span(`${name}/`, "folder"));
+  const folders = inside.folders.map(({ name }) => span(`${nameOf(name)}/`, "folder"));
   const posts = inside.posts.map(({ title }) => span(title, "link"));
   const names = COMMANDS.map(({ name }) => span(name, "string"));
   const games = GAMES.map(({ name }) => span(name, "string"));

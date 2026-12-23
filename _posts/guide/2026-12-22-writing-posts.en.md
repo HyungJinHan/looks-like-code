@@ -52,6 +52,8 @@ description: "File names, front matter and common syntax"
 
 Categories, tags and the date come from the original. So does the cover image unless you set one. The address of the English post is `/en/posts/writing-posts/`. When you delete the original or change its address in the admin, its translations follow. Translations themselves are written and edited as files.
 
+To translate category and tag names, add them once to `names` in `src/config/site.ts`. They change in every post.
+
 ## Lists and tables
 
 - [x] Done

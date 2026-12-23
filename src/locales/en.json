@@ -784,5 +784,5 @@
   "세 언어": "Three languages",
   "메뉴와 버튼이 바뀝니다. 글은 번역이 있으면 고른 언어로, 없으면 쓴 언어 그대로 보입니다.": "Menus and buttons change. Posts appear in the chosen language if translated, otherwise in the language they were written in.",
   "메뉴와 버튼을 한국어, 영어, 일본어로 볼 수 있어요. 글마다 번역 파일을 두면 글도 고른 언어로 보여요.": "View the menus and buttons in Korean, English or Japanese. Add a translation file next to a post and the post follows the chosen language too.",
-  "{{file}}: 원본 글이 없습니다. {{original}} 파일이 있어야 합니다.": "{{file}}: the original post is missing. {{original}} is needed."
+  "{{file}}: 원본 글({{original}})이 없어 보이지 않습니다. 지워도 됩니다.": "{{file}} is not shown because its original ({{original}}) is missing. You can delete it."
 }

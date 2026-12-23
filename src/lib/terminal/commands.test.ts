@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { site } from "@/config/site";
+import i18n from "i18next";
+import { afterEach, describe, expect, it } from "vitest";
+import { names, site } from "@/config/site";
 import { buildExplorer } from "@/lib/posts/explorer-tree";
 import { complete, prompt, run, type Line } from "./commands";
 
@@ -98,5 +99,22 @@ describe("Tab 채우기", () => {
 
   it("여럿이면 고를 것을 보인다", () => {
     expect(text(complete("open 트", { folders, cwd: ["Computer Science", "Data Structure"] }).choices)).toEqual(["트리 (Tree)", "트라이"]);
+  });
+});
+
+describe("다른 언어로 볼 때", () => {
+  afterEach(() => {
+    delete names["DevOps"];
+    i18n.language = "ko";
+  });
+
+  it("폴더를 고른 언어의 이름으로 보이고, 어느 이름으로든 들어간다", () => {
+    names["DevOps"] = { en: "Operations" };
+    i18n.language = "en";
+    expect(text(run("ls", context).lines)).toEqual(["Computer Science/", "Operations/"]);
+    for (const name of ["operations", "devops"]) expect(run(`cd ${name}`, context).cwd).toEqual(["DevOps"]);
+    expect(text([prompt("mac", ["DevOps"])])[0]).toContain("/Operations %");
+    expect(complete("cd op", context).input).toBe("cd Operations/");
+    expect(text(run("grep docker", context).lines)[0]).toBe("Operations/Docker");
   });
 });
