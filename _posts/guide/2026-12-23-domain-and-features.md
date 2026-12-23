@@ -1,0 +1,87 @@
+---
+title: "도메인, 댓글, 광고 붙이기"
+description: "내 도메인을 연결하고 댓글, 조회수, 광고, 검색 엔진을 골라 켜는 방법"
+date: 2026-12-23 11:40:00 +0900
+categories: [사용법, 시작하기]
+tags: [도메인, 댓글, 광고, 설정]
+---
+
+모두 필요한 것만 하면 됩니다. 아무것도 하지 않아도 블로그는 잘 돌아갑니다.
+
+## 내 도메인 연결하기
+
+도메인을 산 곳의 DNS 설정에 아래 값을 넣습니다. `example.com`처럼 앞에 아무것도 없는 주소는 A 레코드 네 개를 넣습니다.
+
+```text
+A  @  185.199.108.153
+A  @  185.199.109.153
+A  @  185.199.110.153
+A  @  185.199.111.153
+```
+
+`www.example.com`이나 `blog.example.com`처럼 앞에 붙는 주소는 CNAME 레코드 하나를 넣습니다.
+
+```text
+CNAME  www  내아이디.github.io
+```
+
+그다음 순서대로 합니다.
+
+1. 저장소의 **Settings → Pages → Custom domain**에 도메인을 적고 **Save**를 누릅니다. 확인되기까지 길면 하루가 걸립니다.
+2. **Enforce HTTPS**를 켭니다.
+3. `src/config/site.ts`의 `url`을 새 주소로 바꾸고 커밋합니다.
+4. 글 관리를 쓰고 있다면 Cloudflare의 `BLOG`도 새 주소로 바꿉니다.
+
+> 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)도 함께 봅니다.
+{: .prompt-info }
+
+## 골라 쓰는 기능 켜기
+
+`src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다.
+
+```ts
+export const features: Features = {
+  comments: null,
+  viewCounter: false,
+  adsenseClient: "",
+  googleVerification: "",
+};
+```
+{: file="src/config/site.ts" }
+
+### 댓글
+
+[giscus](https://giscus.app/ko)를 씁니다. 댓글은 내 저장소의 GitHub Discussions에 쌓이고, 방문자는 GitHub 계정으로 씁니다.
+
+1. 공개 저장소의 **Settings → General → Features**에서 **Discussions**를 켭니다.
+2. [giscus 앱](https://github.com/apps/giscus)을 그 저장소에 설치합니다.
+3. [giscus.app](https://giscus.app/ko)에 저장소를 적고 카테고리를 고르면 아래쪽에 코드가 나옵니다. 거기 있는 값을 옮겨 적습니다.
+
+```ts
+comments: {
+  repo: "내아이디/내아이디.github.io", // data-repo
+  repoId: "R_...", // data-repo-id
+  category: "Announcements", // data-category
+  categoryId: "DIC_...", // data-category-id
+},
+```
+{: file="src/config/site.ts" }
+
+글을 어떤 방식으로 잇는지, 언어와 색은 블로그가 알아서 정합니다. 내 컴퓨터에서 볼 때는 색이 다를 수 있고, 배포하면 맞춰집니다.
+
+### 조회수
+
+`viewCounter: true`로 바꾸면 글마다 조회수가 나옵니다. [myhits](https://myhits.vercel.app)가 세며, 블로그 주소나 글 주소가 바뀌면 처음부터 다시 셉니다.
+
+### 광고
+
+구글 애드센스의 승인을 받은 뒤 `adsenseClient`에 `ca-pub-`으로 시작하는 번호를 적습니다. 애드센스에서 받은 `ads.txt`는 `src/static/`에 넣습니다. 광고가 나올 자리는 애드센스의 **자동 광고**가 정합니다. 글 관리 화면에는 광고가 나오지 않습니다.
+
+## 검색에 나오게 하기
+
+사이트맵(`/sitemap.xml`)과 RSS(`/feed.xml`)는 저절로 만들어집니다. 검색 엔진에 블로그를 알려 주기만 하면 됩니다.
+
+- **구글**: [Search Console](https://search.google.com/search-console)에 주소를 등록합니다. HTML 태그로 확인할 때는 `content` 안의 값을 `googleVerification`에 적습니다. 확인되면 사이트맵 주소를 제출합니다.
+- **네이버**: [서치어드바이저](https://searchadvisor.naver.com)에 등록하고, 받은 확인 파일을 `src/static/`에 넣어 배포합니다. 확인되면 사이트맵과 RSS 주소를 제출합니다.
+
+등록한 뒤 검색에 나오기까지는 며칠에서 몇 주가 걸립니다.

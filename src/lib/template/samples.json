@@ -1,4 +1,10 @@
 {
+  "_posts/guide/2026-12-22-photos-and-videos.md": [
+    "2dc5e8339119b26df5afc9ec56fee7606f1ee4b2"
+  ],
+  "_posts/guide/2026-12-22-writing-in-admin.md": [
+    "94ee471a33ff31ea259fcc1a9e3f7afa56a69e98"
+  ],
   "_posts/guide/2026-12-22-writing-posts.en.md": [
     "808260c5aadf2b44fc63a3e6195287530a826f57"
   ],
@@ -6,14 +12,25 @@
     "354a0a1c8bb00cdd54a2ebc10a55efa9443d6223"
   ],
   "_posts/guide/2026-12-22-writing-posts.md": [
-    "9a740a0d7c35fb07d9d0ae45376b32095563c6de"
+    "9a740a0d7c35fb07d9d0ae45376b32095563c6de",
+    "576591e3260383b5feb38e3ddd81e979f7eeb6cc"
+  ],
+  "_posts/guide/2026-12-23-around-the-screen.md": [
+    "8ca407a8b02c268f091683847919401e40b2545a"
   ],
   "_posts/guide/2026-12-23-connecting-admin.md": [
     "50305990a1358f38a3f5e9dcbfe5723bfb9a3f46"
   ],
+  "_posts/guide/2026-12-23-domain-and-features.md": [
+    "f5bfdff60eee29523eb13274902c62731cc26071"
+  ],
   "_posts/guide/2026-12-23-getting-started.md": [
     "cf4d09bbfd5fab68a8eb423b1c377d8d0179f47c",
-    "067327cdb4ca986a857f3b24667ba5bbfd67064c"
+    "067327cdb4ca986a857f3b24667ba5bbfd67064c",
+    "2df612500efa028610e2986589419178cd916c18"
+  ],
+  "_posts/guide/2026-12-23-profile-and-images.md": [
+    "5b533df9a35364fc6b53a75c2c456554ccf9dd5c"
   ],
   "_posts/guide/2026-12-23-updating.md": [
     "c4643497529945e0188fa846ae6b8445cbd8175e"

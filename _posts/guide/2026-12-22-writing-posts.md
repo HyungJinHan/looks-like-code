@@ -6,6 +6,8 @@ categories: [사용법, 글쓰기]
 tags: [마크다운, 문법]
 ---
 
+파일로 글을 쓰는 방법입니다. 브라우저에서 쓰는 방법은 [글 관리에서 글 쓰기]({{site.url}}/posts/writing-in-admin/)에, 사진은 [사진과 동영상 넣기]({{site.url}}/posts/photos-and-videos/)에 있습니다.
+
 ## 파일 만들기
 
 `_posts` 안에 `YYYY-MM-DD-주소.md`로 만듭니다. 폴더는 마음대로 나눠도 됩니다. 이 글의 파일은 `2026-12-22-writing-posts.md`이고, 주소는 `/posts/writing-posts/`입니다.

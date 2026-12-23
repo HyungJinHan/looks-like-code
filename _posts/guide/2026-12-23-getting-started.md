@@ -33,6 +33,8 @@ description: "검색 결과에 나오는 소개",
 | 정보 화면의 글 | `src/config/about.md` |
 | 로고, 프로필 사진, 공유 그림, 파비콘 | `assets/img/` |
 
+자세한 것은 [정보 화면과 로고 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
+
 ## 색 테마 고르기
 
 왼쪽 아래 톱니바퀴에서 색 테마 네 가지와 밝기를 고릅니다. 휴대폰에서는 아래쪽 **설정** 버튼입니다. 고른 것은 그 브라우저에만 저장됩니다.
@@ -64,8 +66,8 @@ languages: ["ko", "en", "ja"],
 
 ## 글 관리 연결하기
 
-브라우저에서 글을 쓰고 발행하려면 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)합니다. 연결하지 않으면 글은 `_posts` 폴더에 파일로 씁니다.
+브라우저에서 글을 쓰고 발행하려면 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)합니다. 연결하지 않으면 글은 `_posts` 폴더에 [파일로 씁니다]({{site.url}}/posts/writing-posts/).
 
 ## 골라 쓰는 기능
 
-댓글, 조회수, 광고는 꺼져 있습니다. `src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다.
+댓글, 조회수, 광고는 꺼져 있습니다. `src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.
