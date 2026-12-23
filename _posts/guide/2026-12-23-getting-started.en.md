@@ -1,20 +1,35 @@
 ---
 title: "Make it your blog"
-description: "Create a repository, change the title, and publish to GitHub Pages"
+description: "Create a repository, put it on the internet, and change the title"
 ---
+
+Steps 1 to 3 are all you need to open your blog. You do not need your own domain. Read the rest when you need it.
 
 This is a sample post. When you have finished reading, press **Delete all sample posts** in the post manager, or delete every file in the `_posts` folder, and start writing your own.
 
-## Create a repository
+## 1. Create a repository
 
-On GitHub, press **Use this template** to create a new repository. If you do not have your own domain, name the repository `your-id.github.io`.
+In [the template repository](https://github.com/HyungJinHan/looks-like-code){: target="_blank" }, press **Use this template → Create a new repository**. Choose **Public**, and pick a name that matches the address you want.
 
-> The blog breaks at addresses with a folder at the end, such as `your-id.github.io/blog`.
+| Address you want | Repository name |
+| :-- | :-- |
+| The free address `https://your-id.github.io` | `your-id.github.io` |
+| Your own domain `https://blog.example.com` | Anything you like |
+
+> Without your own domain, a name such as `blog` stops the blog from being built.
 {: .prompt-warning }
 
-## Change the title and description
+## 2. Put it on the internet
 
-The title and description are in `src/config/blog.json`. They are used on the blog, in search results, in RSS and in the terminal. Once the post manager is connected, you can change them in **Blog settings** too.
+1. In your repository, go to **Settings → Pages** and change **Source** to **GitHub Actions**. If you use your own domain, [connect it here]({{site.url}}/posts/domain-and-features/) and come back.
+2. Open **Actions** at the top of the repository, choose **Build and Deploy** on the left and press **Run workflow**.
+3. When it turns green after a few minutes, open your blog's address.
+
+You may see one failed run from right after you created the repository. It ran before you did step 1, so you can ignore it.
+
+## 3. Change the title and description
+
+Open [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } and press the pencil button at the top right. Change the title and description and press **Commit changes** to save. The blog changes a few minutes later. You can edit any other file the same way.
 
 ```json
 "title": "My blog",
@@ -22,14 +37,20 @@ The title and description are in `src/config/blog.json`. They are used on the bl
 ```
 {: file="src/config/blog.json" }
 
+Change other things here.
+
 | What to change | File |
 | :-- | :-- |
-| Name, job title, links, email | `src/config/profile.json` |
-| Text on the About page | `src/config/about.md` |
-| Logo, profile photo | `assets/img/` |
+| Name, job title, links, email | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
+| Text on the About page | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
+| Logo, profile photo | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
 | Share image, favicon | **Blog settings** in the post manager |
 
 See [Change the About page and logo]({{site.url}}/posts/profile-and-images/) for details.
+
+## 4. Connect the post manager
+
+To write and upload posts in your browser, [connect the post manager]({{site.url}}/posts/connecting-admin/). Without it, [write posts as files]({{site.url}}/posts/writing-posts/) in the `_posts` folder.
 
 ## Choose a color theme
 
@@ -49,21 +70,13 @@ Menus and buttons are available in Korean, English and Japanese. Posts change on
 
 If you keep only one, the language menu disappears.
 
-Category and tag names change only if you list them under `names` in `src/config/site.ts`.
+Category and tag names change only if you list them under `names` in [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }.
 
 ```ts
 글쓰기: { en: "Writing", ja: "書き方" },
 ```
 {: file="src/config/site.ts" }
 
-## Publish
-
-In your repository, go to **Settings → Pages → Source** and choose **GitHub Actions**. Then commit to `main`. The blog is checked, built and updated. It reads its address from this Pages setting, so you do not have to write it anywhere.
-
-## Connect the post manager
-
-To write and upload posts in your browser, [connect the post manager]({{site.url}}/posts/connecting-admin/). Without it, [write posts as files]({{site.url}}/posts/writing-posts/) in the `_posts` folder.
-
 ## Optional features
 
-Comments, view counts and ads are off. Turn them on in **Blog settings** in the post manager or in `src/config/blog.json`. Features that are off never call outside sites. [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/) explains how to turn them on and connect your own domain.
+Comments, view counts and ads are off. Turn them on in **Blog settings** in the post manager or in [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }. Features that are off never call outside sites. [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/) explains how to turn them on and connect your own domain.

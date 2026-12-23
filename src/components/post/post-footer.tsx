@@ -1,4 +1,4 @@
-import { Icon, MarkdownIcon } from "@/components/icons";
+import { MarkdownIcon } from "@/components/icons";
 import { Labeled } from "@/components/ui/labeled";
 import { T } from "@/components/ui/t";
 import { absoluteUrl, site } from "@/config/site";
@@ -6,7 +6,7 @@ import { toTexts, type Post } from "@/lib/posts";
 import { getNeighbors } from "@/lib/posts/related";
 import { cn } from "@/lib/utils";
 import { CopyLink } from "./copy-link";
-import { TagLink } from "./tag-link";
+import { PostTags } from "./post-tags";
 import { PostLink, PostText } from "./translated";
 
 function shareLinks(post: Post) {
@@ -22,12 +22,7 @@ function shareLinks(post: Post) {
 export function PostFooter({ post }: { post: Post }) {
   return (
     <footer className="mt-12 text-sm text-text-dim">
-      <div className="flex flex-wrap items-center gap-2">
-        <Icon name="tag" size={17} />
-        {post.tags.map((name) => (
-          <TagLink key={name} name={name} className="px-2.5 text-[13px] max-lg:py-[7px] max-lg:text-sm" />
-        ))}
-      </div>
+      <PostTags tags={post.tags} />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <p>
           <T

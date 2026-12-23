@@ -19,6 +19,7 @@ import { ABOUT_SYNTAX, SYNTAX, type Syntax } from "@/lib/admin/syntax";
 import { writeSkills } from "@/lib/skills";
 import { EditorTools } from "./editor-tools";
 import { GuidePane } from "./guide-pane";
+import { LinkDialog } from "./link-dialog";
 import { PhotoDialog } from "./photo/photo-dialog";
 import type { Written } from "./photo/types";
 import { PreviewPane } from "./preview-pane";
@@ -68,8 +69,9 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
   const shown = isDesktop ? (tab === "write" ? "preview" : tab) : tab === "shortcuts" ? "write" : tab;
   const history = useTextHistory(field, body, onBody);
   const inserts = useInserts({ field, body, isAbout });
-  const { request, skills, pickPhoto, pickSkills } = inserts;
-  const saves = useSaveShortcuts({ id, isBlocked: request !== null || skills !== null, isChanged, hasFailed, onRetry });
+  const { request, skills, link, pickPhoto } = inserts;
+  const pickers = { skills: inserts.pickSkills, link: inserts.pickLink };
+  const saves = useSaveShortcuts({ id, isBlocked: request !== null || skills !== null || link !== null, isChanged, hasFailed, onRetry });
 
   const insert = (snippet: Snippet) => {
     if (field.current) insertSnippet(field.current, snippet);
@@ -77,7 +79,7 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
   /** 문법 탭에서 고른 예시. 본문에 골라 둔 글자를 덮지 않는다. 휴대폰은 쓰기 탭으로 옮긴 다음 넣는다 */
   const insertExample = (item: Syntax) => {
     if (!isDesktop) flushSync(() => setTab("write"));
-    if (item.dialog) pickSkills();
+    if (item.dialog) pickers[item.dialog]();
     else if (field.current) insertSnippet(field.current, item, placeAfter(field.current.value, field.current.selectionEnd, item));
   };
 
@@ -110,7 +112,7 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
               if (isPressed) setPointed({ line });
             }}
             onFiles={(files) => pickPhoto({ for: "body", files })}
-            onSkills={pickSkills}
+            onDialog={(dialog) => pickers[dialog]()}
           />
         </div>
         <div hidden={!isDesktop && shown !== "write"} className="min-w-0 border-t bg-shell [grid-area:tools] lg:border-t-0 lg:border-r lg:border-b lg:bg-transparent">
@@ -121,7 +123,8 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
             onInsert={insert}
             onCancel={() => field.current?.focus()}
             onPhoto={() => pickPhoto({ for: "body" })}
-            onSkills={isAbout ? pickSkills : undefined}
+            onLink={pickers.link}
+            onSkills={isAbout ? pickers.skills : undefined}
           />
         </div>
         <Tabs.Content value="preview" className={PANE}>
@@ -164,6 +167,7 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
         onClosed={inserts.handleClosed}
         onExpire={onExpire}
       />
+      <LinkDialog request={link} onSubmit={inserts.putLink} onClose={inserts.close} onClosed={inserts.handleClosed} />
       <SkillDialog request={skills} onSubmit={(ids) => inserts.put(writeSkills(ids, skills?.image?.raw), skills?.image)} onClose={inserts.close} onClosed={inserts.handleClosed} />
     </>
   );

@@ -3,9 +3,11 @@ title: "プロフィール画面とロゴを変える"
 description: "名前とリンク、紹介文、共有画像とファビコンを自分のものに"
 ---
 
+[記事の管理を接続]({{site.url}}/posts/connecting-admin/)していれば、**プロフィール**と**ブログの設定**メニューで画面を見ながら直します。接続していなければ、次のファイルを開きます。ファイルは GitHub で鉛筆ボタンを押して直し、**Commit changes** を押すと保存されます。
+
 ## 名前とリンク
 
-`src/config/profile.json` を直します。プロフィール画面、記事を書いた人の名前、検索結果、ターミナルで使われます。
+[profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } を直します。プロフィール画面、記事を書いた人の名前、検索結果、ターミナルで使われます。
 
 ```json
 {
@@ -25,7 +27,7 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 
 ## 紹介文
 
-`src/config/about.md` にマークダウンで書きます。記事で使う構文はすべて使えます。さらに 2 つの機能があります。
+[about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } にマークダウンで書きます。記事で使う構文はすべて使えます。さらに 2 つの機能があります。
 
 **執筆の記録**は、いつ記事を書いたかを表すカレンダーです。好きな場所に次の 1 行を入れます。必要なければ削除します。
 
@@ -35,14 +37,13 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 ```
 {% endraw %}
 
-**技術アイコン**は [skillicons.dev](https://skillicons.dev) の画像です。アドレスの `i=` の後ろに、名前をコンマで区切って書きます。
+**技術アイコン**は [skillicons.dev](https://skillicons.dev){: target="_blank" } の画像です。アドレスの `i=` の後ろに、名前をコンマで区切って書きます。
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)
 ```
 
-> [記事の管理を接続]({{site.url}}/posts/connecting-admin/)していれば、これらはすべて**プロフィール**メニューで画面を見ながら直せます。アイコンも一覧から選べます。
-{: .prompt-tip }
+記事の管理では、アイコンを一覧から選びます。
 
 ## 共有画像とファビコン
 
@@ -50,7 +51,7 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 
 記事の管理の**ブログの設定**で、自分の画像に変えられます。共有画像は中央を 1200×630 に切り抜き、ファビコンは正方形の画像 1 枚から必要なサイズをすべて作ります。メッセンジャーや検索結果での見え方も、すぐ下に表示されます。
 
-記事の管理を接続していない場合は、画像を `assets/img/blog/` に入れてアドレスを書きます。空(`""`)にすると、最初のものを使います。
+記事の管理を接続していない場合は、画像を `assets/img/blog/` フォルダーに入れて、[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } にアドレスを書きます。空(`""`)にすると、最初のものを使います。
 
 ```json
 "shareImage": "/assets/img/blog/share-1.jpg",
@@ -60,7 +61,7 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 
 ## ロゴとプロフィール写真
 
-`assets/img/` のファイルを、**同じ名前のまま**入れ替えます。サイズも合わせるのがおすすめです。
+自分の画像のファイル名を次と同じにして、[assets/img フォルダーへのアップロード]({{site.repo}}/upload/main/assets/img){: target="_blank" }を開きます。画像をドラッグ&ドロップして **Commit changes** を押すと、元の画像と入れ替わります。サイズも合わせるのがおすすめです。
 
 | ファイル | サイズ | 使われる場所 |
 | :-- | :-- | :-- |

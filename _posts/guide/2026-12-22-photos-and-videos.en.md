@@ -5,7 +5,7 @@ description: "Photo size and position, cover images and YouTube videos"
 
 ## In the post manager
 
-**Drag and drop or paste** a photo into the text. On a phone, tap the photo button in the editor. Before adding it, choose its width, position, shadow and the caption below it.
+Press the **Images** button above the editor, or **drag and drop or paste** a photo into the text. On a phone, tap the photo button below the editor. Before adding it, choose its width, position, shadow and the caption below it.
 
 - You can upload PNG, JPG, WebP and GIF files of up to 10 MB each.
 - Photos wider than 1600px are made smaller, and details such as where they were taken are removed. GIFs are uploaded as they are.
@@ -14,7 +14,7 @@ description: "Photo size and position, cover images and YouTube videos"
 
 ## As files
 
-Make a folder such as `assets/img/posts/post-address/`, put the photo in it, and write its address in the post.
+Open [Upload to the assets/img folder]({{site.repo}}/upload/main/assets/img){: target="_blank" }, drag and drop the photo and press **Commit changes**. Then write its address in the post. If you have many photos, it helps to make a folder for each post, such as `assets/img/posts/post-address/`.
 
 ```markdown
 ![What the photo shows](/assets/img/share.png)

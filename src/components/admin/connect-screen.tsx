@@ -15,14 +15,11 @@ const Code = ({ children }: { children?: ReactNode }) => (
 const CODE = { code: <Code /> };
 
 const STEPS = [
-  { name: "GitHub 앱 만들기", detail: "내 블로그 저장소에만 글을 올릴 수 있게 허락합니다." },
-  {
-    name: "로그인 서버 올리기",
-    detail: "<code>login-worker</code> 폴더를 Cloudflare에 올리고 GitHub 앱의 비밀 값을 넣습니다.",
-  },
+  { name: "로그인 서버 만들기", detail: "로그인을 확인해 주는 작은 서버를 Cloudflare에 만듭니다." },
+  { name: "GitHub 앱 만들기", detail: "내 블로그 저장소에만 글을 올릴 수 있게 허락하고, 앱의 값을 서버에 넣습니다." },
   {
     name: "설정 파일에 적기",
-    detail: "<code>src/config/admin.ts</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.",
+    detail: "<code>src/config/login.json</code>에 로그인 서버 주소와 Client ID를 적습니다.",
   },
 ];
 

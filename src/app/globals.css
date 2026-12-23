@@ -115,6 +115,17 @@
     overflow-wrap: anywhere;
   }
 
+  /* 화면과 글의 언어가 다를 수 있어 따로 정한다 */
+  body:lang(ja),
+  article:lang(ja) {
+    word-break: normal;
+    line-break: strict;
+  }
+
+  article:lang(ko) {
+    word-break: keep-all;
+  }
+
   time,
   dd {
     font-variant-numeric: tabular-nums;

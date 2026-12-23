@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { useIsMac } from "@/hooks/use-is-mac";
 import type { useTextHistory } from "@/hooks/use-text-history";
 import { indent, moveLines, outdent, removeBold, toggleComment, type Edit } from "@/lib/admin/edit-lines";
-import { BOLD, insertSnippet, LINK, replaceText } from "@/lib/admin/insert";
+import { BOLD, insertSnippet, replaceText } from "@/lib/admin/insert";
 import { readLines, type LineKind } from "@/lib/admin/lines";
 import { readShortcut, type ShortcutId } from "@/lib/admin/shortcuts";
 import { findSlash, searchSyntax, type Syntax } from "@/lib/admin/syntax";
@@ -35,7 +35,6 @@ const unbold = applyEdit(removeBold);
 /** 본문의 글자를 바꾸는 단축키 */
 const EDITS: Partial<Record<ShortcutId, (field: HTMLTextAreaElement) => void>> = {
   bold: (field) => unbold(field) || insertSnippet(field, BOLD),
-  link: (field) => insertSnippet(field, LINK),
   indent: applyEdit(indent),
   outdent: applyEdit(outdent),
   moveUp: applyEdit((source, selected) => moveLines(source, selected, "up")),
@@ -52,12 +51,13 @@ type TextEditorProps = {
   /** 커서가 있는 줄. 1부터 센다. 눌러서 옮겼으면 isPressed 가 true */
   onCaret: (line: number, isPressed: boolean) => void;
   onFiles: (files: File[]) => void;
-  onSkills: () => void;
+  /** 창을 열어 정하는 문법 */
+  onDialog: (dialog: NonNullable<Syntax["dialog"]>) => void;
 };
 type Slash = { from: number; query: string; line: number };
 
 /** 글자색은 아래에 깔린 줄들이 보이고, 그 위에 투명한 입력칸을 똑같은 크기로 겹친다 */
-export function TextEditor({ field, value, syntax, history, onCaret, onFiles, onSkills }: TextEditorProps) {
+export function TextEditor({ field, value, syntax, history, onCaret, onFiles, onDialog }: TextEditorProps) {
   const { t } = useTranslation();
   const [slash, setSlash] = useState<Slash | null>(null);
   const [active, setActive] = useState(0);
@@ -84,7 +84,7 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
     setSlash(null);
     if (!item.dialog) return insertSnippet(element, item, typed);
     replaceText(element, typed, "", { from: slash.from, to: slash.from });
-    onSkills();
+    onDialog(item.dialog);
   };
 
   /** 한글 한 글자를 만드는 동안의 두 번째 입력부터 true */
@@ -109,7 +109,7 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
   const runShortcut = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     const element = event.currentTarget;
     const id = readShortcut(event.nativeEvent, isMac);
-    const run = id && EDITS[id];
+    const run = id === "link" ? () => onDialog("link") : id && EDITS[id];
     const isTab = event.key === "Tab";
     if ((!run && id !== "undo" && id !== "redo") || (isTab && (canChoose || isLeaving.current))) {
       if (event.key !== "Shift") isLeaving.current = event.key === "Escape" && !slash;
