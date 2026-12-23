@@ -1,0 +1,64 @@
+/**
+ * 릴리스 노트 — 이 파일 하나가 원본이다.
+ * GitHub 릴리스 본문(`npm run release:notes -- <버전>`)이 여기서 만들어진다.
+ * 새 버전은 배열 맨 앞에 넣고 package.json 의 version 도 같이 올린다. 글만 바뀐 배포는 적지 않는다.
+ */
+
+export type ReleaseItem = {
+  /** 굵게 보일 앞머리 (없으면 본문만) */
+  title?: string;
+  text: string;
+};
+
+export type SectionKind = "new" | "ui" | "fix";
+
+export type Release = {
+  version: string;
+  /** YYYY-MM-DD */
+  date: string;
+  title: string;
+  intro?: string;
+  sections: { kind: SectionKind; items: ReleaseItem[] }[];
+};
+
+const SECTION_TITLE: Record<SectionKind, string> = {
+  new: "✨ 할 수 있는 것",
+  ui: "🎨 화면 정리",
+  fix: "🐛 고친 것",
+};
+
+export const RELEASES: Release[] = [
+  {
+    version: "1.0.0",
+    date: "2026-12-23",
+    title: "첫 버전",
+    intro: "코드 편집기를 닮은 블로그 템플릿이에요.",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "블로그", text: "탐색기, 탭, 상태 표시줄이 있는 화면에서 글을 읽어요. 색 테마 네 가지를 고를 수 있어요. 추천은 One Dark인데, 개발자 본인의 취향이에요." },
+          { title: "터미널", text: "명령을 쳐서 글을 찾고 열어요. 작은 게임도 두 개 있어요." },
+          { title: "글 관리", text: "GitHub로 로그인해 브라우저에서 글을 쓰고 발행해요. 연결하지 않고 파일로만 써도 돼요." },
+          { title: "골라 쓰는 기능", text: "댓글, 조회수, 광고는 설정에 값을 적은 것만 켜져요." },
+        ],
+      },
+    ],
+  },
+];
+
+export const findRelease = (version: string) =>
+  RELEASES.find((release) => release.version === version.replace(/^v/, ""));
+
+export const releaseTitle = ({ version, title }: Release) => `v${version} — ${title}`;
+
+/** GitHub 릴리스 본문 (마크다운) */
+export function releaseMarkdown(release: Release) {
+  const sections = release.sections.map(({ kind, items }) =>
+    [
+      `### ${SECTION_TITLE[kind]}`,
+      items.map(({ title, text }) => (title ? `- **${title}:** ${text}` : `- ${text}`)).join("\n"),
+    ].join("\n\n"),
+  );
+  return `${[`## ${releaseTitle(release)}`, release.intro, ...sections].filter(Boolean).join("\n\n")}\n`;
+}

@@ -1,0 +1,49 @@
+---
+title: "내 블로그로 바꾸기"
+description: "저장소를 만들고, 제목과 주소를 바꾸고, GitHub Pages에 올리기까지"
+date: 2026-12-23 12:00:00 +0900
+categories: [사용법, 시작하기]
+tags: [github-pages, 설정]
+pin: true
+---
+
+이 글은 예시입니다. 다 읽은 뒤에는 `_posts` 폴더 안의 파일을 모두 지우고 내 글을 쓰면 됩니다.
+
+## 저장소 만들기
+
+GitHub에서 **Use this template**을 눌러 새 저장소를 만듭니다. 도메인을 따로 쓰지 않는다면 저장소 이름을 `내아이디.github.io`로 짓습니다.
+
+> `내아이디.github.io/blog`처럼 주소 뒤에 폴더가 붙는 곳에서는 화면이 깨집니다.
+{: .prompt-warning }
+
+## 제목과 주소 바꾸기
+
+`src/config/site.ts`의 앞부분을 고칩니다. 화면, 검색 결과, RSS, 터미널에 모두 반영됩니다.
+
+```ts
+url: "https://내아이디.github.io",
+title: "내 블로그",
+description: "검색 결과에 나오는 소개",
+```
+{: file="src/config/site.ts" }
+
+| 바꿀 것 | 파일 |
+| :-- | :-- |
+| 이름, 직업, 링크, 이메일 | `src/config/profile.json` |
+| 정보 화면의 글 | `src/config/about.md` |
+| 로고, 프로필 사진, 공유 그림, 파비콘 | `assets/img/` |
+
+## 색 테마 고르기
+
+왼쪽 아래 톱니바퀴에서 색 테마 네 가지와 밝기를 고릅니다. 휴대폰에서는 아래쪽 **테마** 버튼입니다. 고른 것은 그 브라우저에만 저장됩니다.
+
+> 가장 추천하는 테마는 **One Dark**입니다. 객관적인 근거를 찾아봤지만, 개발자 본인의 취향 말고는 없었습니다. **One**과 **어둡게**를 고르면 됩니다.
+{: .prompt-tip }
+
+## 올리기
+
+저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다. 그다음 `main`에 커밋하면 검사와 빌드를 거쳐 블로그가 바뀝니다.
+
+## 골라 쓰는 기능
+
+댓글, 조회수, 광고는 꺼져 있습니다. `src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다.

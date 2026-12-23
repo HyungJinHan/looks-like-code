@@ -1,0 +1,43 @@
+# [looks-like-code](https://template.hyungjinhan.com)
+
+코드 편집기를 닮은 Next.js 블로그 템플릿입니다. 글은 마크다운으로 쓰고 GitHub Pages에 무료로 올립니다.
+
+![코드 편집기를 닮은 블로그 템플릿 looks-like-code](assets/img/share.png)
+
+- 탐색기, 탭, 상태 표시줄, 터미널이 있는 화면. PC와 휴대폰
+- 색 테마 네 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
+- 검색, 카테고리, 태그, RSS, 사이트맵, 공유 미리보기
+- 코드 강조, 수식, Mermaid 그래프
+- 브라우저에서 글을 쓰고 발행하는 글 관리 (골라 쓰기)
+- 댓글, 조회수, 광고 (골라 쓰기)
+
+## 시작하기
+
+1. **Use this template**으로 새 저장소를 만듭니다. 도메인을 따로 쓰지 않으면 이름을 `내아이디.github.io`로 짓습니다.
+2. `src/config/site.ts`에서 주소, 제목, 소개를 바꿉니다.
+3. **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다.
+4. `main`에 커밋하면 블로그가 만들어집니다.
+
+내 컴퓨터에서 보려면 Node.js 22 이상이 필요합니다.
+
+```bash
+npm ci
+npm run dev
+```
+
+http://localhost:4870 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 발행해도 파일과 GitHub는 바뀌지 않습니다.
+
+## 바꾸는 곳
+
+| 위치 | 내용 |
+| :-- | :-- |
+| `src/config/site.ts` | 주소, 제목, 소개, 골라 쓰는 기능 |
+| `src/config/profile.json` · `about.md` | 이름, 링크, 정보 화면의 글 |
+| `src/config/admin.ts` | 글 관리 연결 |
+| `assets/img/` | 로고, 프로필 사진, 파비콘, 공유 그림 |
+| `src/static/` | `ads.txt`, 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
+| `_posts/` | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다 |
+
+## 라이선스
+
+코드는 [MIT](LICENSE)입니다. 다른 프로젝트에서 가져온 부분은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었습니다.

@@ -1,0 +1,17 @@
+# Node.js
+node_modules
+
+# Next.js (public 은 scripts/copy-static.mjs 가 만든다)
+/.next/
+/out/
+/public/
+next-env.d.ts
+*.tsbuildinfo
+
+# 비밀 값
+.env*
+
+# 편집기 · 운영체제
+.idea
+.vscode
+.DS_Store
