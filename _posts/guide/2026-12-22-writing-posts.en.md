@@ -3,6 +3,8 @@ title: "Writing posts"
 description: "File names, front matter and common syntax"
 ---
 
+This is how to write posts as files. To write in your browser, see [Write in the post manager]({{site.url}}/posts/writing-in-admin/). For photos, see [Add photos and videos]({{site.url}}/posts/photos-and-videos/).
+
 ## Create a file
 
 Create `YYYY-MM-DD-address.md` in `_posts`. You can use any folders you like. This post is `2026-12-22-writing-posts.md`, and its address is `/posts/writing-posts/`.
@@ -50,7 +52,7 @@ description: "File names, front matter and common syntax"
 ---
 ```
 
-Categories, tags and the date come from the original. So does the cover image unless you set one. The address of the English post is `/en/posts/writing-posts/`. When you delete the original or change its address in the admin, its translations follow. Translations themselves are written and edited as files.
+Categories, tags and the date come from the original. So does the cover image unless you set one. The address of the English post is `/en/posts/writing-posts/`. When you delete the original or change its address in the post manager, its translations follow. Translations themselves are written and edited as files.
 
 To translate category and tag names, add them once to `names` in `src/config/site.ts`. They change in every post.
 

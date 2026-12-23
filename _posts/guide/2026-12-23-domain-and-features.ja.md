@@ -1,0 +1,84 @@
+---
+title: "ドメイン、コメント、広告を付ける"
+description: "自分のドメインをつなぎ、コメント、閲覧数、広告、検索エンジンを選んで使う方法"
+---
+
+必要なものだけで構いません。何もしなくてもブログは問題なく動きます。
+
+## 自分のドメインをつなぐ
+
+ドメインを買ったところの DNS 設定に、次の値を入れます。`example.com` のように前に何も付かないアドレスには、A レコードを 4 つ入れます。
+
+```text
+A  @  185.199.108.153
+A  @  185.199.109.153
+A  @  185.199.110.153
+A  @  185.199.111.153
+```
+
+`www.example.com` や `blog.example.com` のように前に何か付くアドレスには、CNAME レコードを 1 つ入れます。
+
+```text
+CNAME  www  自分のID.github.io
+```
+
+その後、順番に進めます。
+
+1. リポジトリの **Settings → Pages → Custom domain** にドメインを書いて **Save** を押します。確認が終わるまで、長いと 1 日かかります。
+2. **Enforce HTTPS** をオンにします。
+3. `src/config/site.ts` の `url` を新しいアドレスに変えてコミットします。
+4. 記事の管理を使っている場合は、Cloudflare の `BLOG` も新しいアドレスに変えます。
+
+> 値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)も一緒に確認します。
+{: .prompt-info }
+
+## 必要な機能をオンにする
+
+記事の管理の**ブログの設定**でオンとオフを切り替えます。直したものは、**変更**で**適用する**を押すとブログに反映されます。
+
+### コメント
+
+[giscus](https://giscus.app/ja) を使います。コメントは自分のリポジトリの GitHub Discussions にたまり、訪問者は GitHub アカウントで書きます。
+
+1. 公開リポジトリの **Settings → General → Features** で **Discussions** をオンにします。
+2. [giscus アプリ](https://github.com/apps/giscus)をそのリポジトリにインストールします。
+3. [giscus.app](https://giscus.app/ja) にリポジトリを書いてカテゴリーを選ぶと、下のほうにコードが表示されます。そのコードをすべてコピーします。
+4. **ブログの設定**で**コメント**をオンにして貼り付けます。必要な値はブログが取り出します。
+
+記事との結び付け方、言語、色はブログが自動で決めます。自分のパソコンで見るときは色が違うことがありますが、デプロイすると合います。
+
+### 閲覧数
+
+オンにすると、記事ごとに閲覧数が表示されます。数えるのは [myhits](https://myhits.vercel.app) です。ブログや記事のアドレスが変わると、最初から数え直します。
+
+### 広告
+
+Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pub-` で始まる番号を書きます。`ads.txt` は自動で作られます。広告が表示される場所は、AdSense の**自動広告**が決めます。記事の管理の画面には広告は表示されません。
+
+### ファイルでオンにする
+
+記事の管理を接続していない場合は、`src/config/blog.json` を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
+
+```json
+"comments": {
+  "repo": "自分のID/自分のID.github.io",
+  "repoId": "R_...",
+  "category": "Announcements",
+  "categoryId": "DIC_..."
+},
+"viewCounter": true,
+"adsenseClient": "ca-pub-0000000000000000",
+"googleVerification": "確認の値"
+```
+{: file="src/config/blog.json" }
+
+コメントの 4 つの値は、giscus のコードの `data-repo`、`data-repo-id`、`data-category`、`data-category-id` です。
+
+## 検索に表示されるようにする
+
+サイトマップ(`/sitemap.xml`)と RSS(`/feed.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
+
+- **Google**: [Search Console](https://search.google.com/search-console) にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
+- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com)に登録し、受け取った確認ファイルを `src/static/` に入れてデプロイします。確認できたら、サイトマップと RSS のアドレスを送信します。
+
+登録してから検索に表示されるまでは、数日から数週間かかります。

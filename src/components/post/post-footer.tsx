@@ -33,7 +33,7 @@ export function PostFooter({ post }: { post: Post }) {
           <T
             k="이 기사는 저작권자의 <license>{{name}}</license> 라이센스를 따릅니다."
             values={{ name: site.license.name }}
-            components={{ license: <a href={site.license.url} target="_blank" rel="noopener noreferrer" className="font-bold hover:underline" /> }}
+            parts={{ license: { as: "a", href: site.license.url, target: "_blank", rel: "noopener noreferrer", className: "font-bold hover:underline" } }}
           />
         </p>
         <div className="flex items-center gap-4 max-lg:leading-[44px]">

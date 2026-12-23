@@ -33,11 +33,11 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
       <p className="mt-2 mb-3 text-[17px] text-heading">{post.description}</p>
       <div className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-text-dim">
         <span>
-          <T k="게시 <time>{{date}}</time>" values={{ date: published }} components={{ time: <time dateTime={toKstIso(post.date)} className="font-bold" /> }} />
+          <T k="게시 <time>{{date}}</time>" values={{ date: published }} parts={{ time: { as: "time", dateTime: toKstIso(post.date), className: "font-bold" } }} />
         </span>
         {post.updatedAt && updated !== published && (
           <span>
-            · <T k="업데이트 <time>{{date}}</time>" values={{ date: updated! }} components={{ time: <time dateTime={toKstIso(post.updatedAt)} className="font-bold" /> }} />
+            · <T k="업데이트 <time>{{date}}</time>" values={{ date: updated! }} parts={{ time: { as: "time", dateTime: toKstIso(post.updatedAt), className: "font-bold" } }} />
           </span>
         )}
         {features.viewCounter && <img src={viewBadge(post)} alt={t("조회 수")} height={20} className="ml-auto h-5" />}
@@ -64,7 +64,7 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
           )}
         </span>
         <span>
-          <T k="약 <b>{{count}}분</b> 소요" values={{ count: minutes }} components={{ b: <b /> }} />
+          <T k="약 <b>{{count}}분</b> 소요" values={{ count: minutes }} parts={{ b: { as: "b" } }} />
         </span>
       </div>
     </header>

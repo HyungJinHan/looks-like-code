@@ -1,8 +1,20 @@
 {
+  "_posts/guide/2026-12-22-photos-and-videos.en.md": [
+    "7022ae92892712baf2d3d4e145f913729a9572bf"
+  ],
+  "_posts/guide/2026-12-22-photos-and-videos.ja.md": [
+    "00f3c3bde4bb34425462af484cf6e57efc8cd121"
+  ],
   "_posts/guide/2026-12-22-photos-and-videos.md": [
     "2dc5e8339119b26df5afc9ec56fee7606f1ee4b2",
     "48157f24aabd59f1c4f8c45489c0dbbb338a6042",
     "7d5fa2666f52c0581bf11dafc2dccc3987533199"
+  ],
+  "_posts/guide/2026-12-22-writing-in-admin.en.md": [
+    "bc5fb482e78931e141e1f2daee8f250bd46d27d1"
+  ],
+  "_posts/guide/2026-12-22-writing-in-admin.ja.md": [
+    "9371e73fe3d1aaa623c0e594c03485a8cfeae3ac"
   ],
   "_posts/guide/2026-12-22-writing-in-admin.md": [
     "94ee471a33ff31ea259fcc1a9e3f7afa56a69e98",
@@ -10,25 +22,51 @@
     "d60c218d1c20a50b582808293807858fb9bad04e"
   ],
   "_posts/guide/2026-12-22-writing-posts.en.md": [
-    "808260c5aadf2b44fc63a3e6195287530a826f57"
+    "808260c5aadf2b44fc63a3e6195287530a826f57",
+    "f51b9581025234adbf755e3d6bb4fe2ce4e234ab"
   ],
   "_posts/guide/2026-12-22-writing-posts.ja.md": [
-    "354a0a1c8bb00cdd54a2ebc10a55efa9443d6223"
+    "354a0a1c8bb00cdd54a2ebc10a55efa9443d6223",
+    "8c606f851c4207b8812d59062a2e28b345675fcc"
   ],
   "_posts/guide/2026-12-22-writing-posts.md": [
     "9a740a0d7c35fb07d9d0ae45376b32095563c6de",
     "576591e3260383b5feb38e3ddd81e979f7eeb6cc"
   ],
+  "_posts/guide/2026-12-23-around-the-screen.en.md": [
+    "c8bfb316167bd2186ddc88134c5faeb306826c9c"
+  ],
+  "_posts/guide/2026-12-23-around-the-screen.ja.md": [
+    "05a55c29d8e787fe9b29a500fd7372172d2b48d9"
+  ],
   "_posts/guide/2026-12-23-around-the-screen.md": [
     "8ca407a8b02c268f091683847919401e40b2545a"
+  ],
+  "_posts/guide/2026-12-23-connecting-admin.en.md": [
+    "7f50de4630ac0a77cb255ee5b110b8dde6eb7af3"
+  ],
+  "_posts/guide/2026-12-23-connecting-admin.ja.md": [
+    "90d7b358ff6fc133a3ecfbb934db4051b3d7611b"
   ],
   "_posts/guide/2026-12-23-connecting-admin.md": [
     "50305990a1358f38a3f5e9dcbfe5723bfb9a3f46",
     "22dc54e2847e261463c2d05b9fd6c05356c907c5"
   ],
+  "_posts/guide/2026-12-23-domain-and-features.en.md": [
+    "7b15c408a5d9c7fb816612b9c29126126808d2cb"
+  ],
+  "_posts/guide/2026-12-23-domain-and-features.ja.md": [
+    "d6ade4b6d2e9346ab282956b602ff705388154c0"
+  ],
   "_posts/guide/2026-12-23-domain-and-features.md": [
     "f5bfdff60eee29523eb13274902c62731cc26071",
     "dd1a23e1f46576387725879455525c8c11c00987"
+  ],
+  "_posts/guide/2026-12-23-getting-started.en.md": [
+    "dd2dbd0d7e4fb7ff738d6a1c11cc0f33f862bf98"
+  ],
+  "_posts/guide/2026-12-23-getting-started.ja.md": [
+    "a38f605cd6d7406ca169d28612ad0e7b5a127130"
   ],
   "_posts/guide/2026-12-23-getting-started.md": [
     "cf4d09bbfd5fab68a8eb423b1c377d8d0179f47c",
@@ -37,14 +75,32 @@
     "6ac2d4824d5ed0fd89822867846380c66c775b61",
     "fd4ea35e77ae4e56f865f48d3a34963c4eaa7716"
   ],
+  "_posts/guide/2026-12-23-profile-and-images.en.md": [
+    "678837489b0ac2484846f8469c9de4e902ea0483"
+  ],
+  "_posts/guide/2026-12-23-profile-and-images.ja.md": [
+    "74aab34eef965fa26e3c020d0cebaaf339471d12"
+  ],
   "_posts/guide/2026-12-23-profile-and-images.md": [
     "5b533df9a35364fc6b53a75c2c456554ccf9dd5c",
     "81a5b204e1324bacbc4516020f5b12b38232820d"
+  ],
+  "_posts/guide/2026-12-23-updating.en.md": [
+    "3ab7e4397ed5825b229e0ca21b10374ed9667bf7"
+  ],
+  "_posts/guide/2026-12-23-updating.ja.md": [
+    "99785d9e65f6afdc6ced90c03a8ed0390859d6b2"
   ],
   "_posts/guide/2026-12-23-updating.md": [
     "c4643497529945e0188fa846ae6b8445cbd8175e",
     "9d7d91dc3036cc4654d1ab3d5edfeff805c556c9",
     "75fa9183410507c014287ec3e3faba35938cbbfc"
+  ],
+  "_posts/sample/2026-12-21-code-math-diagram.en.md": [
+    "2bb507094f91b68b9678c21b49da84334bc941d8"
+  ],
+  "_posts/sample/2026-12-21-code-math-diagram.ja.md": [
+    "aa220d0f4b2bc49864eeb10c8cce22880da9347d"
   ],
   "_posts/sample/2026-12-21-code-math-diagram.md": [
     "8c6a95f9c67c84d195ae26b1190072644b6cac62"

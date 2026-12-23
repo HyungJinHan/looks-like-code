@@ -1,0 +1,84 @@
+---
+title: "Add a domain, comments and ads"
+description: "Connect your domain and turn on comments, view counts, ads and search engines as you need them"
+---
+
+Do only what you need. The blog works fine without any of this.
+
+## Connect your domain
+
+Add these values to the DNS settings where you bought the domain. For an address with nothing in front, such as `example.com`, add four A records.
+
+```text
+A  @  185.199.108.153
+A  @  185.199.109.153
+A  @  185.199.110.153
+A  @  185.199.111.153
+```
+
+For an address with something in front, such as `www.example.com` or `blog.example.com`, add one CNAME record.
+
+```text
+CNAME  www  your-id.github.io
+```
+
+Then follow these steps.
+
+1. In your repository, go to **Settings → Pages → Custom domain**, enter the domain and press **Save**. The check can take up to a day.
+2. Turn on **Enforce HTTPS**.
+3. Change `url` in `src/config/site.ts` to the new address and commit.
+4. If you use the post manager, change `BLOG` in Cloudflare to the new address too.
+
+> These values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) as well.
+{: .prompt-info }
+
+## Turn on optional features
+
+Turn them on and off in **Blog settings** in the post manager. Your changes reach the blog only after you press **Apply** in **Changes**.
+
+### Comments
+
+Comments use [giscus](https://giscus.app). They are stored in your repository's GitHub Discussions, and visitors write with their GitHub accounts.
+
+1. In your public repository, go to **Settings → General → Features** and turn on **Discussions**.
+2. Install the [giscus app](https://github.com/apps/giscus) on that repository.
+3. On [giscus.app](https://giscus.app), enter the repository and choose a category. Code appears near the bottom. Copy all of it.
+4. In **Blog settings**, turn on **Comments** and paste the code. The blog picks out the values it needs.
+
+The blog decides how posts are matched, and the language and colors. Colors can look different on your computer. They match once the blog is deployed.
+
+### View counts
+
+When this is on, every post shows its view count. [myhits](https://myhits.vercel.app) does the counting. If the address of the blog or a post changes, its count starts again from zero.
+
+### Ads
+
+After Google AdSense approves you, enter the number that starts with `ca-pub-` in **Google AdSense ID**. `ads.txt` is made for you. **Auto ads** in AdSense decides where ads appear. The post manager never shows ads.
+
+### Turn them on with a file
+
+If you did not connect the post manager, edit `src/config/blog.json` and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
+
+```json
+"comments": {
+  "repo": "your-id/your-id.github.io",
+  "repoId": "R_...",
+  "category": "Announcements",
+  "categoryId": "DIC_..."
+},
+"viewCounter": true,
+"adsenseClient": "ca-pub-0000000000000000",
+"googleVerification": "verification value"
+```
+{: file="src/config/blog.json" }
+
+The four values for comments are `data-repo`, `data-repo-id`, `data-category` and `data-category-id` in the giscus code.
+
+## Appear in search
+
+The sitemap (`/sitemap.xml`) and RSS (`/feed.xml`) are made for you. All you have to do is tell search engines about your blog.
+
+- **Google**: Register the address in [Search Console](https://search.google.com/search-console). Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
+- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com), put the verification file in `src/static/` and deploy. Once verified, submit the sitemap and RSS addresses.
+
+It takes from a few days to a few weeks to appear in search.
