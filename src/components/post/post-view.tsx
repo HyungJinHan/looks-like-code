@@ -51,7 +51,7 @@ export function PostView({ post }: { post: Post }) {
           </>
         )}
       </article>
-      {html.includes("data-memo=") && <ConnectMemo />}
+      {html.includes("data-memo=") && <ConnectMemo key={post.url} />}
       <PostFooter post={post} />
       <OutlineSheet items={toc} />
     </EditorPage>
