@@ -30,9 +30,10 @@ export const BROWSER_COLOR: Record<RootData["color"], Record<RootData["theme"], 
  * 그 뒤로도 고른 것이나 기기의 밝기가 바뀌면 보이는 모양과 주소창 색을 맞춘다.
  */
 export const preferenceScript = `(()=>{
-const colors=${JSON.stringify(BROWSER_COLOR)},root=document.documentElement,data=root.dataset,light=matchMedia("(prefers-color-scheme: light)"),meta=document.createElement("meta");
+const colors=${JSON.stringify(BROWSER_COLOR)},root=document.documentElement,data=root.dataset,light=matchMedia("(prefers-color-scheme: light)"),meta=document.querySelector("meta[name=theme-color]")??document.createElement("meta");
 const read=(key,values,initial)=>{try{const saved=localStorage.getItem(key);return values.includes(saved)?saved:initial}catch{return initial}};
 const apply=()=>{
+if(!data.themeChoice)return;
 data.theme=data.themeChoice==="auto"?(light.matches?"light":"dark"):data.themeChoice;
 data.os=data.osChoice==="auto"?(/Mac|iP/.test(navigator.platform)?"mac":/Win/.test(navigator.platform)?"windows":"linux"):data.osChoice;
 meta.content=colors[data.color][data.theme]};
@@ -48,3 +49,15 @@ meta.name="theme-color";document.head.append(meta);apply();
 light.addEventListener("change",apply);
 new MutationObserver(apply).observe(root,{attributeFilter:["data-theme-choice","data-color","data-os-choice"]})
 })()`;
+
+/** 화면이 멈춰 React 가 <html> 을 새로 그리면 채워 둔 설정이 지워지고 스크립트는 다시 실행되지 않는다. 그때 다시 채운다 */
+export function restorePreferences() {
+  const root = document.documentElement;
+  if (root.dataset.themeChoice) return;
+  const script = document.createElement("script");
+  script.textContent = preferenceScript;
+  document.head.append(script);
+  script.remove();
+  // 문구를 받는 동안 글자를 감추는 표시. 이미 보이던 화면이라 감추지 않는다
+  delete root.dataset.translating;
+}
