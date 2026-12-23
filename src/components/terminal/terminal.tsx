@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { useRootData } from "@/hooks/use-root-data";
 import { useTerminalRequest } from "@/hooks/use-terminal";
@@ -19,6 +20,7 @@ type TerminalProps = { owner: Owner; isOpen: boolean; onClose: () => void; onNee
 
 /** 닫아도 치던 것과 나온 글이 남는다. 게임은 닫으면 처음부터다 */
 export default function Terminal({ owner, isOpen, onClose, onNeedHeight }: TerminalProps) {
+  const { t } = useTranslation();
   const os = useRootData("os", "mac");
   const [game, setGame] = useState<Game | null>(null);
   const session = useShellSession(owner, (chosen) => {
@@ -37,19 +39,19 @@ export default function Terminal({ owner, isOpen, onClose, onNeedHeight }: Termi
 
   return (
     <section
-      aria-label="터미널"
+      aria-label={t("터미널")}
       className="fixed right-0 bottom-status left-[calc(3rem+var(--spacing-sidebar))] z-20 flex h-(--terminal-space) flex-col border-t bg-shell transition-[left] duration-200 explorer-closed:left-12"
     >
       <div className="flex h-[34px] shrink-0 items-center px-5 text-xs text-text-dim">
-        <span className="flex h-full items-center border-b border-accent text-text-strong">터미널</span>
+        <span className="flex h-full items-center border-b border-accent text-text-strong">{t("터미널")}</span>
         <span className="mr-3.5 ml-auto flex items-center gap-1.5">
           <Icon name="terminal" size={14} />
           {SHELL_NAME[os]}
         </span>
         <button
           type="button"
-          aria-label="터미널 닫기"
-          title="터미널 닫기 (Ctrl+`)"
+          aria-label={t("터미널 닫기")}
+          title={t("터미널 닫기 (Ctrl+`)")}
           onClick={onClose}
           className="-mr-1.5 rounded p-1.5 transition-colors hover:bg-hover hover:text-text-strong"
         >

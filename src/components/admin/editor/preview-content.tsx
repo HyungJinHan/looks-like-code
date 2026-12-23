@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { PostContent } from "@/components/post/post-content";
 import { AboutContent } from "@/components/section/about-content";
@@ -27,6 +28,7 @@ type PreviewContentProps = {
 };
 
 export function PreviewContent({ html, isAbout, calendar, onImage }: PreviewContentProps) {
+  const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const [badge, setBadge] = useState<{ top: number; right: number } | null>(null);
 
@@ -67,7 +69,7 @@ export function PreviewContent({ html, isAbout, calendar, onImage }: PreviewCont
           className="pointer-events-none absolute flex h-7 items-center gap-1.5 rounded border border-field-line bg-widget px-2.5 text-[13px] text-text-strong [@media(hover:none)]:hidden"
         >
           <Icon name="pen" size={14} />
-          꾸미기
+          {t("꾸미기")}
         </span>
       )}
     </div>

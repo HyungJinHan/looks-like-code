@@ -1,11 +1,14 @@
 import { parseFileName } from "@/lib/posts/file-name";
 import { toKstIso } from "@/lib/posts/date";
+import { isTranslationOf } from "@/lib/posts/translation";
+import { BLOG_FILE, writeSettings } from "@/lib/blog-settings";
 import { writeProfile } from "@/lib/profile";
 import { toAboutFiles, type AboutDocument } from "./about";
+import { toSettings, type BlogForm } from "./blog-form";
 import { filePath, savedFiles, type Change } from "./changes";
 import { toDocument, type PostDocument } from "./document";
 import { contentSha, readFile, type FileChange, type RepoFile } from "./github";
-import { ABOUT_PREFIX, nextNumber, photoPrefix } from "./photos/library";
+import { ABOUT_PREFIX, ICON_PREFIX, nextNumber, photoPrefix, SHARE_PREFIX } from "./photos/library";
 import type { LocalPhoto } from "./photos/store";
 import type { ManagedPost } from "./posts";
 import { tidy, writeSource } from "./source";
@@ -24,8 +27,12 @@ export type Plan = {
   post?: { file: string; document: PostDocument };
   /** 올릴 정보 화면 */
   about?: AboutDocument;
+  /** 적용할 블로그 설정 */
+  blog?: BlogForm;
   photos: UsedPhoto[];
   files: FileChange[];
+  /** 글과 함께 지우거나 옮기는 번역 파일 */
+  translations?: RepoFile[];
 };
 
 type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto> };
@@ -91,6 +98,18 @@ async function planAbout({ draft, sha }: Extract<Change, { kind: "about" }>, rep
   return { texts, about, photos, files: [...changed.map(({ path, after }) => ({ path, content: after })), ...toFiles(photos)] };
 }
 
+async function planBlog({ draft, sha }: Extract<Change, { kind: "blog" }>, repository: Repository, token: string): Promise<Plan> {
+  const before = await readFile(token, sha);
+  const { shareImage, icon, ...settings } = toSettings(draft.document);
+  const [share, icons] = await Promise.all([
+    placePhotos({ uses: (path) => path === shareImage, prefix: SHARE_PREFIX }, repository),
+    placePhotos({ uses: (path) => path === icon, prefix: ICON_PREFIX }, repository),
+  ]);
+  const after = writeSettings({ ...settings, shareImage: rename(shareImage, share), icon: rename(icon, icons) });
+  const photos = [...share, ...icons];
+  return { texts: [{ path: BLOG_FILE, before, after }], blog: draft.document, photos, files: [{ path: BLOG_FILE, content: after }, ...toFiles(photos)] };
+}
+
 const toFiles = (photos: UsedPhoto[]): FileChange[] => photos.map(({ photo, path }) => ({ path: path.slice(1), content: photo.blob }));
 
 /** 처음으로 블로그에 나오는 글이면 지금을 게시일로 삼는다. 다 써 두고 숨겼던 글은 원래 날짜를 지킨다 */
@@ -101,11 +120,20 @@ function publishDate(original: PostDocument | null, next: PostDocument, now: str
 
 /** 바뀐 것 하나를 올리면 저장소가 어떻게 달라지는지 정한다. 아직 아무것도 올리지 않는다 */
 export async function makePlan(change: Change, repository: Repository, token: string): Promise<Plan> {
-  if (change.kind === "delete") {
-    const { file, sha } = change.post;
-    return { texts: [{ path: file, before: await readFile(token, sha), after: "" }], photos: [], files: [{ path: file, content: null }] };
+  if (change.kind === "delete" || change.kind === "samples") {
+    const originals = savedFiles(change);
+    const translationsOf = (file: string) => repository.files.filter(({ path }) => isTranslationOf(path, file));
+    const translations = originals.flatMap(({ path }) => translationsOf(path));
+    const removed = originals.flatMap((file) => [file, ...translationsOf(file.path)]);
+    return {
+      texts: await Promise.all(removed.map(async ({ path, sha }) => ({ path, before: await readFile(token, sha), after: "" }))),
+      photos: [],
+      files: removed.map(({ path }) => ({ path, content: null })),
+      translations,
+    };
   }
   if (change.kind === "about") return planAbout(change, repository, token);
+  if (change.kind === "blog") return planBlog(change, repository, token);
   const { id, draft, post } = change;
   const now = toKstIso(new Date()).slice(0, 19).replace("T", " ");
   const { document, used } = await placePostPhotos(tidy(draft.document), id, repository);
@@ -113,22 +141,28 @@ export async function makePlan(change: Change, repository: Repository, token: st
   const before = original === null ? null : toDocument(original, parseFileName(post!.file)!.slug);
   const after = writeSource(original, document, publishDate(before, document, now));
   const file = filePath({ id, draft: { ...draft, document } }, repository.posts, now.slice(0, 10));
+  // 주소를 바꾸면 번역도 같은 이름을 따라간다
+  const translations = post && post.file !== file ? repository.files.filter(({ path }) => isTranslationOf(path, post.file)) : [];
+  const moved = translations.map(async ({ path, sha }) => ({ path: path.replace(post!.file.slice(0, -3), () => file.slice(0, -3)), content: await readFile(token, sha) }));
   return {
     texts: [{ path: file, before: original ?? "", after }],
     post: { file, document },
     photos: used,
     files: [
       ...(post && post.file !== file ? [{ path: post.file, content: null }] : []),
+      ...translations.map(({ path }) => ({ path, content: null })),
       { path: file, content: after },
+      ...(await Promise.all(moved)),
       ...toFiles(used),
     ],
+    translations,
   };
 }
 
 /** 올리기 직전의 저장소에서도 그대로 올려도 되는지 확인한다 */
-export function assertFresh(change: Change, { files: planned, post }: Plan, files: RepoFile[]) {
+export function assertFresh(change: Change, { files: planned, post, translations = [] }: Plan, files: RepoFile[]) {
   const saved = new Map(files.map(({ path, sha }) => [path, sha]));
-  const originals = savedFiles(change);
+  const originals = [...savedFiles(change), ...translations];
   const isOriginal = (path: string) => originals.some((file) => file.path === path);
   const isFree = (path: string) => !saved.has(path) || isOriginal(path);
   const isSame = originals.every(({ path, sha }) => saved.get(path) === sha);

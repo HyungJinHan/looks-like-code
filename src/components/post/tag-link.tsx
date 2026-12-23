@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { tagPath } from "@/lib/posts/paths";
 import { cn } from "@/lib/utils";
+import { Name } from "./name";
 
 type ChipLinkProps = { href: string; className?: string; children: ReactNode };
 
@@ -24,7 +25,7 @@ export function ChipLink({ href, className, children }: ChipLinkProps) {
 export function TagLink({ name, className }: { name: string; className?: string }) {
   return (
     <ChipLink href={tagPath(name)} className={className}>
-      {name}
+      <Name of={name} />
     </ChipLink>
   );
 }

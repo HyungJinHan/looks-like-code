@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   verification: { google: features.googleVerification || undefined },
   icons: {
     icon: [
-      { url: `${site.favicons}/favicon.svg`, type: "image/svg+xml" },
+      ...(site.hasOwnIcon ? [] : [{ url: `${site.favicons}/favicon.svg`, type: "image/svg+xml" }]),
       { url: `${site.favicons}/favicon-96x96.png`, sizes: "96x96", type: "image/png" },
     ],
     shortcut: `${site.favicons}/favicon.ico`,

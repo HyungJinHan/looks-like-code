@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { site } from "@/config/site";
 
 const youtube = (id: string) =>
@@ -31,6 +32,6 @@ function expand(text: string, imagePath: string, name: string) {
     .replace(/\{\{\s*page\.image-path\s*\}\}/g, imagePath)
     .replace(YOUTUBE, (_, id: string) => youtube(id))
     .replace(/\{%[\s\S]*?%\}/g, (tag) => {
-      throw new Error(`${name}: 지원하지 않는 문법 ${tag}`);
+      throw new Error(`${name}: ${t("지원하지 않는 문법")} ${tag}`);
     });
 }

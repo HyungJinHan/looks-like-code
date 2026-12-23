@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { useLibrary } from "@/hooks/use-library";
 import { usePhotos } from "@/hooks/use-photos";
@@ -19,6 +20,7 @@ type LibraryPaneProps = {
 };
 
 export function LibraryPane({ document, token, chosen, onChoose, onExpire }: LibraryPaneProps) {
+  const { t } = useTranslation();
   const { paths, failed, retry } = useLibrary(token, onExpire);
   const photos = usePhotos();
   const [query, setQuery] = useState("");
@@ -33,8 +35,8 @@ export function LibraryPane({ document, token, chosen, onChoose, onExpire }: Lib
       <div className="shrink-0 px-4 pt-4 lg:px-5 lg:pt-5">
         <input
           type="search"
-          aria-label="사진 찾기"
-          placeholder="파일 이름이나 폴더 이름으로 찾기"
+          aria-label={t("사진 찾기")}
+          placeholder={t("파일 이름이나 폴더 이름으로 찾기")}
           autoCapitalize="off"
           spellCheck={false}
           value={query}
@@ -45,18 +47,18 @@ export function LibraryPane({ document, token, chosen, onChoose, onExpire }: Lib
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-4 lg:min-h-[380px] lg:px-5">
         {failed && (
           <p role="alert" className="pt-4 text-sm text-text-dim">
-            저장소의 사진을 불러오지 못했습니다.{" "}
+            {t("저장소의 사진을 불러오지 못했습니다.")}{" "}
             <button type="button" onClick={retry} className="text-link hover:underline">
-              다시 시도
+              {t("다시 시도")}
             </button>
           </p>
         )}
         {!paths && !failed && (
           <p role="status" className="py-12 text-center text-sm text-text-dim">
-            사진을 불러오는 중
+            {t("사진을 불러오는 중")}
           </p>
         )}
-        {paths && !groups.length && <p className="py-12 text-center text-sm text-text-dim">찾는 사진이 없습니다.</p>}
+        {paths && !groups.length && <p className="py-12 text-center text-sm text-text-dim">{t("찾는 사진이 없습니다.")}</p>}
         {(paths || failed) &&
           groups.map(({ label, paths: items }) => (
             <section key={label} aria-label={label}>

@@ -1,4 +1,5 @@
 import { dump } from "js-yaml";
+import { t } from "@/lib/i18n";
 import { splitSource } from "@/lib/posts/front-matter";
 import { isSame, toDocument, type PostDocument } from "./document";
 
@@ -62,7 +63,7 @@ export function writeSource(original: string | null, document: PostDocument, dat
   const written = toDocument(source, document.slug);
   const target = { ...document, imagePath: written.imagePath };
   if (!isSame({ ...written, body: written.body.trimEnd() }, { ...target, body: target.body.trimEnd() })) {
-    throw new Error("글 정보를 파일로 옮기지 못했습니다. 제목이나 설명에 특별한 기호가 있는지 확인해 주세요.");
+    throw new Error(t("글 정보를 파일로 옮기지 못했습니다. 제목이나 설명에 특별한 기호가 있는지 확인해 주세요."));
   }
   return source;
 }

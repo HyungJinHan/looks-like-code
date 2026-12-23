@@ -9,6 +9,7 @@ import { getOwner } from "@/lib/about";
 import { getPosts } from "@/lib/posts";
 import { getExplorer, getRecentUpdates } from "@/lib/posts/explorer";
 import { getPopularTags } from "@/lib/posts/related";
+import { RELEASES } from "@/lib/releases";
 import { ActivityBar } from "./activity-bar";
 import { BottomNav } from "./bottom-nav";
 import { Drawer } from "./drawer";
@@ -32,7 +33,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
       )}
       <link rel="alternate" type="application/atom+xml" title={site.title} href={absoluteUrl("/feed.xml")} />
       <TitleBar />
-      <ActivityBar />
+      <ActivityBar version={RELEASES[0].version} />
       <Sidebar recent={recent} />
       <div className="px-safe pb-nav transition-[padding] duration-200 lg:pt-title lg:pb-dock lg:pl-[calc(3rem+var(--spacing-sidebar))] lg:explorer-closed:pl-12">
         <LoadingArea>{children}</LoadingArea>
@@ -43,7 +44,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
       <SearchPanel />
       <OfflineToast />
       <UpdateToast />
-      <Drawer recent={recent} />
+      <Drawer recent={recent} version={RELEASES[0].version} />
     </ShellProvider>
   );
 }
