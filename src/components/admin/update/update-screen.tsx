@@ -9,7 +9,7 @@ import { clashKeys } from "@/lib/update/plan";
 import { cn } from "@/lib/utils";
 import type { Account } from "../account-menu";
 import { AdminShell } from "../admin-shell";
-import { Note, StepList } from "../changes/publish-steps";
+import { Note, StepList } from "../changes/step-list";
 import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";

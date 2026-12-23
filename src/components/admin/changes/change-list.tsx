@@ -2,7 +2,8 @@
 
 import { useTranslation } from "react-i18next";
 import { Icon, MarkdownIcon } from "@/components/icons";
-import { isRemovalKind, isSetting, type Change } from "@/lib/admin/changes";
+import { isRemovalKind, type Change } from "@/lib/admin/changes";
+import { pick, unpick } from "@/lib/admin/picks";
 import { changesPath } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
 
@@ -15,27 +16,33 @@ const KIND = {
   delete: { label: "삭제", color: "text-hash" },
 };
 
-type ChangeListProps = { changes: Change[]; current?: string; onUndo: (change: Change) => void };
+type ChangeListProps = { changes: Change[]; picked: Change[]; current?: string; onUndo: (change: Change) => void };
 
-export const ChangeList = ({ changes, ...props }: ChangeListProps) => {
+/** 담은 것은 한꺼번에 올라가고, 담지 않은 것은 남는다 */
+export const ChangeList = ({ changes, picked, ...props }: ChangeListProps) => {
   const { t } = useTranslation();
   return (
     <>
-      <Group name={t("글")} changes={changes.filter((change) => !isSetting(change))} {...props} />
-      <Group name={t("설정")} changes={changes.filter(isSetting)} {...props} />
+      <Group name={t("올릴 것")} changes={picked} isPicked {...props} />
+      <Group name={t("변경 사항")} changes={changes.filter((change) => !picked.includes(change))} {...props} />
     </>
   );
 };
 
-/** 글은 업로드하고 설정은 적용한다. 섞이지 않게 나누어 보인다 */
-function Group({ name, changes, current, onUndo }: ChangeListProps & { name: string }) {
+type GroupProps = Omit<ChangeListProps, "picked"> & { name: string; isPicked?: boolean };
+
+function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
   const { t } = useTranslation();
   if (!changes.length) return null;
+  const move = isPicked ? unpick : pick;
   return (
     <section aria-label={name} className="pb-2">
-      <h2 className="flex h-10 items-center justify-between px-4 text-[13px] font-bold lg:h-[30px] lg:px-3.5">
+      <h2 className="flex h-11 items-center gap-2 pr-1 pl-4 text-[13px] font-bold lg:h-[30px] lg:pl-3.5">
         {name}
-        <span className="font-normal text-text-dim">{changes.length}</span>
+        <span className="font-normal text-text-dim tabular-nums">{changes.length}</span>
+        <button type="button" onClick={() => move(changes)} className="ml-auto flex h-11 items-center px-3 font-normal text-link lg:h-[26px] lg:px-1.5 lg:text-xs">
+          {isPicked ? t("모두 빼기") : t("모두 담기")}
+        </button>
       </h2>
       <ul>
         {changes.map((change) => {
@@ -67,6 +74,15 @@ function Group({ name, changes, current, onUndo }: ChangeListProps & { name: str
                 className="relative flex size-11 items-center justify-center rounded text-text-dim transition-colors hover:text-text-strong lg:size-[26px]"
               >
                 <Icon name="undo" size={14} />
+              </button>
+              <button
+                type="button"
+                aria-label={isPicked ? t("{{title}} 빼기", { title: change.title }) : t("{{title}} 담기", { title: change.title })}
+                title={isPicked ? t("올릴 것에서 빼기") : t("올릴 것에 담기")}
+                onClick={() => move([change])}
+                className="relative -ml-2 flex size-11 shrink-0 items-center justify-center rounded text-text-strong transition-colors hover:bg-field-line lg:size-[26px]"
+              >
+                <Icon name={isPicked ? "minus" : "plus"} size={15} />
               </button>
             </li>
           );

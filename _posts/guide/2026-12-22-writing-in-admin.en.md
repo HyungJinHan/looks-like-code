@@ -29,7 +29,9 @@ Your writing is saved as you go, and you can leave and come back to it. But it i
 
 When you have finished, press **Review & upload** at the top right (**Upload** on a phone). **Changes** opens and shows the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
 
-Only the post you choose is uploaded, even if you edited several. Unfinished posts are not uploaded with it.
+Even if you edited several things, only the one you are viewing is uploaded. To send several together, press **+** in the list to move them to **Ready to publish**. You can mix posts and settings. The button changes to **Publish 2 changes**, for example, and everything is saved and deployed once. Posts you did not select are not uploaded.
+
+You can publish something else while an upload is still running. The earlier one goes live together with the later one, and both are listed under **Published** next to **Progress**. The list is cleared when you reopen the post manager.
 
 The commit message is written for you from what you did, such as `docs: add Balancing trees`. You can change it before uploading.
 
@@ -52,7 +54,7 @@ Deleted posts and earlier versions stay in the commit history on GitHub. If you 
 
 In **About** in the left menu, edit your name, links and the text of the About page. In **Blog settings**, change the title, share image and favicon, and turn languages, comments, view counts and ads on or off. On a phone, both are under **Settings** at the bottom.
 
-They appear separately from posts, under **Settings** in **Changes**, and the blog changes only after you press **Apply**. After you apply blog settings, press the **Revert** button that appears to go back to the previous settings. Posts you uploaded since then stay.
+They also appear in **Changes**, and the blog changes only after you press **Apply**. After you apply blog settings, press **Revert** under **Published** to go back to the previous settings. Posts you uploaded since then stay.
 
 For the steps to turn on comments and ads, see [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/).
 

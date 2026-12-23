@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 const CELL = "py-2.5 pr-3.5 text-left align-top wrap-anywhere";
 
-type SettingTableProps = { before: BlogSettings; after: BlogSettings; /** 이미 적용한 것을 돌아본다 */ isApplied?: boolean };
+type SettingTableProps = { before: BlogSettings; after: BlogSettings };
 
 /** 설정은 코드로 보이지 않고, 무엇이 어떻게 바뀌는지 표로 보인다 */
-export function SettingTable({ before, after, isApplied }: SettingTableProps) {
+export function SettingTable({ before, after }: SettingTableProps) {
   const { t } = useTranslation();
   const rows = compareSettings(before, after);
   if (!rows.length) return <p className="px-4 text-sm text-text-dim lg:px-5">{t("달라진 부분이 없습니다.")}</p>;
@@ -17,7 +17,7 @@ export function SettingTable({ before, after, isApplied }: SettingTableProps) {
       <table className="w-full max-w-[640px] table-fixed text-[15px] leading-normal break-keep lg:text-sm">
         <thead className="text-[13px] text-text-dim">
           <tr>
-            {[t("설정"), isApplied ? t("적용 전") : t("지금"), isApplied ? t("지금") : t("적용하면")].map((name) => (
+            {[t("설정"), t("지금"), t("적용하면")].map((name) => (
               <th key={name} scope="col" className={cn(CELL, "pt-0 font-normal")}>
                 {name}
               </th>

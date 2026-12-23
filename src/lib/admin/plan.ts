@@ -35,7 +35,7 @@ export type Plan = {
   translations?: RepoFile[];
 };
 
-type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto> };
+export type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto> };
 
 type Placing = { uses: (path: string) => boolean; prefix: string; /** 주소를 정하기 전에 넣은 사진 */ isTemporary?: (path: string) => boolean };
 

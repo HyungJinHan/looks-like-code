@@ -59,6 +59,8 @@ export function writeSource(original: string | null, document: PostDocument, dat
   const isBodySame = before && before.body.trimEnd() === document.body.trimEnd();
   const body = isBodySame ? parts!.body : (parts ? /^\n*/.exec(parts.body)![0] : "\n") + document.body;
   const source = `---\n${header}\n---\n${body}`;
+  // 카테고리가 없으면 읽을 수 없다. 올리기 전에 적어 달라고 알린다 (check.ts)
+  if (!document.categories.length) return source;
   // 쓴 것을 다시 읽어 확인한다. 잘못 옮긴 머리말을 올리면 블로그를 만들지 못한다
   const written = toDocument(source, document.slug);
   const target = { ...document, imagePath: written.imagePath };
