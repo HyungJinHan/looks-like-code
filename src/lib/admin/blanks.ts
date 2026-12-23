@@ -3,7 +3,7 @@ import type { PostDocument } from "./document";
 import { findImages, type FoundImage } from "./photos/image-text";
 import type { EditPart } from "./route";
 
-/** 비워도 발행할 수 있는 항목과, 비우면 어떻게 되는지 */
+/** 비워도 올릴 수 있는 항목과, 비우면 어떻게 되는지 */
 export type Blank = { part: EditPart; name: string; detail: string };
 
 export const lacksAlt = ({ style }: FoundImage) => !style.alt.trim();

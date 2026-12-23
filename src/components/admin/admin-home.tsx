@@ -2,12 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useDrafts, useAboutDraft, useRemovals } from "@/hooks/use-drafts";
+import { useDrafts, useAboutDraft, useBlogDraft, useRemovals } from "@/hooks/use-drafts";
 import { useTemplateUpdate } from "@/hooks/use-template-update";
 import { usePublish } from "@/hooks/use-publish";
 import { useRoute } from "@/hooks/use-route";
 import type { Session } from "@/lib/admin/auth";
-import { removedFiles, toChanges, toAboutChange } from "@/lib/admin/changes";
+import { removedFiles, toChanges, toAboutChange, toBlogChange } from "@/lib/admin/changes";
 import type { Content } from "@/lib/admin/content";
 import { createId, draftStore, aboutStore } from "@/lib/admin/drafts";
 import { photoStore } from "@/lib/admin/photos/store";
@@ -17,6 +17,7 @@ import { findTarget, toRows } from "@/lib/admin/rows";
 import type { Calendar } from "@/lib/archive/calendar";
 import { AboutScreen } from "./about/about-screen";
 import { AdminShell } from "./admin-shell";
+import { BlogScreen } from "./blog/blog-screen";
 import { ChangesScreen } from "./changes/changes-screen";
 import { AccountStatus } from "./demo-badge";
 import { EditScreen } from "./editor/edit-screen";
@@ -42,19 +43,20 @@ const openNew = () => {
 };
 
 /** 목록은 글을 고치는 동안에도 남겨 두어 돌아왔을 때 찾던 말과 보던 자리가 그대로다 */
-export function AdminHome({ session, content: { posts: saved, aboutSha, samples }, calendar, onLogout, expire, renew, refresh, changeContent }: AdminHomeProps) {
+export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha, samples }, calendar, onLogout, expire, renew, refresh, changeContent }: AdminHomeProps) {
   const { t } = useTranslation();
   const written = useDrafts();
   const removals = useRemovals();
   const aboutDraft = useAboutDraft();
-  const changes = [...toAboutChange(aboutDraft, aboutSha), ...toChanges(saved, written, removals)];
-  // 지우기로 한 글은 발행하기 전에도 목록에서 뺀다
+  const blogDraft = useBlogDraft();
+  const changes = [...toChanges(saved, written, removals), ...toAboutChange(aboutDraft, aboutSha), ...toBlogChange(blogDraft, blogSha)];
+  // 지우기로 한 글은 올리기 전에도 목록에서 뺀다
   const removed = new Set(changes.flatMap(removedFiles));
   const posts = saved.filter(({ file }) => !removed.has(file));
   const drafts = written.filter(({ id }) => !removed.has(id));
   const route = useRoute();
   const target = findTarget(route.screen === "edit" ? route.id : null, posts, drafts);
-  const isList = !target && route.screen !== "changes" && route.screen !== "update" && route.screen !== "about";
+  const isList = !target && !["changes", "update", "about", "blog"].includes(route.screen);
   const publisher = usePublish({ posts: saved, token: session.token, renew, refresh, onContent: changeContent, onExpire: expire });
   const isUpdate = route.screen === "update";
   const { installed } = useTemplateNews();
@@ -114,6 +116,18 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, samples 
           account={account}
           changeCount={changes.length}
           editPath={last && editPath(last)}
+          onExpire={expire}
+        />
+      )}
+      {route.screen === "blog" && (
+        <BlogScreen
+          sha={blogSha}
+          draft={blogDraft}
+          token={session.token}
+          account={account}
+          changeCount={changes.length}
+          editPath={last && editPath(last)}
+          postCount={posts.length}
           onExpire={expire}
         />
       )}

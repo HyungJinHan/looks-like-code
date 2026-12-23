@@ -51,7 +51,7 @@ export function InfoPane({ document, focusOn, isAddressFixed, onChange, onCover 
         <div className="mb-3.5 text-[13px] text-text-dim">
           {t("주소")}
           <div className="mt-[5px] font-mono text-sm text-text">{decodeURI(postPath(slug))}</div>
-          <p className="mt-[3px] text-xs">{t("발행한 글은 검색 결과와 댓글이 끊기지 않게 주소를 바꾸지 않습니다.")}</p>
+          <p className="mt-[3px] text-xs">{t("공개한 글은 검색 결과와 댓글이 끊기지 않게 주소를 바꾸지 않습니다.")}</p>
         </div>
       ) : (
         <TextField

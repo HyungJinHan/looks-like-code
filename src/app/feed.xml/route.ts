@@ -28,7 +28,7 @@ ${post.categories.map((name) => `<category term="${escapeXml(name)}"/>`).join("\
   });
   return xmlResponse(`<feed xmlns="http://www.w3.org/2005/Atom">
 <id>${absoluteUrl("/")}</id>
-<title>${site.title}</title>
+<title>${escapeXml(site.title)}</title>
 <subtitle>${escapeXml(site.description)}</subtitle>
 <updated>${toKstIso(now)}</updated>
 <author><name>${site.author}</name><uri>${absoluteUrl("/")}</uri></author>

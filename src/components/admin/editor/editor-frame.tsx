@@ -82,7 +82,7 @@ export function EditorFrame({ id, account, screen, changeCount, editPath, title,
               <span className="flex-1 truncate text-center font-medium text-text-strong">{title}</span>
               {isChanged ? (
                 <a href={changesPath(id)} className="flex h-12 items-center px-3.5 text-[15px] text-link">
-                  {t("발행")}
+                  {screen === "about" ? t("적용") : t("업로드")}
                 </a>
               ) : (
                 <span className="w-12" />
@@ -100,7 +100,7 @@ export function EditorFrame({ id, account, screen, changeCount, editPath, title,
             {isChanged && (
               <a href={changesPath(id)} className={cn(buttonStyle(), "my-1 mr-2.5 ml-auto lg:h-7 lg:px-3.5 lg:text-[13px]")}>
                 <Icon name="upload" size={14} />
-                {t("발행 준비")}
+                {screen === "about" ? t("적용 준비") : t("업로드 준비")}
               </a>
             )}
           </div>

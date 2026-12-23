@@ -24,7 +24,7 @@ export function useProfilePhoto({ token, onExpire, onPhoto }: Options) {
     try {
       const [{ blob, extension, detail }, saved] = await Promise.all([
         preparePhoto(file, AVATAR_WIDTH),
-        // 읽지 못하면 이 브라우저에 있는 이름만 피한다. 발행할 때 다시 확인한다
+        // 읽지 못하면 이 브라우저에 있는 이름만 피한다. 올릴 때 다시 확인한다
         listPhotos(token).catch((error) => {
           if (error instanceof TokenRejectedError) onExpire();
           return [];

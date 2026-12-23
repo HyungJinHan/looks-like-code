@@ -18,14 +18,20 @@ GitHub에서 **Use this template**을 눌러 새 저장소를 만듭니다. 도�
 
 ## 제목과 주소 바꾸기
 
-`src/config/site.ts`의 앞부분을 고칩니다. 화면, 검색 결과, RSS, 터미널에 모두 반영됩니다.
+주소는 `src/config/site.ts`에서 바꿉니다.
 
 ```ts
 url: "https://내아이디.github.io",
-title: "내 블로그",
-description: "검색 결과에 나오는 소개",
 ```
 {: file="src/config/site.ts" }
+
+제목과 소개는 `src/config/blog.json`에 있습니다. 화면, 검색 결과, RSS, 터미널에 모두 반영됩니다. 글 관리를 연결한 뒤에는 **블로그 설정**에서 바꿔도 됩니다.
+
+```json
+"title": "내 블로그",
+"description": "검색 결과에 나오는 소개",
+```
+{: file="src/config/blog.json" }
 
 | 바꿀 것 | 파일 |
 | :-- | :-- |
@@ -44,16 +50,16 @@ description: "검색 결과에 나오는 소개",
 
 ## 언어 고르기
 
-메뉴와 버튼은 한국어, 영어, 일본어로 볼 수 있습니다. 글은 옆에 번역 파일을 둔 것만 바뀝니다. 처음 보일 언어는 `src/config/site.ts`에서 맨 앞에 적은 것입니다.
+메뉴와 버튼은 한국어, 영어, 일본어로 볼 수 있습니다. 글은 옆에 번역 파일을 둔 것만 바뀝니다. 처음 보일 언어는 맨 앞에 적은 것입니다.
 
-```ts
-languages: ["ko", "en", "ja"],
+```json
+"languages": ["ko", "en", "ja"],
 ```
-{: file="src/config/site.ts" }
+{: file="src/config/blog.json" }
 
 하나만 남기면 언어를 고르는 메뉴가 사라집니다.
 
-카테고리와 태그 이름은 같은 파일의 `names`에 적은 것만 바뀝니다.
+카테고리와 태그 이름은 `src/config/site.ts`의 `names`에 적은 것만 바뀝니다.
 
 ```ts
 글쓰기: { en: "Writing", ja: "書き方" },
@@ -66,8 +72,8 @@ languages: ["ko", "en", "ja"],
 
 ## 글 관리 연결하기
 
-브라우저에서 글을 쓰고 발행하려면 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)합니다. 연결하지 않으면 글은 `_posts` 폴더에 [파일로 씁니다]({{site.url}}/posts/writing-posts/).
+브라우저에서 글을 쓰고 올리려면 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)합니다. 연결하지 않으면 글은 `_posts` 폴더에 [파일로 씁니다]({{site.url}}/posts/writing-posts/).
 
 ## 골라 쓰는 기능
 
-댓글, 조회수, 광고는 꺼져 있습니다. `src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.
+댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 `src/config/blog.json`에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.

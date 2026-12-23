@@ -33,6 +33,7 @@ export function Comments({ settings, onCount }: CommentsProps) {
   return (
     <Giscus
       {...settings}
+      repo={settings.repo as `${string}/${string}`}
       // 번역한 글의 댓글은 원본과 한곳에 모은다. 원본은 giscus 가 주소를 읽는 방식 그대로 이름을 만든다
       {...(isTranslation ? { mapping: "specific", term: new URL(originalPath(pathname), location.href).pathname.slice(1) } : { mapping: "pathname" })}
       strict="0"

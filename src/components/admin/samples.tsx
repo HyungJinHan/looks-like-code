@@ -17,19 +17,19 @@ const BUTTON = "h-11 px-2.5 text-[15px] whitespace-nowrap max-lg:flex-1 lg:h-8 l
 /** 남는 글이 많으면 몇 개만 적는다 */
 const KEPT_LIMIT = 5;
 
-type SamplesProps = { rows: Row[]; /** 손대지 않은 예시 글 */ samples: Row[]; /** 지우고 아직 발행하지 않은 것 */ removed?: SamplesChange; onAsk: (confirm: Confirm) => void };
+type SamplesProps = { rows: Row[]; /** 손대지 않은 예시 글 */ samples: Row[]; /** 지우고 아직 올리지 않은 것 */ removed?: SamplesChange; onAsk: (confirm: Confirm) => void };
 
 /** 템플릿에 들어 있던 예시 글을 한 번에 지운다. 지울 것이 없으면 나오지 않는다 */
 export function Samples({ rows, samples, removed, onAsk }: SamplesProps) {
   const { t } = useTranslation();
   if (removed) {
     return (
-      <Strip icon="check" color="text-code" text={t("예시 글 {{count}}개를 지웠습니다. 발행하면 블로그에서도 사라집니다.", { count: removed.posts.length })}>
+      <Strip icon="check" color="text-code" text={t("예시 글 {{count}}개를 목록에서 지웠습니다. «변경 사항»에서 «삭제하기»를 누르면 블로그에서도 사라집니다.", { count: removed.posts.length })}>
         <button type="button" onClick={() => restore(removed)} className={cn(buttonStyle("outline"), BUTTON)}>
           {t("되돌리기")}
         </button>
         <a href={changesPath(removed.id)} className={cn(buttonStyle(), BUTTON)}>
-          {t("발행하러 가기")}
+          {t("변경 사항 보기")}
         </a>
       </Strip>
     );
@@ -38,7 +38,7 @@ export function Samples({ rows, samples, removed, onAsk }: SamplesProps) {
   const ask = () =>
     onAsk({
       title: t("예시 글 {{count}}개를 지울까요?", { count: samples.length }),
-      description: t("영어와 일본어 번역도 함께 지웁니다. 다음에 발행할 때 블로그에서도 사라지고, 이전 내용은 GitHub 기록에 남아 되살릴 수 있습니다."),
+      description: t("영어와 일본어 번역도 함께 지웁니다. «변경 사항»에서 «삭제하기»를 누르면 블로그에서도 사라집니다. 이전 내용은 GitHub 기록에 남아 되살릴 수 있습니다."),
       detail: <Lists samples={samples} kept={rows.filter((row) => !samples.includes(row))} />,
       action: t("{{count}}개 지우기", { count: samples.length }),
       run: () => {

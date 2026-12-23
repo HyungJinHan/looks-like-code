@@ -1,0 +1,13 @@
+{
+  "title": "looks-like-code",
+  "description": "코드 편집기를 닮은 Next.js 블로그 템플릿. 글은 마크다운으로 쓰고 GitHub Pages에 올립니다.",
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "comments": null,
+  "viewCounter": false,
+  "adsenseClient": "",
+  "googleVerification": ""
+}

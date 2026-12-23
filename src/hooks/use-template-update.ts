@@ -6,9 +6,8 @@ import { isDemo } from "@/lib/admin/demo";
 import { DeployError, type DeployStep } from "@/lib/admin/deploy";
 import { RequestError, TokenRejectedError } from "@/lib/admin/github";
 import { ConflictError } from "@/lib/admin/plan";
-import { template } from "@/config/template";
 import { t } from "@/lib/i18n";
-import { compareVersions } from "@/lib/template/versions";
+import { compareVersions, particleOf } from "@/lib/template/versions";
 import type { Pick } from "@/lib/update/merge";
 import { clashKeys, isWorkflow, makePlan, mapFew, resolve, type Picks, type ReadBlob, type UpdateFile } from "@/lib/update/plan";
 import { createRemote, markUpdate, type Permission, type Remote } from "@/lib/update/remote";
@@ -169,7 +168,8 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
         latestToken.current = token;
       }
       const resolved = await mapFew(files, async (file) => ({ path: file.path, content: await resolve(file, chosen, read) }));
-      const title = kind === "update" ? t("{{name}} {{version}} 업데이트", { name: template.name, version: to }) : t("{{name}} {{version}} 되돌리기", { name: template.name, version: to });
+      const version = { version: to, particle: particleOf(to, "로") };
+      const title = kind === "update" ? t("chore: 템플릿 {{version}}{{particle}} 업데이트", version) : t("chore: 템플릿 {{version}}{{particle}} 되돌리기", version);
       const commit = await remote.current!.commit(kind === "update" ? markUpdate(title, from, to) : title, async (now) => {
         const shas = new Map(now.map(({ path, sha }) => [path, sha]));
         if (files.some(({ path, mine }) => shas.get(path) !== mine)) throw new ConflictError();

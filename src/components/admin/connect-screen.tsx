@@ -36,7 +36,7 @@ export const ConnectScreen = () => {
       </span>
       <Title>{t("글 관리를 아직 연결하지 않았습니다")}</Title>
       <Detail>
-        <Trans i18nKey="연결하지 않아도 블로그는 그대로 쓸 수 있습니다. 글은 <code>_posts</code> 폴더에 파일로 쓰면 됩니다. 브라우저에서 글을 쓰고 발행하려면 아래 순서로 연결하세요." components={CODE} />
+        <Trans i18nKey="연결하지 않아도 블로그는 그대로 쓸 수 있습니다. 글은 <code>_posts</code> 폴더에 파일로 쓰면 됩니다. 브라우저에서 글을 쓰고 업로드하려면 아래 순서로 연결하세요." components={CODE} />
       </Detail>
       <ol className="mb-[18px] border-b">
         {STEPS.map(({ name, detail }, index) => (

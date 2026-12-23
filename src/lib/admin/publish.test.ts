@@ -84,7 +84,7 @@ test("지우기로 한 글과 그 사이 바뀐 글을 알아본다", () => {
   const drafts = [draft(FILE, read(), "older"), draft("b", read(), "old"), draft("new-1", { ...BLANK, title: "n", published: true }), draft("gone", BLANK, "old")];
   const changes = toChanges(posts, drafts, [{ id: "b", sha: "old", savedAt: 1 }, { id: "없는 글", sha: "x", savedAt: 1 }]);
   expect(changes.map(({ kind, id, isStale }) => [kind, id, isStale])).toEqual([["edit", FILE, true], ["new", "new-1", false], ["new", "gone", false], ["delete", "b", false]]);
-  expect(changes.map(defaultMessage)).toEqual(["트리 (Tree) 수정", "n 발행", "제목 없는 글 저장", "b 삭제"]);
+  expect(changes.map((change) => defaultMessage(change))).toEqual(["docs: 트리 (Tree) 글 수정", "docs: n 글 추가", "docs: 제목 없는 글 글 추가", "docs: b 글 삭제"]);
   expect(changes.map(isPrivate)).toEqual([false, false, true, false]);
 });
 
@@ -211,7 +211,7 @@ test("뒤이은 배포가 있으면 그것을 따라가고, 실패하면 기록 
   expect(await follow([[run(1, "me", "completed", "failure")]])).toEqual(["블로그를 만들지 못했습니다.", "/run/1"]);
 });
 
-test("발행한 글을 목록의 제자리에 넣는다", () => {
+test("올린 글을 목록의 제자리에 넣는다", () => {
   const list = [post({ file: "b", date: "2025.01.01" }), post({ file: "a", date: "2024.01.01" })];
   expect(replacePost(list, "new-1", post({ file: "c", date: "2024.06.01" })).map(({ file }) => file)).toEqual(["b", "c", "a"]);
   expect(replacePost(list, "a", post({ file: "a2", date: "2026.01.01" })).map(({ file }) => file)).toEqual(["a2", "b"]);
@@ -244,7 +244,7 @@ test("정보 화면은 고친 파일과 쓰는 사진만 올라간다", async ()
   const [{ before, after }] = plan.texts;
   expect(after).toBe(before.replace("이름", "새 이름").replace("/assets/img/profile.png", avatar));
   expect(plan.files.map(({ path }) => path)).toEqual([PROFILE_FILE, avatar.slice(1)]);
-  expect(defaultMessage(change)).toBe("정보 화면 수정");
+  expect(defaultMessage(change)).toBe("docs: 정보 화면 수정");
   const files = [{ path: PROFILE_FILE, sha: "old" }, { path: ABOUT_FILE, sha: "text" }];
   expect(() => assertFresh(change, plan, files)).not.toThrow();
   // 고치지 않은 파일이 바뀌었어도 다시 확인한다
@@ -305,7 +305,7 @@ test("예시 글은 하나로 묶어 번역까지 함께 지운다", async () =>
   const removals = [{ id: FILE, sha: "old", savedAt: 1, isSample: true }, { id: other, sha: "g", savedAt: 2, isSample: true }, { id: "_posts/gone.md", sha: "x", savedAt: 3, isSample: true }];
   const changes = toChanges(posts, [], removals);
   expect(changes).toMatchObject([{ kind: "samples", title: "예시 글 2개", isStale: false }]);
-  expect(defaultMessage(changes[0])).toBe("예시 글 2개 삭제");
+  expect(defaultMessage(changes[0])).toBe("docs: 예시 글 2개 삭제");
   expect(removedFiles(changes[0])).toEqual([FILE, other]);
   expect(findLinking([FILE, other], posts)).toEqual([posts[2]]);
 

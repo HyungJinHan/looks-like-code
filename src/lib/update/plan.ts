@@ -1,4 +1,5 @@
 import type { FileChange, RepoFile } from "../admin/github";
+import { BLOG_FILE } from "../blog-settings";
 import { ABOUT_FILE, PROFILE_FILE } from "../profile";
 import { isClash, join, merge, type Part, type Pick } from "./merge";
 
@@ -15,7 +16,7 @@ export type UpdateFile = { path: string } & Shas &
 export type Side = "base" | "mine" | "theirs";
 export type ReadBlob = (side: Side, sha: string) => Promise<Blob>;
 
-const OWN = [PROFILE_FILE, ABOUT_FILE, "README.md"];
+const OWN = [PROFILE_FILE, ABOUT_FILE, BLOG_FILE, "README.md"];
 /** 주인이 쓴 것은 건드리지 않는다. 화면에 새로 필요해진 그림만 더한다 */
 const isOwn = (path: string, { base, mine }: Shas) =>
   path.startsWith("_posts/") || OWN.includes(path) || (path.startsWith("assets/") && (base !== undefined || mine !== undefined));

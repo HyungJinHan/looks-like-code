@@ -1,12 +1,12 @@
 ---
 title: "글 관리 연결하기"
-description: "브라우저에서 글을 쓰고 발행할 수 있게 GitHub 앱과 로그인 서버를 만드는 순서"
+description: "브라우저에서 글을 쓰고 올릴 수 있게 GitHub 앱과 로그인 서버를 만드는 순서"
 date: 2026-12-23 11:30:00 +0900
 categories: [사용법, 시작하기]
 tags: [글 관리, 설정]
 ---
 
-글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 발행할 수 있습니다. 연결하지 않아도 블로그는 그대로 돌아가고, 글은 `_posts` 폴더에 파일로 쓰면 됩니다.
+글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 돌아가고, 글은 `_posts` 폴더에 파일로 쓰면 됩니다.
 
 GitHub 계정과 무료 [Cloudflare](https://dash.cloudflare.com) 계정이 필요합니다. 블로그를 먼저 [올려 둔 다음]({{site.url}}/posts/getting-started/) 시작합니다.
 
@@ -26,7 +26,7 @@ GitHub 계정과 무료 [Cloudflare](https://dash.cloudflare.com) 계정이 필�
 | Callback URL | 비워 둡니다. 2단계에서 적습니다 |
 | Webhook → Active | 끕니다 |
 | Repository permissions → Contents | **Read and write** (글을 올립니다) |
-| Repository permissions → Actions | **Read-only** (발행이 끝났는지 봅니다) |
+| Repository permissions → Actions | **Read-only** (블로그가 다 만들어졌는지 봅니다) |
 | Where can this GitHub App be installed? | **Only on this account** |
 
 **Create GitHub App**을 누르면 앱의 설정 화면이 나옵니다.

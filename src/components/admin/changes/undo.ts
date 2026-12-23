@@ -15,6 +15,14 @@ export function toUndo(change: Change): Confirm | null {
       run,
     };
   }
+  if (change.kind === "blog") {
+    return {
+      title: t("블로그 설정을 되돌릴까요?"),
+      description: t("이 브라우저에서 고친 내용을 버리고 GitHub에 있는 내용으로 돌아갑니다. 버린 내용은 되살릴 수 없습니다."),
+      action: t("되돌리기"),
+      run,
+    };
+  }
   return change.kind === "new"
     ? {
         title: t("«{{title}}» 글을 삭제할까요?", { title: change.title }),

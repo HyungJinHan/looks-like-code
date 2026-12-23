@@ -1,8 +1,10 @@
 import { parseFileName } from "@/lib/posts/file-name";
 import { toKstIso } from "@/lib/posts/date";
 import { isTranslationOf } from "@/lib/posts/translation";
+import { BLOG_FILE, writeSettings } from "@/lib/blog-settings";
 import { writeProfile } from "@/lib/profile";
 import { toAboutFiles, type AboutDocument } from "./about";
+import { toSettings, type BlogForm } from "./blog-form";
 import { filePath, savedFiles, type Change } from "./changes";
 import { toDocument, type PostDocument } from "./document";
 import { contentSha, readFile, type FileChange, type RepoFile } from "./github";
@@ -25,6 +27,8 @@ export type Plan = {
   post?: { file: string; document: PostDocument };
   /** 올릴 정보 화면 */
   about?: AboutDocument;
+  /** 적용할 블로그 설정 */
+  blog?: BlogForm;
   photos: UsedPhoto[];
   files: FileChange[];
   /** 글과 함께 지우거나 옮기는 번역 파일 */
@@ -94,6 +98,12 @@ async function planAbout({ draft, sha }: Extract<Change, { kind: "about" }>, rep
   return { texts, about, photos, files: [...changed.map(({ path, after }) => ({ path, content: after })), ...toFiles(photos)] };
 }
 
+async function planBlog({ draft, sha }: Extract<Change, { kind: "blog" }>, token: string): Promise<Plan> {
+  const before = await readFile(token, sha);
+  const after = writeSettings(toSettings(draft.document));
+  return { texts: [{ path: BLOG_FILE, before, after }], blog: draft.document, photos: [], files: [{ path: BLOG_FILE, content: after }] };
+}
+
 const toFiles = (photos: UsedPhoto[]): FileChange[] => photos.map(({ photo, path }) => ({ path: path.slice(1), content: photo.blob }));
 
 /** 처음으로 블로그에 나오는 글이면 지금을 게시일로 삼는다. 다 써 두고 숨겼던 글은 원래 날짜를 지킨다 */
@@ -117,6 +127,7 @@ export async function makePlan(change: Change, repository: Repository, token: st
     };
   }
   if (change.kind === "about") return planAbout(change, repository, token);
+  if (change.kind === "blog") return planBlog(change, token);
   const { id, draft, post } = change;
   const now = toKstIso(new Date()).slice(0, 19).replace("T", " ");
   const { document, used } = await placePostPhotos(tidy(draft.document), id, repository);

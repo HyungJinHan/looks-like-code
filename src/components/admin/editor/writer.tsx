@@ -14,6 +14,7 @@ import type { PostDocument } from "@/lib/admin/document";
 import { insertSnippet, placeAfter, type Snippet } from "@/lib/admin/insert";
 import { findImages } from "@/lib/admin/photos/image-text";
 import type { EditPart } from "@/lib/admin/route";
+import { ABOUT_ID } from "@/lib/admin/drafts";
 import { ABOUT_SYNTAX, SYNTAX, type Syntax } from "@/lib/admin/syntax";
 import { writeSkills } from "@/lib/skills";
 import { EditorTools } from "./editor-tools";
@@ -148,7 +149,7 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
           <ShortcutPane />
         </Tabs.Content>
       </Tabs.Root>
-      {saves > 0 && <SavedNotice key={saves} hasFailed={hasFailed} isChanged={isChanged} />}
+      {saves > 0 && <SavedNotice key={saves} hasFailed={hasFailed} isChanged={isChanged} isSetting={id === ABOUT_ID} />}
       <PhotoDialog
         request={request}
         id={id}

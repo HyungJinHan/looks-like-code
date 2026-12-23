@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { isConnected } from "@/config/admin";
 import type { Publishing } from "@/hooks/use-publish";
+import { isRemovalKind, isSettingKind } from "@/lib/admin/changes";
 import { isDemo } from "@/lib/admin/demo";
 import { CONNECT_PATH } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,7 @@ export const StepList = ({ at }: { at: StepsAt | null }) => {
   );
 };
 
-type PublishStepsProps = { publishing: Publishing | null; /** 발행하는 버튼에 적힌 말 */ action: string };
+type PublishStepsProps = { publishing: Publishing | null; /** 올리는 버튼에 적힌 말 */ action: string };
 
 export function PublishSteps({ publishing, action }: PublishStepsProps) {
   const { t } = useTranslation();
@@ -63,13 +64,13 @@ function Result({ publishing, action }: PublishStepsProps) {
     return (
       <Note>
         {isDemo
-          ? t("{{action}}를 누르면 실제로 발행할 때와 같은 순서가 나옵니다.", { action })
+          ? t("{{action}}를 누르면 실제와 같은 순서가 나옵니다.", { action })
           : t("{{action}}를 누르면 진행 상황이 여기에 나옵니다. 보통 몇 분 걸립니다.", { action })}
       </Note>
     );
   }
   const { title, kind, isPrivate, step, url, failure } = publishing;
-  const subject = kind === "about" ? t("정보 화면") : kind === "samples" ? t("템플릿의 예시 글") : t("«{{title}}» 글", { title });
+  const subject = kind === "about" ? t("정보 화면") : kind === "blog" ? t("블로그 설정") : kind === "samples" ? t("템플릿의 예시 글") : t("«{{title}}» 글", { title });
   if (failure) {
     return (
       <Note>
@@ -87,10 +88,22 @@ function Result({ publishing, action }: PublishStepsProps) {
     );
   }
   if (isDemo) return step === "done" && <DemoResult />;
-  if (step !== "done") return <Note>{isPrivate ? t("{{subject}}을 저장하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject }) : t("{{subject}}을 발행하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })}</Note>;
+  if (step !== "done") {
+    return (
+      <Note>
+        {isPrivate
+          ? t("{{subject}}을 저장하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
+          : isSettingKind(kind)
+            ? t("{{subject}}을 적용하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
+            : isRemovalKind(kind)
+              ? t("{{subject}}을 삭제하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
+              : t("{{subject}}을 업로드하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })}
+      </Note>
+    );
+  }
   return (
     <div className="mt-3.5 flex flex-wrap items-center gap-x-3.5 text-sm">
-      {kind === "delete" || kind === "samples"
+      {isRemovalKind(kind)
         ? t("{{subject}}을 지웠습니다.", { subject })
         : isPrivate
           ? t("{{subject}}을 비공개로 저장했습니다. 블로그에는 나오지 않습니다.", { subject })

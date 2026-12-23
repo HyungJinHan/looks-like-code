@@ -3,13 +3,14 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { BLOG_FILE } from "@/lib/blog-settings";
 import { ABOUT_FILE, PROFILE_FILE } from "@/lib/profile";
 import { blobSha } from "./blob-sha";
 import type { DeployRun, RepoFile } from "./github";
 
 /**
  * 체험할 때 GitHub 대신 답한다. 글 관리(github.ts)가 묻는 것만 안다.
- * 내 컴퓨터의 파일은 읽기만 한다. 발행한 것은 메모리에 두어 개발 서버를 끄면 사라진다.
+ * 내 컴퓨터의 파일은 읽기만 한다. 올린 것은 메모리에 두어 개발 서버를 끄면 사라진다.
  */
 type Answer = { status?: number; body?: unknown };
 type TreeItem = { path: string; content?: string; sha?: string | null };
@@ -19,7 +20,7 @@ type Memory = {
   publishedAt: number;
   /** 올린 내용 */
   blobs: Map<string, Buffer>;
-  /** 발행해서 바뀐 파일. 지운 파일은 null */
+  /** 올려서 바뀐 파일. 지운 파일은 null */
   changed: Map<string, string | null>;
   /** 아직 main 에 넣지 않은 것 */
   trees: Map<string, Map<string, string | null>>;
@@ -38,7 +39,7 @@ const createMemory = (): Memory => ({
   known: new Map(),
 });
 
-// 코드를 고치면 개발 서버가 이 파일을 다시 실행한다. 그때도 발행한 것이 남게 한다
+// 코드를 고치면 개발 서버가 이 파일을 다시 실행한다. 그때도 올린 것이 남게 한다
 const store = globalThis as { adminDemo?: Memory };
 const memory = (store.adminDemo ??= createMemory());
 
@@ -56,7 +57,7 @@ async function findFiles() {
     const entries = await readdir(folder, { recursive: true, withFileTypes: true });
     return entries.filter((entry) => entry.isFile() && !entry.name.startsWith(".")).map((entry) => join(entry.parentPath, entry.name));
   });
-  return [...(await Promise.all(folders)).flat(), PROFILE_FILE, ABOUT_FILE];
+  return [...(await Promise.all(folders)).flat(), PROFILE_FILE, ABOUT_FILE, BLOG_FILE];
 }
 
 async function shaOf(file: string) {

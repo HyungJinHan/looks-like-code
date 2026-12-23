@@ -17,7 +17,7 @@ import { Samples } from "./samples";
 
 const FILTERS: { label: string; status?: PostStatus }[] = [
   { label: "전체" },
-  { label: "발행됨", status: "published" },
+  { label: "공개", status: "published" },
   { label: "비공개", status: "private" },
 ];
 
@@ -104,7 +104,7 @@ function PostRow({ row: { id, title, categories, date, status, writing, changed 
         <span className="mt-0.5 flex gap-2.5 text-[13px] text-text-dim lg:contents lg:text-sm">
           <span className="flex shrink-0 items-center gap-[5px] lg:order-3">
             {isPrivate && <Icon name="lock" size={14} />}
-            {isPrivate ? t("비공개") : t("발행됨")}
+            {isPrivate ? t("비공개") : t("공개")}
             {writing && <span className="text-link">{t("· 작성 중")}</span>}
           </span>
           <span className="truncate lg:order-1">{categories.at(-1)}</span>

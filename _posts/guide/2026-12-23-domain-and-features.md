@@ -37,17 +37,7 @@ CNAME  www  내아이디.github.io
 
 ## 골라 쓰는 기능 켜기
 
-`src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다.
-
-```ts
-export const features: Features = {
-  comments: null,
-  viewCounter: false,
-  adsenseClient: "",
-  googleVerification: "",
-};
-```
-{: file="src/config/site.ts" }
+글 관리의 **블로그 설정**에서 켜고 끕니다. 고친 것은 **변경 사항**에서 **적용하기**를 눌러야 블로그에 나옵니다.
 
 ### 댓글
 
@@ -55,33 +45,43 @@ export const features: Features = {
 
 1. 공개 저장소의 **Settings → General → Features**에서 **Discussions**를 켭니다.
 2. [giscus 앱](https://github.com/apps/giscus)을 그 저장소에 설치합니다.
-3. [giscus.app](https://giscus.app/ko)에 저장소를 적고 카테고리를 고르면 아래쪽에 코드가 나옵니다. 거기 있는 값을 옮겨 적습니다.
-
-```ts
-comments: {
-  repo: "내아이디/내아이디.github.io", // data-repo
-  repoId: "R_...", // data-repo-id
-  category: "Announcements", // data-category
-  categoryId: "DIC_...", // data-category-id
-},
-```
-{: file="src/config/site.ts" }
+3. [giscus.app](https://giscus.app/ko)에 저장소를 적고 카테고리를 고르면 아래쪽에 코드가 나옵니다. 그 코드를 통째로 복사합니다.
+4. **블로그 설정**에서 **댓글**을 켜고 붙여넣습니다. 필요한 값은 블로그가 골라냅니다.
 
 글을 어떤 방식으로 잇는지, 언어와 색은 블로그가 알아서 정합니다. 내 컴퓨터에서 볼 때는 색이 다를 수 있고, 배포하면 맞춰집니다.
 
 ### 조회수
 
-`viewCounter: true`로 바꾸면 글마다 조회수가 나옵니다. [myhits](https://myhits.vercel.app)가 세며, 블로그 주소나 글 주소가 바뀌면 처음부터 다시 셉니다.
+켜면 글마다 조회수가 나옵니다. [myhits](https://myhits.vercel.app)가 세며, 블로그 주소나 글 주소가 바뀌면 처음부터 다시 셉니다.
 
 ### 광고
 
-구글 애드센스의 승인을 받은 뒤 `adsenseClient`에 `ca-pub-`으로 시작하는 번호를 적습니다. 애드센스에서 받은 `ads.txt`는 `src/static/`에 넣습니다. 광고가 나올 자리는 애드센스의 **자동 광고**가 정합니다. 글 관리 화면에는 광고가 나오지 않습니다.
+구글 애드센스의 승인을 받은 뒤 **구글 애드센스 번호**에 `ca-pub-`으로 시작하는 번호를 적습니다. `ads.txt`는 저절로 만들어집니다. 광고가 나올 자리는 애드센스의 **자동 광고**가 정합니다. 글 관리 화면에는 광고가 나오지 않습니다.
+
+### 파일로 켜기
+
+글 관리를 연결하지 않았다면 `src/config/blog.json`을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
+
+```json
+"comments": {
+  "repo": "내아이디/내아이디.github.io",
+  "repoId": "R_...",
+  "category": "Announcements",
+  "categoryId": "DIC_..."
+},
+"viewCounter": true,
+"adsenseClient": "ca-pub-0000000000000000",
+"googleVerification": "확인 값"
+```
+{: file="src/config/blog.json" }
+
+댓글의 네 값은 giscus 코드의 `data-repo`, `data-repo-id`, `data-category`, `data-category-id`입니다.
 
 ## 검색에 나오게 하기
 
 사이트맵(`/sitemap.xml`)과 RSS(`/feed.xml`)는 저절로 만들어집니다. 검색 엔진에 블로그를 알려 주기만 하면 됩니다.
 
-- **구글**: [Search Console](https://search.google.com/search-console)에 주소를 등록합니다. HTML 태그로 확인할 때는 `content` 안의 값을 `googleVerification`에 적습니다. 확인되면 사이트맵 주소를 제출합니다.
+- **구글**: [Search Console](https://search.google.com/search-console)에 주소를 등록합니다. **HTML 태그**로 받은 줄을 **블로그 설정**의 **구글 검색 확인**에 그대로 붙여넣고 적용합니다. 확인되면 사이트맵 주소를 제출합니다.
 - **네이버**: [서치어드바이저](https://searchadvisor.naver.com)에 등록하고, 받은 확인 파일을 `src/static/`에 넣어 배포합니다. 확인되면 사이트맵과 RSS 주소를 제출합니다.
 
 등록한 뒤 검색에 나오기까지는 며칠에서 몇 주가 걸립니다.

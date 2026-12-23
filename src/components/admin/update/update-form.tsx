@@ -1,8 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@/components/icons";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { templateLinks } from "@/config/template";
 import type { useTemplateUpdate } from "@/hooks/use-template-update";
@@ -11,28 +9,7 @@ import { LIST_PATH } from "@/lib/admin/route";
 import { particleOf } from "@/lib/template/versions";
 import { cn } from "@/lib/utils";
 import { BLOG } from "../admin-shell";
-
-const BUTTON = "w-full lg:h-8";
-const COLOR = { warning: ["border-syntax-number/55", "text-syntax-number"], done: ["border-code/55", "text-code"], failed: ["border-hash/55", "text-hash"] };
-
-type BoxProps = { tone: keyof typeof COLOR; title: string; text: ReactNode; children?: ReactNode };
-
-const Box = ({ tone, title, text, children }: BoxProps) => (
-  <section role={tone === "failed" ? "alert" : "status"} className={cn("rounded-md border p-3 text-sm leading-relaxed lg:text-[13px]", COLOR[tone][0])}>
-    <p className={cn("font-bold", COLOR[tone][1])}>{title}</p>
-    <p className="mt-1">{text}</p>
-    {children && <div className="mt-2.5 flex flex-col gap-2">{children}</div>}
-  </section>
-);
-
-type LinkButtonProps = { href: string; variant?: "primary" | "outline"; children: ReactNode };
-
-const LinkButton = ({ href, variant, children }: LinkButtonProps) => (
-  <a href={href} target="_blank" rel="noopener" className={cn(buttonStyle(variant), BUTTON)}>
-    {children}
-    <Icon name="external" size={14} />
-  </a>
-);
+import { Box, BOX_BUTTON as BUTTON, LinkButton } from "../result-box";
 
 export function useActionName(kind: "update" | "revert" = "update") {
   const { t } = useTranslation();
