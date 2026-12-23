@@ -23,7 +23,7 @@ export function Differences({ texts }: { texts: TextChange[] }) {
   ));
 }
 
-function DiffView({ before, after }: { before: string; after: string }) {
+export function DiffView({ before, after }: { before: string; after: string }) {
   const { t } = useTranslation();
   const chunks = useMemo(() => diffLines(before, after), [before, after]);
   if (!chunks.length) return <p className="px-4 text-sm text-text-dim lg:px-5">{t("달라진 부분이 없습니다.")}</p>;

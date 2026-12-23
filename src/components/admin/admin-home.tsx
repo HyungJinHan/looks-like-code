@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDrafts, useAboutDraft, useRemovals } from "@/hooks/use-drafts";
+import { useTemplateUpdate } from "@/hooks/use-template-update";
 import { usePublish } from "@/hooks/use-publish";
 import { useRoute } from "@/hooks/use-route";
 import type { Session } from "@/lib/admin/auth";
@@ -20,7 +21,9 @@ import { ChangesScreen } from "./changes/changes-screen";
 import { AccountStatus } from "./demo-badge";
 import { EditScreen } from "./editor/edit-screen";
 import { ListScreen } from "./list-screen";
+import { useTemplateNews } from "./news/template-news";
 import { PostList } from "./post-list";
+import { UpdateScreen } from "./update/update-screen";
 
 type AdminHomeProps = {
   session: Session;
@@ -51,8 +54,11 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, samples 
   const drafts = written.filter(({ id }) => !removed.has(id));
   const route = useRoute();
   const target = findTarget(route.screen === "edit" ? route.id : null, posts, drafts);
-  const isList = !target && route.screen !== "changes" && route.screen !== "about";
+  const isList = !target && route.screen !== "changes" && route.screen !== "update" && route.screen !== "about";
   const publisher = usePublish({ posts: saved, token: session.token, renew, refresh, onContent: changeContent, onExpire: expire });
+  const isUpdate = route.screen === "update";
+  const { installed } = useTemplateNews();
+  const updater = useTemplateUpdate({ isOpen: isUpdate, sample: isUpdate ? route.sample : undefined, installed, token: session.token, renew, onExpire: expire });
   const rows = toRows(posts, drafts);
   const untouched = rows.filter(({ id, sha, changed }) => !changed && samples.some((file) => file.path === id && file.sha === sha));
   const [lastId, setLastId] = useState<string>();
@@ -110,6 +116,9 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, samples 
           editPath={last && editPath(last)}
           onExpire={expire}
         />
+      )}
+      {isUpdate && (
+        <UpdateScreen updater={updater} account={account} installed={installed} changeCount={changes.length} editPath={last && editPath(last)} postCount={posts.length} />
       )}
       {route.screen === "changes" && (
         <ChangesScreen

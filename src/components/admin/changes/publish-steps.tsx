@@ -20,28 +20,38 @@ const STATUS = {
   fail: { label: "실패", color: "text-hash", dot: "bg-current" },
 };
 
-const Note = ({ children }: { children: ReactNode }) => <div className="mt-3.5 text-[13px] leading-relaxed text-text-dim">{children}</div>;
+export const Note = ({ children }: { children: ReactNode }) => <div className="mt-3.5 text-[13px] leading-relaxed text-text-dim">{children}</div>;
+
+export type StepsAt = { step: "save" | "build" | "site" | "done"; failure?: unknown };
+
+/** 저장해서 블로그에 나올 때까지의 세 단계 */
+export const StepList = ({ at }: { at: StepsAt | null }) => {
+  const { t } = useTranslation();
+  const current = !at ? -1 : at.step === "done" ? STEPS.length : STEPS.findIndex(({ step }) => step === at.step);
+  return (
+    <ol className="flex flex-col gap-3 text-[15px] lg:gap-2.5 lg:text-sm">
+      {STEPS.map(({ step, name }, index) => {
+        const { label, color, dot } = STATUS[index < current ? "done" : index > current ? "wait" : at?.failure ? "fail" : "run"];
+        return (
+          <li key={step} className="flex items-center gap-3">
+            <span aria-hidden="true" className={cn("size-[9px] shrink-0 rounded-full border-[1.5px] border-current", color, dot)} />
+            <span className="flex-1">{t(name)}</span>
+            <span className={cn("text-[13px]", color)}>{t(label)}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
 
 type PublishStepsProps = { publishing: Publishing | null; /** 발행하는 버튼에 적힌 말 */ action: string };
 
 export function PublishSteps({ publishing, action }: PublishStepsProps) {
   const { t } = useTranslation();
-  const current = !publishing ? -1 : publishing.step === "done" ? STEPS.length : STEPS.findIndex(({ step }) => step === publishing.step);
   return (
     <div aria-live="polite">
       {isDemo && <p className="mb-3 text-[13px] leading-relaxed text-syntax-number">{t("체험입니다. 순서만 보여 주고 실제로 저장하지 않습니다.")}</p>}
-      <ol className="flex flex-col gap-3 text-[15px] lg:gap-2.5 lg:text-sm">
-        {STEPS.map(({ step, name }, index) => {
-          const { label, color, dot } = STATUS[index < current ? "done" : index > current ? "wait" : publishing?.failure ? "fail" : "run"];
-          return (
-            <li key={step} className="flex items-center gap-3">
-              <span aria-hidden="true" className={cn("size-[9px] shrink-0 rounded-full border-[1.5px] border-current", color, dot)} />
-              <span className="flex-1">{t(name)}</span>
-              <span className={cn("text-[13px]", color)}>{t(label)}</span>
-            </li>
-          );
-        })}
-      </ol>
+      <StepList at={publishing} />
       <Result publishing={publishing} action={action} />
     </div>
   );

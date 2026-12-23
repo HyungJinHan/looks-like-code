@@ -13,6 +13,7 @@ import { RECENT_COUNT, RELEASES, type Release } from "@/lib/releases";
 import { fetchReleases } from "@/lib/template/fetch";
 import type { Notice } from "@/lib/template/notice";
 import { releasesBetween, particleOf, type VersionInfo } from "@/lib/template/versions";
+import { UPDATE_PATH } from "@/lib/admin/route";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
 
 /** news 는 도움말 메뉴에서 열었을 때 */
@@ -67,13 +68,19 @@ export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
                   <button type="button" onClick={onMute} className={buttonStyle("outline")}>
                     {t("이 버전은 알리지 않기")}
                   </button>
-                  <a href={templateLinks.updating} target="_blank" rel="noopener" className={buttonStyle()}>
-                    <Icon name="external" size={15} />
-                    {t("가져오는 방법")}
+                  <a href={UPDATE_PATH} onClick={onClose} className={buttonStyle()}>
+                    {t("업데이트")}
                   </a>
                 </>
               ) : (
-                <Dialog.Close className={buttonStyle()}>{t("확인")}</Dialog.Close>
+                <>
+                  {news.kind === "updated" && (
+                    <a href={UPDATE_PATH} onClick={onClose} className={buttonStyle("outline")}>
+                      {t("되돌리기")}
+                    </a>
+                  )}
+                  <Dialog.Close className={buttonStyle()}>{t("확인")}</Dialog.Close>
+                </>
               )}
             </div>
           </Dialog.Content>
@@ -97,7 +104,7 @@ function Lead({ news: { kind, from, to } }: { news: News }) {
         <span className="text-syntax-number">{to.version}</span>
       </p>
       <p className="mb-5 rounded-md bg-selected px-3.5 py-3 text-sm leading-[1.65]">
-        <b className="text-text-strong">{t("블로그가 저절로 바뀌지는 않습니다.")}</b> {t("가져오는 방법을 보고 직접 옮겨야 합니다. 급하지 않으면 그대로 써도 됩니다.")}
+        <b className="text-text-strong">{t("글과 사진은 바뀌지 않습니다.")}</b> {t("«업데이트»를 누르면 바뀔 내용을 먼저 보여 드립니다. 급하지 않으면 그대로 써도 됩니다.")}
       </p>
     </>
   );

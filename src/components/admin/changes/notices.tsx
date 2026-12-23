@@ -15,7 +15,7 @@ export const Notice = ({ color, children }: { color: string; children: ReactNode
   </div>
 );
 
-const SMALL = cn(buttonStyle("outline"), "h-11 px-3 text-sm lg:h-[30px] lg:px-3 lg:text-[13px]");
+export const SMALL = cn(buttonStyle("outline"), "h-11 px-3 text-sm lg:h-[30px] lg:px-3 lg:text-[13px]");
 
 export function StaleNotice({ change, onAccept, onUndo }: { change: Change; onAccept: () => void; onUndo: () => void }) {
   const { t } = useTranslation();
