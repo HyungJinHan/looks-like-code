@@ -7,29 +7,40 @@ Do only what you need. The blog works fine without any of this.
 
 ## Connect your domain
 
-Add these values to the DNS settings where you bought the domain. For an address with nothing in front, such as `example.com`, add four A records.
+Do this only if you bought a domain. Otherwise, just use `https://your-id.github.io`.
 
-```text
-A  @  185.199.108.153
-A  @  185.199.109.153
-A  @  185.199.110.153
-A  @  185.199.111.153
-```
+### 1. On the domain side
 
-For an address with something in front, such as `www.example.com` or `blog.example.com`, add one CNAME record.
+Open the **DNS settings** where you bought the domain. If Cloudflare manages it, choose the domain and go to **DNS → Records**. Add only the one that matches the address you want.
 
-```text
-CNAME  www  your-id.github.io
-```
+**For an address with something in front, such as `blog.example.com`**, add one record. The value is `your-id.github.io` whatever your repository is called.
 
-Then follow these steps.
+| Type | Name | Value |
+| :-- | :-- | :-- |
+| CNAME | `blog` | `your-id.github.io` |
 
-1. In your repository, go to **Settings → Pages → Custom domain**, enter the domain and press **Save**. The check can take up to a day.
-2. Turn on **Enforce HTTPS**.
-3. Press **Actions → Build and Deploy → Run workflow** to deploy again. The blog picks up the new address.
-4. If you use the post manager, change `BLOG` in Cloudflare to the new address too.
+**For an address with nothing in front, such as `example.com`**, add four records.
 
-> These values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) as well.
+| Type | Name | Value |
+| :-- | :-- | :-- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+In Cloudflare, set **Proxy status** to **DNS only** (the gray cloud).
+
+### 2. On the GitHub side
+
+1. In your repository, go to **Settings → Pages → Custom domain**, enter the address you want and press **Save**. Do not put `https://` in front.
+2. Press **Actions → Build and Deploy → Run workflow** to deploy again. The blog picks up the new address.
+3. Turn on **Enforce HTTPS** in **Settings → Pages**. If you cannot press it yet, the certificate is still being made, so come back later. The blog opens without it, but with it on, the blog always opens at the secure address (`https`).
+
+The check usually takes a few minutes, and up to a day. You may see warnings until then.
+
+If you already connected the post manager, change `BLOG` in the Cloudflare sign-in server to the new address too.
+
+> The four values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" } as well.
 {: .prompt-info }
 
 ## Turn on optional features
@@ -38,18 +49,18 @@ Turn them on and off in **Blog settings** in the post manager. Your changes reac
 
 ### Comments
 
-Comments use [giscus](https://giscus.app). They are stored in your repository's GitHub Discussions, and visitors write with their GitHub accounts.
+Comments use [giscus](https://giscus.app){: target="_blank" }. They are stored in your repository's GitHub Discussions, and visitors write with their GitHub accounts.
 
 1. In your public repository, go to **Settings → General → Features** and turn on **Discussions**.
-2. Install the [giscus app](https://github.com/apps/giscus) on that repository.
-3. On [giscus.app](https://giscus.app), enter the repository and choose a category. Code appears near the bottom. Copy all of it.
+2. Install the [giscus app](https://github.com/apps/giscus){: target="_blank" } on that repository.
+3. On [giscus.app](https://giscus.app){: target="_blank" }, enter the repository and choose a category. Code appears near the bottom. Copy all of it.
 4. In **Blog settings**, turn on **Comments** and paste the code. The blog picks out the values it needs.
 
 The blog decides how posts are matched, and the language and colors. Colors can look different on your computer. They match once the blog is deployed.
 
 ### View counts
 
-When this is on, every post shows its view count. [myhits](https://myhits.vercel.app) does the counting. If the address of the blog or a post changes, its count starts again from zero.
+When this is on, every post shows its view count. [myhits](https://myhits.vercel.app){: target="_blank" } does the counting. If the address of the blog or a post changes, its count starts again from zero.
 
 ### Ads
 
@@ -57,7 +68,7 @@ After Google AdSense approves you, enter the number that starts with `ca-pub-` i
 
 ### Turn them on with a file
 
-If you did not connect the post manager, edit `src/config/blog.json` and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
+If you did not connect the post manager, edit [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } directly and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
 
 ```json
 "comments": {
@@ -78,7 +89,7 @@ The four values for comments are `data-repo`, `data-repo-id`, `data-category` an
 
 The sitemap (`/sitemap.xml`) and RSS (`/feed.xml`) are made for you. All you have to do is tell search engines about your blog.
 
-- **Google**: Register the address in [Search Console](https://search.google.com/search-console). Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
-- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com), put the verification file in `src/static/` and deploy. Once verified, submit the sitemap and RSS addresses.
+- **Google**: Register the address in [Search Console](https://search.google.com/search-console){: target="_blank" }. Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
+- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com){: target="_blank" }, and upload the verification file to [the src/static folder]({{site.repo}}/upload/main/src/static){: target="_blank" }. Drag and drop it and press **Commit changes**. Once verified, submit the sitemap and RSS addresses.
 
 It takes from a few days to a few weeks to appear in search.

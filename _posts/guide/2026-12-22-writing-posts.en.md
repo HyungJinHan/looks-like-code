@@ -5,25 +5,52 @@ description: "File names, front matter and common syntax"
 
 This is how to write posts as files. To write in your browser, see [Write in the post manager]({{site.url}}/posts/writing-in-admin/). For photos, see [Add photos and videos]({{site.url}}/posts/photos-and-videos/).
 
-## Create a file
+## At a glance
 
-Create `YYYY-MM-DD-address.md` in `_posts`. You can use any folders you like. This post is `2026-12-22-writing-posts.md`, and its address is `/posts/writing-posts/`.
+One post is one file. Upload the file below and you get a post like this. The same numbers go together.
 
-Start the file with front matter. `title`, `description`, `categories` and `tags` are required.
-
-```yaml
+```markdown
 ---
-title: "Post title"
-description: "Shown in lists and search results"
+title: "First post"
+categories: [Journal, Dev]
+description: "Starting a blog"
 date: 2026-01-01 10:00:00 +0900
-categories: [Main category, Subcategory]
-tags: [tag1, tag2]
 image:
-  path: /assets/img/cover.png
+  path: /assets/img/share.png
+tags: [start, blog]
 ---
+
+Today I made a **blog**.
+
+## What I will write
+
+- What I learn
+- What I make
 ```
+{: .post-example file="2026-01-01-first-post.md" }
+
+The part between the `---` lines is the **front matter**, which holds information about the post. Everything below it is the **body**. The title and description also appear in post lists and search results. Categories become folders in the post explorer, and headings become the outline.
+
+## Create and upload a file
+
+1. Open [Create a new file in _posts]({{site.repo}}/new/main/_posts){: target="_blank" }.
+2. In the name field, enter **date-address.md**, such as `2026-01-01-first-post.md`. Keep the address short and in English.
+3. Copy the file above, paste it in and change it to your own post.
+4. Press **Commit changes**. The post appears on the blog a few minutes later.
+
+> You do not have to do this on the GitHub website. You can create and edit files in an IDE such as VS Code or any text editor, then commit and push. The result is the same.
+{: .prompt-info }
+
+`title`, `description`, `categories` and `tags` are required. If you have no cover image, delete the two lines `image` and `path`. You can sort files into folders inside `_posts`.
 
 ## Callouts
+
+Write the text after `>`, and the type on the very next line. The types are `tip`, `info`, `warning` and `danger`.
+
+```markdown
+> Something helpful
+{: .prompt-tip }
+```
 
 > Something helpful
 {: .prompt-tip }
@@ -37,9 +64,16 @@ image:
 > Something not to do
 {: .prompt-danger }
 
-## Link to another post
+## Links
 
-Write the address of the post, like [Make it your blog]({{site.url}}/posts/getting-started/).
+{% raw %}
+```markdown
+[Another post on my blog]({{site.url}}/posts/getting-started/)
+[A link that opens in a new window](https://github.com){: target="_blank" }
+```
+{% endraw %}
+
+[Another post on my blog]({{site.url}}/posts/getting-started/) opens in the same window. Add `{: target="_blank" }` after the address and you get [a link that opens in a new window](https://github.com){: target="_blank" }, with an icon next to it.
 
 ## Translate a post
 
@@ -54,14 +88,13 @@ description: "File names, front matter and common syntax"
 
 Categories, tags and the date come from the original. So does the cover image unless you set one. The address of the English post is `/en/posts/writing-posts/`. When you delete the original or change its address in the post manager, its translations follow. Translations themselves are written and edited as files.
 
-To translate category and tag names, add them once to `names` in `src/config/site.ts`. They change in every post.
+To translate category and tag names, add them once to `names` in [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }. They change in every post.
 
-## Lists and tables
+## Pin or hide a post
 
-- [x] Done
-- [ ] To do
+Add one line to the front matter.
 
-| Item | Meaning |
+| What to write | What it does |
 | :-- | :-- |
 | `pin: true` | Pin to the top of the home page |
 | `done: false` | The post opens but is left out of the home list |

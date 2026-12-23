@@ -13,7 +13,6 @@ export const localize = <T extends Snippet>(snippet: T): T => ({
 });
 
 export const BOLD: Snippet = { before: "**", text: "굵은 글씨", after: "**" };
-export const LINK: Snippet = { before: "[", text: "링크 이름", after: "](https://)" };
 
 /** 넣을 글과 넣은 뒤 골라 둘 자리를 정한다. 상자처럼 한 덩어리인 문법은 앞뒤 줄과 띄운다 */
 export function planInsert(source: string, { from, to }: Range, { before, text, after, block }: Snippet, keepSelected = true) {

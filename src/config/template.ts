@@ -20,6 +20,7 @@ export const templateLinks = {
   releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,
   olderReleases: `https://github.com/${template.repo}/releases`,
   updating: `${template.site}/posts/updating/`,
-  connecting: `${template.site}/posts/connecting-admin/`,
+  /** 내 블로그 주소와 계정을 함께 보내, 설명 글이 예시 대신 내 값을 보이게 한다 */
+  connecting: `${template.site}/posts/connecting-admin/${deployment.url && !isTemplateSite ? `?${new URLSearchParams({ blog: deployment.url, account: deployment.repo.split("/")[0] })}` : ""}`,
   contact: (version: string) => `${template.site}/contact/?version=${version}`,
 };

@@ -1,5 +1,10 @@
 import { t } from "@/lib/i18n";
+import { admin } from "@/config/admin";
 import { site } from "@/config/site";
+import { template } from "@/config/template";
+
+/** 이 블로그의 저장소. 내려받은 폴더에 저장소가 이어져 있지 않으면 템플릿의 것을 쓴다 */
+const REPO = `https://github.com/${admin.repo || template.repo}`;
 
 const youtube = (id: string) =>
   `<iframe class="embed-video" loading="lazy" src="https://www.youtube.com/embed/${id}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>\n`;
@@ -29,6 +34,7 @@ export function expandLiquid(body: string, { imagePath = "", name, isAbout = fal
 function expand(text: string, imagePath: string, name: string) {
   return text
     .replace(/\{\{\s*site\.url\s*\}\}/g, site.url)
+    .replace(/\{\{\s*site\.repo\s*\}\}/g, REPO)
     .replace(/\{\{\s*page\.image-path\s*\}\}/g, imagePath)
     .replace(YOUTUBE, (_, id: string) => youtube(id))
     .replace(/\{%[\s\S]*?%\}/g, (tag) => {

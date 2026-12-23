@@ -6,9 +6,11 @@ categories: [사용법, 시작하기]
 tags: [프로필, 설정]
 ---
 
+[글 관리를 연결]({{site.url}}/posts/connecting-admin/)했다면 **정보**와 **블로그 설정** 메뉴에서 화면을 보며 고칩니다. 연결하지 않았다면 아래 파일을 엽니다. 파일은 GitHub에서 연필 버튼을 눌러 고치고 **Commit changes**를 누르면 저장됩니다.
+
 ## 이름과 링크
 
-`src/config/profile.json`을 고칩니다. 정보 화면, 글쓴이 이름, 검색 결과, 터미널에 함께 쓰입니다.
+[profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" }을 고칩니다. 정보 화면, 글쓴이 이름, 검색 결과, 터미널에 함께 쓰입니다.
 
 ```json
 {
@@ -28,7 +30,7 @@ tags: [프로필, 설정]
 
 ## 소개 글
 
-`src/config/about.md`에 마크다운으로 씁니다. 글에서 쓰는 문법을 모두 쓸 수 있고, 두 가지가 더 있습니다.
+[about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" }에 마크다운으로 씁니다. 글에서 쓰는 문법을 모두 쓸 수 있고, 두 가지가 더 있습니다.
 
 **글 기록**은 언제 글을 썼는지 보여 주는 달력입니다. 원하는 자리에 아래 한 줄을 넣고, 필요 없으면 지웁니다.
 
@@ -38,14 +40,13 @@ tags: [프로필, 설정]
 ```
 {% endraw %}
 
-**기술 아이콘**은 [skillicons.dev](https://skillicons.dev)의 그림입니다. 주소의 `i=` 뒤에 이름을 쉼표로 이어 적습니다.
+**기술 아이콘**은 [skillicons.dev](https://skillicons.dev){: target="_blank" }의 그림입니다. 주소의 `i=` 뒤에 이름을 쉼표로 이어 적습니다.
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)
 ```
 
-> [글 관리를 연결]({{site.url}}/posts/connecting-admin/)했다면 **정보** 메뉴에서 이 모두를 화면을 보며 고칠 수 있습니다. 아이콘도 목록에서 고릅니다.
-{: .prompt-tip }
+글 관리에서는 아이콘을 목록에서 고릅니다.
 
 ## 공유 그림과 파비콘
 
@@ -53,7 +54,7 @@ tags: [프로필, 설정]
 
 글 관리의 **블로그 설정**에서 내 그림으로 바꿀 수 있습니다. 공유 그림은 가운데를 1200×630 크기로 자르고, 파비콘은 정사각형 그림 하나로 필요한 크기를 모두 만듭니다. 메신저와 검색 결과에서 보이는 모습도 바로 아래에 나옵니다.
 
-글 관리를 연결하지 않았다면 그림을 `assets/img/blog/`에 넣고 주소를 적습니다. 비워 두면(`""`) 처음 것을 씁니다.
+글 관리를 연결하지 않았다면 그림을 `assets/img/blog/` 폴더에 넣고 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }에 주소를 적습니다. 비워 두면(`""`) 처음 것을 씁니다.
 
 ```json
 "shareImage": "/assets/img/blog/share-1.jpg",
@@ -63,7 +64,7 @@ tags: [프로필, 설정]
 
 ## 로고와 프로필 사진
 
-`assets/img/`의 파일을 **같은 이름으로** 바꿔 넣으면 됩니다. 크기도 맞추는 것이 좋습니다.
+내 그림의 파일 이름을 아래와 똑같이 바꾸고 [assets/img 폴더에 올리기]({{site.repo}}/upload/main/assets/img){: target="_blank" }를 엽니다. 그림을 끌어다 놓고 **Commit changes**를 누르면 원래 그림과 바뀝니다. 크기도 맞추는 것이 좋습니다.
 
 | 파일 | 크기 | 쓰이는 곳 |
 | :-- | :-- | :-- |

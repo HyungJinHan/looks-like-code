@@ -3,9 +3,11 @@ title: "Change the About page and logo"
 description: "Make the name, links, introduction, share image and favicon your own"
 ---
 
+If you [connected the post manager]({{site.url}}/posts/connecting-admin/), edit everything in **About** and **Blog settings** while seeing the result. If not, open the files below. On GitHub, press the pencil button to edit a file and **Commit changes** to save it.
+
 ## Name and links
 
-Edit `src/config/profile.json`. It is used on the About page, for the author name, in search results and in the terminal.
+Edit [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" }. It is used on the About page, for the author name, in search results and in the terminal.
 
 ```json
 {
@@ -25,7 +27,7 @@ Edit `src/config/profile.json`. It is used on the About page, for the author nam
 
 ## Introduction
 
-Write it in Markdown in `src/config/about.md`. Everything that works in posts works here, plus two more things.
+Write it in Markdown in [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" }. Everything that works in posts works here, plus two more things.
 
 **Writing activity** is a calendar of when you wrote posts. Put this line where you want it, or delete it if you do not need it.
 
@@ -35,14 +37,13 @@ Write it in Markdown in `src/config/about.md`. Everything that works in posts wo
 ```
 {% endraw %}
 
-**Tech icons** come from [skillicons.dev](https://skillicons.dev). List the names after `i=` in the address, separated by commas.
+**Tech icons** come from [skillicons.dev](https://skillicons.dev){: target="_blank" }. List the names after `i=` in the address, separated by commas.
 
 ```markdown
 ![TypeScript, React](https://skillicons.dev/icons?i=typescript,react)
 ```
 
-> If you [connected the post manager]({{site.url}}/posts/connecting-admin/), you can edit all of this in the **About** menu while seeing the result. You can pick icons from a list, too.
-{: .prompt-tip }
+In the post manager, you pick icons from a list.
 
 ## Share image and favicon
 
@@ -50,7 +51,7 @@ The **share image** appears when you send your blog's address in a messenger. At
 
 You can use your own images from **Blog settings** in the post manager. The center of the share image is cropped to 1200×630, and every favicon size is made from one square image. A preview just below shows how they look in messengers and search results.
 
-If you did not connect the post manager, put the images in `assets/img/blog/` and write their addresses. Leave a value empty (`""`) to use the default.
+If you did not connect the post manager, put the images in the `assets/img/blog/` folder and write their addresses in [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }. Leave a value empty (`""`) to use the default.
 
 ```json
 "shareImage": "/assets/img/blog/share-1.jpg",
@@ -60,7 +61,7 @@ If you did not connect the post manager, put the images in `assets/img/blog/` an
 
 ## Logo and profile photo
 
-Replace the files in `assets/img/`, **keeping the same names**. It is best to match the sizes too.
+Give your images exactly the names below and open [Upload to the assets/img folder]({{site.repo}}/upload/main/assets/img){: target="_blank" }. Drag and drop them and press **Commit changes** to replace the originals. It is best to match the sizes too.
 
 | File | Size | Where it is used |
 | :-- | :-- | :-- |

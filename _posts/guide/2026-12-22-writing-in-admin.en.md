@@ -13,6 +13,8 @@ Open your blog's address with `/admin/` at the end. If you have not connected it
 
 Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
 
+Links have their own window for the name and address. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
+
 > Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
 {: .prompt-info }
 
@@ -25,7 +27,7 @@ Your writing is saved as you go, and you can leave and come back to it. But it i
 
 ## Upload
 
-In **Changes**, choose a post to see the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
+When you have finished, press **Review & upload** at the top right (**Upload** on a phone). **Changes** opens and shows the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
 
 Only the post you choose is uploaded, even if you edited several. Unfinished posts are not uploaded with it.
 

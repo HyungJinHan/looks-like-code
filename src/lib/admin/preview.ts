@@ -26,6 +26,7 @@ async function loadCleaner() {
     }
     // 새 탭으로 연다. 이 탭에서 열면 쓰던 화면을 떠나고 로그인 정보가 블로그의 광고 스크립트와 섞인다
     if (node.nodeName === "A" && !node.getAttribute("href")?.startsWith("#")) {
+      if (node.getAttribute("target") !== "_blank") node.setAttribute("data-same-window", "");
       node.setAttribute("target", "_blank");
       node.setAttribute("rel", "noopener");
     }
