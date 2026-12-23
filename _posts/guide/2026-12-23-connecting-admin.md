@@ -1,102 +1,120 @@
 ---
 title: "글 관리 연결하기"
-description: "브라우저에서 글을 쓰고 올릴 수 있게 GitHub 앱과 로그인 서버를 만드는 순서"
+description: "브라우저에서 글을 쓰고 올릴 수 있게 로그인 서버와 GitHub 앱을 만드는 순서"
 date: 2026-12-23 11:30:00 +0900
 categories: [사용법, 시작하기]
 tags: [글 관리, 설정]
 ---
 
-글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 돌아가고, 글은 `_posts` 폴더에 파일로 쓰면 됩니다.
+글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 쓸 수 있습니다.
 
-GitHub 계정과 무료 [Cloudflare](https://dash.cloudflare.com) 계정이 필요합니다. 블로그를 먼저 [올려 둔 다음]({{site.url}}/posts/getting-started/) 시작합니다.
+## 시작하기 전에
 
-> 연결하기 전에 써 보고 싶으면 내 컴퓨터에서 `npm run dev`를 실행하고 `http://localhost:4871/admin/`을 엽니다.
-{: .prompt-tip }
+두 가지가 필요합니다.
 
-## 1. GitHub 앱 만들기
+- **GitHub 계정과 [Cloudflare](https://dash.cloudflare.com) 계정**. 둘 다 무료입니다.
+- **인터넷에서 열리는 내 블로그**. 아직 없다면 [내 블로그로 바꾸기]({{site.url}}/posts/getting-started/)를 먼저 합니다.
 
-글 관리가 내 블로그 저장소에만 글을 올릴 수 있게 허락하는 단계입니다.
+따라 하면서 아래 값이 하나씩 생깁니다. 메모장에 적어 두면 편합니다.
 
-[GitHub 앱 만들기 화면](https://github.com/settings/apps/new)을 열고 아래처럼 채웁니다. 적지 않은 항목은 그대로 둡니다.
+| 값 | 생기는 곳 | 쓰는 곳 |
+| :-- | :-- | :-- |
+| 로그인 서버 주소 | 1단계 | 2단계, 4단계 |
+| Client ID | 2단계 | 3단계, 4단계 |
+| 비밀 값(Client secret) | 2단계 | 3단계. **메모하지 않고 바로 붙여 넣습니다** |
 
-| 항목 | 넣을 값 |
+## 1. 로그인 서버 만들기
+
+로그인을 확인해 주는 작은 서버입니다. Cloudflare에 만듭니다.
+
+1. [Cloudflare](https://dash.cloudflare.com)의 **Workers & Pages**에서 **Create application**을 누르고 **Hello World**로 시작합니다.
+2. 이름을 `blog-login`처럼 짓고 **Deploy**를 누릅니다.
+3. `https://blog-login.내계정.workers.dev` 같은 주소가 생깁니다. **이 주소를 적어 둡니다.** 아래에서는 «서버 주소»라고 부릅니다.
+4. **Edit code**를 누르고, 들어 있던 코드를 모두 지웁니다.
+5. [worker.js]({{site.repo}}/blob/main/login-worker/worker.js)를 열고 코드 오른쪽 위의 복사 버튼을 누릅니다.
+6. Cloudflare로 돌아와 붙여 넣고 **Deploy**를 누릅니다.
+
+## 2. GitHub 앱 만들기
+
+글 관리가 내 블로그 저장소에 글을 올릴 수 있게 허락하는 앱입니다. [GitHub 앱 만들기](https://github.com/settings/apps/new)를 열고 아래 칸만 채웁니다. 나머지는 그대로 둡니다.
+
+| 칸 | 넣을 값 |
 | :-- | :-- |
-| GitHub App name | 아무 이름. 다른 사람이 쓰는 이름은 쓸 수 없습니다 |
+| GitHub App name | 마음대로 짓습니다. 다른 사람이 쓰는 이름은 쓸 수 없습니다 |
 | Homepage URL | 내 블로그 주소 |
-| Callback URL | 비워 둡니다. 2단계에서 적습니다 |
-| Webhook → Active | 끕니다 |
-| Repository permissions → Contents | **Read and write** (글을 올립니다) |
-| Repository permissions → Actions | **Read-only** (블로그가 다 만들어졌는지 봅니다) |
+| Redirect URI | 서버 주소 뒤에 `/callback`을 붙인 것 |
+| Webhook의 Active | 체크를 끕니다 |
+| Repository permissions의 Contents | **Read and write** |
+| Repository permissions의 Actions | **Read-only** |
 | Where can this GitHub App be installed? | **Only on this account** |
 
-**Create GitHub App**을 누르면 앱의 설정 화면이 나옵니다.
-
-1. **Client ID**를 적어 둡니다. 위에 있는 App ID와 다른 값입니다.
-2. 왼쪽 메뉴의 **Install App**에서 내 계정 옆의 **Install**을 누릅니다.
-3. **Only select repositories**를 고르고 블로그 저장소 하나만 고릅니다.
-
-앱의 설정 화면은 2단계에서 다시 씁니다. [내 GitHub 앱 목록](https://github.com/settings/apps)에서 **Edit**를 누르면 열립니다.
-
-## 2. 로그인 서버 올리기
-
-GitHub 앱의 비밀 값은 블로그에 둘 수 없습니다. 비밀 값을 대신 맡아 로그인만 확인하는 작은 서버를 Cloudflare에 올립니다.
-
-### 서버 만들기
-
-1. Cloudflare의 **Workers & Pages**에서 **Create application**을 누르고 **Hello World**로 시작합니다.
-2. 이름을 정하고 **Deploy**를 누릅니다. `https://이름.내계정.workers.dev` 같은 주소가 생깁니다. 이 주소를 적어 둡니다.
-3. **Edit code**를 누르고, 들어 있던 코드를 모두 지웁니다.
-4. 내 저장소의 `login-worker/worker.js` 내용을 모두 복사해 붙여 넣고 **Deploy**를 누릅니다.
-
-### 앱과 서버 이어 주기
-
-1\. GitHub 앱의 설정 화면에서 **Callback URL**에 서버 주소와 `/callback`을 적고 저장합니다.
+Redirect URI는 이런 모양입니다. 칸이 보이지 않으면 **Add redirect URI**를 누릅니다.
 
 ```text
-https://이름.내계정.workers.dev/callback
+https://blog-login.내계정.workers.dev/callback
 ```
 
-2\. 같은 화면의 **Client secrets**에서 **Generate a new client secret**을 누릅니다. 비밀 값은 이때 한 번만 보입니다. 화면을 닫지 않고 다음으로 갑니다.
+**Create GitHub App**을 누르면 앱의 설정 화면이 나옵니다. 왼쪽 메뉴에서 두 가지를 합니다.
 
-3\. Cloudflare에서 서버의 **Settings → Variables and Secrets**를 열고 네 가지를 넣은 뒤 **Deploy**를 누릅니다. 종류는 마지막 것만 **Secret**이고 나머지는 **Text**입니다.
+1. **Install App**: 내 계정 옆의 **Install**을 누르고, **Only select repositories**에서 블로그 저장소만 고릅니다.
+2. **Credentials**: **Client ID**를 적어 둡니다. `Iv`로 시작하는 값입니다. 숫자만 있는 App ID가 아닙니다.
 
-| 이름 | 값 |
+이 화면은 닫지 말고 그대로 둡니다. 닫았다면 [내 GitHub 앱](https://github.com/settings/apps)에서 **Edit**를 누릅니다.
+
+## 3. 서버에 값 넣기
+
+Cloudflare에서 1단계의 서버를 열고 **Settings → Variables and Secrets**에 네 가지를 넣습니다.
+
+| 이름 | 종류 | 값 |
+| :-- | :-- | :-- |
+| `BLOG` | Text | 내 블로그 주소. 끝에 `/`를 붙이지 않습니다 |
+| `CLIENT_ID` | Text | 2단계의 Client ID |
+| `OWNER_ID` | Text | 내 GitHub 번호 |
+| `GITHUB_CLIENT_SECRET` | **Secret** | 비밀 값(Client secret) |
+
+**내 GitHub 번호**는 GitHub가 계정마다 붙인 숫자입니다. GitHub 화면에는 나오지 않습니다. 아래 주소의 `내아이디`를 내 것으로 바꿔 열면 `"id"` 옆에 나옵니다. 이 번호의 계정만 글 관리에 들어올 수 있습니다.
+
+```text
+https://api.github.com/users/내아이디
+```
+
+**비밀 값**은 GitHub 앱의 **Credentials → Client secret**에서 **Generate a new client secret**을 누르면 나옵니다. 한 번만 보이니 바로 복사해 Cloudflare에 붙여 넣습니다.
+
+네 가지를 다 넣었으면 **Deploy**를 누르고 서버 주소를 브라우저로 엽니다.
+
+| 나오는 것 | 뜻 |
 | :-- | :-- |
-| `BLOG` | 블로그 주소. 끝에 `/`를 붙이지 않습니다 |
-| `CLIENT_ID` | 1단계에서 적어 둔 Client ID |
-| `OWNER_ID` | 내 GitHub 번호 |
-| `GITHUB_CLIENT_SECRET` | 방금 만든 비밀 값 |
+| `"ready": true` | 다 됐습니다. 4단계로 갑니다 |
+| `"ready": false` | 네 가지 가운데 빠졌거나 이름이 틀린 것이 있습니다 |
+| `Hello World` | 1단계의 코드 붙여 넣기가 안 됐습니다 |
 
-내 GitHub 번호는 `https://api.github.com/users/내아이디`를 열면 나오는 `id`의 숫자입니다. 이 번호의 계정만 글 관리에 들어올 수 있습니다.
-
-> 비밀 값은 저장소의 파일, 이슈, 채팅 어디에도 적지 않습니다. 실수로 남겼다면 GitHub 앱의 설정 화면에서 그 값을 지우고 새로 만듭니다.
+> 비밀 값은 저장소의 파일, 이슈, 채팅 어디에도 적지 않습니다. 실수로 남겼다면 **Credentials**에서 그 값을 지우고 새로 만듭니다.
 {: .prompt-danger }
 
-4\. 서버 주소를 브라우저로 엽니다. 아래처럼 나오면 준비가 끝났습니다. `ready`가 `false`면 네 가지 가운데 빠진 것이 있습니다.
+## 4. 블로그에 적기
 
-```json
-{ "ok": true, "ready": true }
-```
-
-## 3. 설정 파일에 적기
-
-`src/config/login.json`의 빈 따옴표 안에 두 값을 넣습니다. 모두 공개해도 되는 값입니다.
+[login.json]({{site.repo}}/blob/main/src/config/login.json)을 열고 오른쪽 위의 연필 버튼을 누릅니다. 빈 따옴표 안에 두 값을 넣습니다. 둘 다 공개해도 되는 값입니다.
 
 ```json
 {
-  "loginServer": "https://이름.내계정.workers.dev",
-  "clientId": "적어 둔 Client ID"
+  "loginServer": "https://blog-login.내계정.workers.dev",
+  "clientId": "2단계의 Client ID"
 }
 ```
 {: file="src/config/login.json" }
 
-`main`에 커밋하고 배포가 끝나면 블로그 주소 뒤에 `/admin/`을 붙여 엽니다. **GitHub로 로그인**을 눌러 글 목록이 나오면 다 됐습니다.
+**Commit changes**를 누르면 저장되고 블로그가 새로 만들어집니다. [진행 상황]({{site.repo}}/actions)이 초록색이 되면 끝난 것입니다.
+
+내 블로그 주소 뒤에 `/admin/`을 붙여 열고 **GitHub로 로그인**을 누릅니다. 글 목록이 나오면 성공입니다.
+
+> 연결하기 전에 써 보고 싶으면 내 컴퓨터에서 `npm run dev`를 실행하고 `http://localhost:4871/admin/`을 엽니다.
+{: .prompt-tip }
 
 ## 잘 안 될 때
 
 | 보이는 것 | 확인할 곳 |
 | :-- | :-- |
-| GitHub 화면에 `redirect_uri` 오류 | GitHub 앱의 Callback URL이 서버 주소 + `/callback`인지 |
+| GitHub 화면에 `redirect_uri` 오류 | GitHub 앱의 Redirect URI가 서버 주소 + `/callback`인지 |
 | 로그인하면 다시 로그인 화면으로 돌아옴 | `CLIENT_ID`와 `GITHUB_CLIENT_SECRET` |
 | 이 계정으로는 들어갈 수 없습니다 | `OWNER_ID`가 로그인한 계정의 번호인지 |
 | **블로그 주인인지 확인**에서 실패 | `BLOG`가 지금 연 블로그 주소와 같은지, 서버의 `ready`가 `true`인지 |
