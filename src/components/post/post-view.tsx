@@ -1,3 +1,4 @@
+import { ConnectMemo } from "@/components/memo/memo-loader";
 import { EditorPage } from "@/components/editor/editor-page";
 import { MarkdownIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
@@ -41,6 +42,7 @@ export function PostView({ post }: { post: Post }) {
         <PostHeader post={post} minutes={readingMinutes(renderPlain(post.markdown))} />
         <PostContent html={html} language={post.language} />
       </article>
+      {html.includes("data-memo=") && <ConnectMemo />}
       <PostFooter post={post} />
       <OutlineSheet items={toc} />
     </EditorPage>
