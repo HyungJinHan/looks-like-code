@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { useRootData } from "@/hooks/use-root-data";
 import { runInTerminal } from "@/hooks/use-terminal";
 import { prompt, type Line, type Span, type Tone } from "@/lib/terminal/commands";
@@ -20,6 +21,7 @@ const TONE: Record<Tone, string> = {
 };
 
 export function ShellView({ session }: { session: ShellSession }) {
+  const { t } = useTranslation();
   const os = useRootData("os", "mac");
   const { lines, input, cwd, setInput, submit, fill, recall, clear } = session;
   const field = useRef<HTMLInputElement>(null);
@@ -60,7 +62,7 @@ export function ShellView({ session }: { session: ShellSession }) {
         <input
           ref={field}
           autoFocus
-          aria-label="터미널 명령"
+          aria-label={t("터미널 명령")}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}

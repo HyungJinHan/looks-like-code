@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { IconName } from "@/components/icons";
 import { isCurrent, navigation } from "@/config/navigation";
 import type { ExplorerFolder, ExplorerPost } from "./explorer-tree";
@@ -50,13 +51,14 @@ export function describePage(pathname: string, folders: ExplorerFolder[]): PageI
     };
   }
   const section = navigation.find(({ href }) => isCurrent(href, pathname)) ?? navigation[0];
-  if (section.icon === "home") return { kind: "home", icon: "home", title: section.label, crumbs: [{ label: section.label }] };
+  const name = t(section.label);
+  if (section.icon === "home") return { kind: "home", icon: "home", title: name, crumbs: [{ label: name }] };
   if (samePath(section.href, pathname)) {
     return {
       kind: section.icon === "info" ? "detail" : "section",
       icon: section.icon,
-      title: section.label,
-      crumbs: [{ label: section.label }],
+      title: name,
+      crumbs: [{ label: name }],
     };
   }
   const slug = lastSegment(pathname);
@@ -66,7 +68,7 @@ export function describePage(pathname: string, folders: ExplorerFolder[]): PageI
     kind: "detail",
     icon: isTag ? "tag" : "folder",
     title,
-    crumbs: [{ label: section.label, href: section.href }, { label: title }],
+    crumbs: [{ label: name, href: section.href }, { label: title }],
   };
 }
 

@@ -2,6 +2,7 @@
 
 import { Dialog, Tabs } from "radix-ui";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { keepForPanelButtons } from "@/components/editor/shell-context";
 import { Icon } from "@/components/icons";
 import { site } from "@/config/site";
@@ -51,6 +52,7 @@ type PanelBodyProps = Pick<BottomPanelProps, "closeBelow" | "resize" | "tabs"> &
 };
 
 function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs }: PanelBodyProps) {
+  const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const start = useRef<{ y: number; height: number } | null>(null);
   /** 끄는 동안의 높이. 끌어 내려 닫을 때는 그 자리에서 내려가게 그대로 둔다 */
@@ -97,7 +99,7 @@ function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs 
             </TabTrigger>
           ))}
         </Tabs.List>
-        <Dialog.Close aria-label="닫기" className="-mr-3.5 flex size-11 items-center justify-center text-text-dim">
+        <Dialog.Close aria-label={t("닫기")} className="-mr-3.5 flex size-11 items-center justify-center text-text-dim">
           <Icon name="close" size={18} />
         </Dialog.Close>
       </div>

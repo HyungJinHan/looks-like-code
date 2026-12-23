@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
+import { T } from "@/components/ui/t";
 import { buildGraph, type Branch } from "@/lib/archive/graph";
 import type { Post } from "@/lib/posts";
 import { categoryColor } from "@/lib/posts/categories";
@@ -26,10 +27,10 @@ export function CommitGraph({ posts }: { posts: Post[] }) {
         aria-hidden="true"
         className="hidden h-7 items-center gap-2.5 border-b bg-shell pr-2.5 text-xs font-bold lg:flex"
       >
-        <span className="w-[calc(var(--graph)-10px)] pl-2.5">그래프</span>
-        <span className="flex-1">제목</span>
-        <span className="w-[130px]">카테고리</span>
-        <span className="w-[74px] text-right">날짜</span>
+        <span className="w-[calc(var(--graph)-10px)] pl-2.5"><T k="그래프" /></span>
+        <span className="flex-1"><T k="제목" /></span>
+        <span className="w-[130px]"><T k="카테고리" /></span>
+        <span className="w-[74px] text-right"><T k="날짜" /></span>
       </div>
       <div className="relative">
         <Lines branches={branches} lanes={lanes} rows={rows.length} />
@@ -41,7 +42,9 @@ export function CommitGraph({ posts }: { posts: Post[] }) {
                 <Icon name="tag" size={12} />
                 {year}
               </span>
-              <span className="text-xs font-normal text-text-dim">글 {items.length - 1}</span>
+              <span className="text-xs font-normal text-text-dim">
+                <T k="글 {{count}}" values={{ count: items.length - 1 }} />
+              </span>
             </h2>
             <ol>
               {items.map((row) =>

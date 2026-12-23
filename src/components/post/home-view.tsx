@@ -3,6 +3,7 @@ import { EditorPage } from "@/components/editor/editor-page";
 import { Icon } from "@/components/icons";
 import { GameButton } from "@/components/terminal/game-button";
 import { RunButton } from "@/components/terminal/run-button";
+import { T } from "@/components/ui/t";
 import { site } from "@/config/site";
 import { getHomePages, getPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/posts/date";
@@ -15,7 +16,7 @@ export function HomeView({ page }: { page: number }) {
   const pages = getHomePages();
   const posts = pages[page - 1] ?? [];
   return (
-    <EditorPage title="홈" icon={<Icon name="home" size={14} />} crumbs={[{ label: "홈" }]} aside={<PopularTags />}>
+    <EditorPage isHome title={<T k="홈" />} icon={<Icon name="home" size={14} />} crumbs={[{ label: <T k="홈" /> }]} aside={<PopularTags />}>
       {page === 1 ? (
         <>
           <HomeCode lens={<Lens />} />
@@ -24,7 +25,7 @@ export function HomeView({ page }: { page: number }) {
       ) : (
         <>
           <h1 className="sr-only">
-            {site.title} {page}쪽
+            {site.title} <T k="{{page}}쪽" values={{ page }} />
           </h1>
           <PostList posts={posts} name="posts" start={1} />
         </>
@@ -39,9 +40,9 @@ function Lens() {
   const posts = getPosts();
   const latest = posts.find(({ listed }) => listed);
   const links = [
-    { label: `글 ${posts.length}개`, href: "/archives/" },
-    ...(latest ? [{ label: `최근 글 ${formatDate(latest.date)}`, href: latest.url }] : []),
-    { label: "소개", href: "/about/" },
+    { label: <T k="글 {{count}}개" values={{ count: posts.length }} />, href: "/archives/" },
+    ...(latest ? [{ label: <T k="최근 글 {{date}}" values={{ date: formatDate(latest.date) }} />, href: latest.url }] : []),
+    { label: <T k="소개" />, href: "/about/" },
   ];
   return (
     <>

@@ -10,6 +10,7 @@ import { photoStore } from "@/lib/admin/photos/store";
 import { assertFresh, ConflictError, makePlan, type Plan } from "@/lib/admin/plan";
 import type { Content } from "@/lib/admin/content";
 import { readPost, replacePost, type ManagedPost } from "@/lib/admin/posts";
+import { t } from "@/lib/i18n";
 
 export type Publishing = {
   title: string;
@@ -31,11 +32,11 @@ type Options = {
 };
 
 function explain(error: unknown) {
-  if (error instanceof ConflictError) return "그 사이 GitHub의 내용이 바뀌었습니다. 달라진 부분을 다시 확인해 주세요.";
-  if (error instanceof TokenRejectedError) return "로그인이 만료됐습니다.";
-  if (error instanceof RequestError && [403, 404].includes(error.status)) return "GitHub가 저장을 거절했습니다. 글 관리 앱의 저장소 권한을 확인해 주세요.";
-  if (error instanceof ConnectionError) return "GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
-  return error instanceof Error ? error.message : "발행하지 못했습니다.";
+  if (error instanceof ConflictError) return t("그 사이 GitHub의 내용이 바뀌었습니다. 달라진 부분을 다시 확인해 주세요.");
+  if (error instanceof TokenRejectedError) return t("로그인이 만료됐습니다.");
+  if (error instanceof RequestError && [403, 404].includes(error.status)) return t("GitHub가 저장을 거절했습니다. 글 관리 앱의 저장소 권한을 확인해 주세요.");
+  if (error instanceof ConnectionError) return t("GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+  return error instanceof Error ? error.message : t("발행하지 못했습니다.");
 }
 
 /** 다른 화면으로 옮겨도 이어지도록 글 관리 화면 전체에 하나만 둔다 */

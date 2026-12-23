@@ -2,6 +2,7 @@
 
 import { RadioGroup } from "radix-ui";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { BottomPanel, PromptLine } from "@/components/ui/bottom-panel";
 import { useRootData, useSetting } from "@/hooks/use-root-data";
 import type { RootData } from "@/lib/preferences";
@@ -12,38 +13,45 @@ const SWATCHES = ["bg-syntax-keyword", "bg-syntax-string", "bg-syntax-function",
 type ThemeSheetProps = { open: boolean; onOpenChange: (open: boolean) => void };
 
 /** 휴대폰 아래 메뉴의 «테마». 창 버튼이 없어 화면 모양은 고르지 않는다 */
-export const ThemeSheet = (props: ThemeSheetProps) => (
-  <BottomPanel
-    {...props}
-    title="테마"
-    height={269}
-    closeBelow={190}
-    resize="fixed"
-    tabs={[
-      { label: "밝기", content: <BrightnessList /> },
-      { label: "색 테마", content: <ColorList /> },
-    ]}
-  />
-);
+export const ThemeSheet = (props: ThemeSheetProps) => {
+  const { t } = useTranslation();
+  return (
+    <BottomPanel
+      {...props}
+      title={t("테마")}
+      height={269}
+      closeBelow={190}
+      resize="fixed"
+      tabs={[
+        { label: t("밝기"), content: <BrightnessList /> },
+        { label: t("색 테마"), content: <ColorList /> },
+      ]}
+    />
+  );
+};
 
-const BrightnessList = () => (
-  <ChoiceList
-    name="themeChoice"
-    initial="auto"
-    label="밝기"
-    command="theme"
-    options={THEMES}
-    renderNote={(option) => option === "auto" && <span className="font-sans text-[13px] text-text-dim">기기 설정에 맞춤</span>}
-  />
-);
+const BrightnessList = () => {
+  const { t } = useTranslation();
+  return (
+    <ChoiceList
+      name="themeChoice"
+      initial="auto"
+      label={t("밝기")}
+      command="theme"
+      options={THEMES}
+      renderNote={(option) => option === "auto" && <span className="font-sans text-[13px] text-text-dim">{t("기기 설정에 맞춤")}</span>}
+    />
+  );
+};
 
 function ColorList() {
+  const { t } = useTranslation();
   const theme = useRootData("theme", "dark");
   return (
     <ChoiceList
       name="color"
       initial="one"
-      label="색 테마"
+      label={t("색 테마")}
       command="theme --color"
       options={COLORS}
       renderNote={(option) => (
@@ -69,6 +77,7 @@ type ChoiceListProps<K extends ChoiceName> = {
 };
 
 function ChoiceList<K extends ChoiceName>({ name, initial, label, command, options, renderNote }: ChoiceListProps<K>) {
+  const { t } = useTranslation();
   const [value, setValue] = useSetting(name, initial);
   return (
     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2">
@@ -85,7 +94,7 @@ function ChoiceList<K extends ChoiceName>({ name, initial, label, command, optio
             <span aria-hidden="true" className="w-[22px] text-left text-accent group-data-[state=unchecked]:invisible">
               &gt;
             </span>
-            <span className="flex-1 text-left">{text}</span>
+            <span className="flex-1 text-left">{t(text)}</span>
             {renderNote(option)}
           </RadioGroup.Item>
         ))}

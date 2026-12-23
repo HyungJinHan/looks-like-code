@@ -2,20 +2,22 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useShell } from "@/components/editor/shell-context";
 import { useSetting } from "@/hooks/use-root-data";
 import { useTerminalRequest } from "@/hooks/use-terminal";
-import { complete, prompt, run, WELCOME, type Line, type Owner } from "@/lib/terminal/commands";
+import { complete, prompt, run, welcome, type Line, type Owner } from "@/lib/terminal/commands";
 
 export type Game = "race" | "swim";
 export type ShellSession = ReturnType<typeof useShellSession>;
 
 /** 터미널에 나온 글, 친 명령, 지금 폴더 */
 export function useShellSession(owner: Owner, onGame: (game: Game) => void) {
+  const { t } = useTranslation();
   const router = useRouter();
   const { folders } = useShell();
   const [, setTheme] = useSetting("themeChoice", "auto");
-  const [lines, setLines] = useState<Line[]>([WELCOME]);
+  const [lines, setLines] = useState<Line[]>(() => [welcome()]);
   const [input, setInput] = useState("");
   const request = useTerminalRequest();
   const [started, setStarted] = useState<typeof request>(null);
@@ -43,7 +45,7 @@ export function useShellSession(owner: Owner, onGame: (game: Game) => void) {
     if (effect?.type === "theme") {
       const isDark = document.documentElement.dataset.theme === "dark";
       setTheme(isDark ? "light" : "dark");
-      return print([[{ text: `${isDark ? "밝은" : "어두운"} 테마로 바꿨습니다.`, tone: "text" }]]);
+      return print([[{ text: isDark ? t("밝은 테마로 바꿨습니다.") : t("어두운 테마로 바꿨습니다."), tone: "text" }]]);
     }
     print(result);
     if (effect?.type === "open") router.push(effect.url);

@@ -17,8 +17,9 @@ export async function fetchLatest(): Promise<VersionInfo> {
   return latest;
 }
 
-export async function fetchReleases(): Promise<Release[]> {
-  const releases = await read("/releases.json");
+/** 설명 사이트가 언어마다 미리 옮겨 둔 것 중에서 고른다 */
+export async function fetchReleases(language: string): Promise<Release[]> {
+  const releases = ((await read("/releases.json")) as Record<string, Release[]>)[language];
   if (!Array.isArray(releases) || !releases.every(({ sections }) => Array.isArray(sections))) throw new Error("releases.json");
   return releases;
 }

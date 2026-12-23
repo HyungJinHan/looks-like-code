@@ -1,3 +1,5 @@
+import { t } from "@/lib/i18n";
+
 export type LatestPost = { url: string; title: string; version: string };
 
 /** path 는 고친 글을 보고 있던 주소. 다른 화면으로 가면 알리지 않는다 */
@@ -17,7 +19,7 @@ export function findUpdate(latest: LatestPost[], { urls, viewing, dismissed }: K
   if (edited) {
     const key = edited.url + edited.version;
     if (!dismissed.has(key)) {
-      return { key, message: "보고 있는 글이 수정되었습니다", detail: edited.title, path: edited.url };
+      return { key, message: t("보고 있는 글이 수정되었습니다"), detail: edited.title, path: edited.url };
     }
   }
   const added = latest.filter(({ url }) => !urls.has(url) && !dismissed.has(url));
@@ -25,8 +27,8 @@ export function findUpdate(latest: LatestPost[], { urls, viewing, dismissed }: K
   const [{ title }] = added;
   return {
     key: added.map(({ url }) => url).join("\n"),
-    message: "새 글이 올라왔습니다",
-    detail: added.length > 1 ? `${title} 외 ${added.length - 1}개` : title,
+    message: t("새 글이 올라왔습니다"),
+    detail: added.length > 1 ? t("{{titles}} 외 {{count}}개", { titles: title, count: added.length - 1 }) : title,
   };
 }
 

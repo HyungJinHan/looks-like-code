@@ -1,4 +1,5 @@
 import { copyPath } from "@/config/images";
+import { t } from "@/lib/i18n";
 import { ABOUT_ID } from "../drafts";
 import { listFiles } from "../github";
 
@@ -41,7 +42,7 @@ export function groupPhotos(paths: string[], used: string, query: string): Photo
   const mine = found.filter((path) => used.includes(path));
   const own = new Set(mine);
   return [
-    { label: "이 글의 사진", paths: mine },
-    { label: "다른 글의 사진", paths: found.filter((path) => !own.has(path)) },
+    { label: t("이 글의 사진"), paths: mine },
+    { label: t("다른 글의 사진"), paths: found.filter((path) => !own.has(path)) },
   ].filter((group) => group.paths.length > 0);
 }

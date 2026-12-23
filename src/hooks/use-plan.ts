@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { t } from "@/lib/i18n";
 import { usePhotos } from "./use-photos";
 import { ConnectionError } from "@/lib/admin/auth";
 import { findBlanks, type Blank } from "@/lib/admin/blanks";
@@ -25,7 +26,7 @@ export function usePlan({ change, posts, token, refresh, onExpire }: Options) {
     (error: Error) => {
       if (error instanceof TokenRejectedError) onExpire();
       setFailure(
-        error instanceof TokenRejectedError ? "로그인이 만료됐습니다." : error instanceof ConnectionError ? "GitHub에 연결하지 못했습니다." : error.message,
+        error instanceof TokenRejectedError ? t("로그인이 만료됐습니다.") : error instanceof ConnectionError ? t("GitHub에 연결하지 못했습니다.") : error.message,
       );
     },
     [onExpire],

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { site } from "@/config/site";
 import { useSearch } from "@/hooks/use-search";
@@ -10,6 +11,7 @@ import { SearchResults } from "./search-results";
 type SearchBoxProps = { popularTags: string[]; onClose: () => void };
 
 export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
+  const { t } = useTranslation();
   const listId = useId();
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -53,7 +55,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
             ref={input}
             type="text"
             role="combobox"
-            aria-label="검색어"
+            aria-label={t("검색어")}
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
             aria-controls={listId}
@@ -63,7 +65,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            placeholder={`${site.title} 검색`}
+            placeholder={t("{{title}} 검색", { title: site.title })}
             value={query}
             onChange={(event) => change(event.target.value)}
             onKeyDown={onKeyDown}
@@ -71,7 +73,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
           />
           <button
             type="button"
-            aria-label={query ? "검색어 지우기" : "검색 닫기"}
+            aria-label={query ? t("검색어 지우기") : t("검색 닫기")}
             onClick={clear}
             className="-mr-2.5 flex size-9 items-center justify-center lg:size-[26px]"
           >
@@ -79,7 +81,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
           </button>
         </div>
         <button type="button" onClick={onClose} className="h-11 shrink-0 text-[15px] text-link lg:hidden">
-          취소
+          {t("취소")}
         </button>
       </div>
       {status !== "idle" && (
@@ -105,7 +107,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
         </div>
       )}
       <p role="status" className="sr-only">
-        {status === "ready" && `글 ${results.length}개를 찾았습니다`}
+        {status === "ready" && t("글 {{count}}개를 찾았습니다", { count: results.length })}
       </p>
     </>
   );

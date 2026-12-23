@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ConnectionError } from "@/lib/admin/auth";
 import { TokenRejectedError } from "@/lib/admin/github";
+import { t } from "@/lib/i18n";
 
 type Original<T> = { name: "loading" } | { name: "ready"; document: T } | { name: "failed"; message: string };
 type Saved<T> = { id: string; sha?: string; savedAt: number; document: T };
@@ -37,9 +38,9 @@ export function useDocument<T extends object>({ id, sha, blank, draft, store, re
         // 새 토큰을 받으면 다시 읽어 이 문구는 사라진다
         if (error instanceof TokenRejectedError) {
           onExpire();
-          return setOriginal({ name: "failed", message: "로그인이 만료됐습니다." });
+          return setOriginal({ name: "failed", message: t("로그인이 만료됐습니다.") });
         }
-        const message = error instanceof ConnectionError ? "GitHub에 연결하지 못했습니다." : error.message;
+        const message = error instanceof ConnectionError ? t("GitHub에 연결하지 못했습니다.") : error.message;
         setOriginal({ name: "failed", message });
       });
     return () => {

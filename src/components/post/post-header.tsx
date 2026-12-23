@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { T } from "@/components/ui/t";
 import { features, site } from "@/config/site";
+import { t } from "@/lib/i18n";
 import { getImageSize, getImageSources } from "@/lib/markdown/image";
 import type { Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
@@ -28,14 +30,14 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
       <p className="mt-2 mb-3 text-[17px] text-heading">{post.description}</p>
       <div className="mb-4 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm text-text-dim">
         <span>
-          게시 <time dateTime={toKstIso(post.date)} className="font-bold">{published}</time>
+          <T k="게시 <time>{{date}}</time>" values={{ date: published }} components={{ time: <time dateTime={toKstIso(post.date)} className="font-bold" /> }} />
         </span>
         {post.updatedAt && updated !== published && (
           <span>
-            · 업데이트 <time dateTime={toKstIso(post.updatedAt)} className="font-bold">{updated}</time>
+            · <T k="업데이트 <time>{{date}}</time>" values={{ date: updated! }} components={{ time: <time dateTime={toKstIso(post.updatedAt)} className="font-bold" /> }} />
           </span>
         )}
-        {features.viewCounter && <img src={viewBadge(post)} alt="조회 수" height={20} className="ml-auto h-5" />}
+        {features.viewCounter && <img src={viewBadge(post)} alt={t("조회 수")} height={20} className="ml-auto h-5" />}
       </div>
       {post.image && (
         <img
@@ -59,7 +61,7 @@ export function PostHeader({ post, minutes }: { post: Post; minutes: number }) {
           )}
         </span>
         <span>
-          약 <b>{minutes}분</b> 소요
+          <T k="약 <b>{{count}}분</b> 소요" values={{ count: minutes }} components={{ b: <b /> }} />
         </span>
       </div>
     </header>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
@@ -14,19 +15,20 @@ const goHome = () => {
 };
 
 export function ErrorMessage({ error }: { error: unknown }) {
+  const { t } = useTranslation();
   return (
     <Message
       art={<Bug />}
-      title="화면을 그리다가 문제가 생겼습니다."
-      detail="잠깐 생긴 문제라면 다시 시도했을 때 열립니다."
+      title={t("화면을 그리다가 문제가 생겼습니다.")}
+      detail={t("잠깐 생긴 문제라면 다시 시도했을 때 열립니다.")}
       actions={
         <>
           <Button onClick={reload}>
             <Icon name="sync" size={15} />
-            다시 시도
+            {t("다시 시도")}
           </Button>
           <Button variant="outline" onClick={goHome}>
-            홈으로 가기
+            {t("홈으로 가기")}
           </Button>
         </>
       }
@@ -37,6 +39,7 @@ export function ErrorMessage({ error }: { error: unknown }) {
 }
 
 function Details({ error }: { error: unknown }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [time] = useState(() => toKstIso(new Date()).slice(0, 16).replaceAll("-", ".").replace("T", " "));
   const { name, message } = error instanceof Error ? error : { name: "Error", message: String(error) };
@@ -49,7 +52,7 @@ function Details({ error }: { error: unknown }) {
         className="mx-auto mb-1.5 flex h-11 items-center gap-1.5 rounded pr-3.5 pl-2 text-sm text-text-dim transition-colors hover:bg-hover lg:h-8"
       >
         <Icon name="chevron" size={12} className={open ? "rotate-90 transition-transform" : "transition-transform"} />
-        오류 내용 보기
+        {t("오류 내용 보기")}
       </button>
       <Collapse open={open}>
         <div className="rounded-md border bg-shell px-3.5 py-3 text-left font-mono text-[13px] leading-[1.7]">

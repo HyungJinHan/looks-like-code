@@ -8,6 +8,7 @@ import { fileName, listPhotos, nextNumber, photoPrefix } from "@/lib/admin/photo
 import { PhotoError, preparePhoto } from "@/lib/admin/photos/prepare";
 import { photoStore } from "@/lib/admin/photos/store";
 import { toImageUrl } from "@/lib/admin/preview";
+import { t } from "@/lib/i18n";
 
 export type PhotoProblem = { id: string; name: string; message: string };
 
@@ -54,7 +55,7 @@ export function usePickedPhotos({ request, id, slug, token, onExpire }: Options)
       urls.current.push(src);
       add({ path, name: fileName(path), src, detail: prepared.detail, style: PLAIN, prepared });
     } catch (error) {
-      const message = error instanceof PhotoError ? error.message : "사진을 준비하지 못했습니다. 다시 골라 주세요.";
+      const message = error instanceof PhotoError ? error.message : t("사진을 준비하지 못했습니다. 다시 골라 주세요.");
       setProblems((list) => [...list, { id: crypto.randomUUID(), name: file.name, message }]);
     } finally {
       setWaiting((count) => count - 1);
@@ -69,7 +70,7 @@ export function usePickedPhotos({ request, id, slug, token, onExpire }: Options)
   const addPaths = (paths: string[]) => {
     for (const path of paths) {
       const local = photoStore.all().get(path);
-      add({ path, name: fileName(path), src: local?.url ?? toImageUrl(path), detail: local?.detail ?? "이미 올린 사진", style: PLAIN });
+      add({ path, name: fileName(path), src: local?.url ?? toImageUrl(path), detail: local?.detail ?? t("이미 올린 사진"), style: PLAIN });
     }
   };
 

@@ -3,6 +3,7 @@
 import { Tabs } from "radix-ui";
 import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { TabTrigger } from "@/components/ui/tab-trigger";
 import { useIsDesktop } from "@/hooks/use-media";
 import { useInserts } from "@/hooks/use-inserts";
@@ -53,6 +54,7 @@ type WriterProps = {
 
 /** 본문을 쓰는 곳. PC 는 왼쪽에 쓰고 오른쪽에서 확인한다. 휴대폰은 탭으로 한 번에 하나씩 본다 */
 export function Writer({ id, document, startTab, openPart, isChanged, hasFailed, onBody, onCover, onRetry, onExpire, token, infoLabel, info, head, foot, calendar }: WriterProps) {
+  const { t } = useTranslation();
   const { body, isAbout } = document;
   const syntax = isAbout ? ABOUT_SYNTAX : SYNTAX;
   const field = useRef<HTMLTextAreaElement>(null);
@@ -88,13 +90,13 @@ export function Writer({ id, document, startTab, openPart, isChanged, hasFailed,
         }}
         className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] [grid-template-areas:'tabs'_'pane'_'tools'] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[40px_minmax(0,1fr)] lg:[grid-template-areas:'tools_tabs'_'text_pane']"
       >
-        <Tabs.List aria-label={isAbout ? "정보 쓰기" : "글 쓰기"} className="flex border-b bg-shell [grid-area:tabs] lg:gap-6 lg:bg-transparent lg:px-[26px]">
-          {!isDesktop && <PaneTab value="write" label="쓰기" />}
-          <PaneTab value="preview" label="미리보기" />
+        <Tabs.List aria-label={isAbout ? t("정보 쓰기") : t("글 쓰기")} className="flex border-b bg-shell [grid-area:tabs] lg:gap-6 lg:bg-transparent lg:px-[26px]">
+          {!isDesktop && <PaneTab value="write" label={t("쓰기")} />}
+          <PaneTab value="preview" label={t("미리보기")} />
           <PaneTab value="info" label={infoLabel} />
-          <PaneTab value="guide" label="문법" />
+          <PaneTab value="guide" label={t("문법")} />
           {/* 키보드가 있는 PC 에만 보인다 */}
-          {isDesktop && <PaneTab value="shortcuts" label="단축키" />}
+          {isDesktop && <PaneTab value="shortcuts" label={t("단축키")} />}
         </Tabs.List>
         <div hidden={!isDesktop && shown !== "write"} className="min-h-0 [grid-area:pane] lg:border-r lg:[grid-area:text]">
           <TextEditor

@@ -31,7 +31,8 @@ http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 
 | 위치 | 내용 |
 | :-- | :-- |
-| `src/config/site.ts` | 주소, 제목, 소개, 골라 쓰는 기능 |
+| `src/config/site.ts` | 주소, 제목, 소개, 화면의 언어, 골라 쓰는 기능 |
+| `src/locales/` | 메뉴와 버튼의 영어·일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
 | `src/config/profile.json` · `about.md` | 이름, 링크, 정보 화면의 글 |
 | `src/config/admin.ts` | 글 관리 연결 |
 | `assets/img/` | 로고, 프로필 사진, 파비콘, 공유 그림 |

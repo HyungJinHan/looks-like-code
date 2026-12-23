@@ -1,3 +1,6 @@
+import { site } from "@/config/site";
+import { LANGUAGES, type Language } from "@/lib/languages";
+
 /** <html> 의 data-* 에 두는 화면 설정 */
 export type RootData = {
   /** 지금 보이는 모양. 고른 것이 자동이면 기기를 따른다 */
@@ -7,10 +10,11 @@ export type RootData = {
   themeChoice: "auto" | RootData["theme"];
   osChoice: "auto" | RootData["os"];
   explorer: "open" | "closed";
+  language: Language;
 };
 
 /** 방문자가 바꿀 수 있는 것과 브라우저에 저장하는 이름 */
-export const STORAGE = { themeChoice: "theme", color: "color", osChoice: "os", explorer: "explorer" } as const;
+export const STORAGE = { themeChoice: "theme", color: "color", osChoice: "os", explorer: "explorer", language: "language" } as const;
 
 /** 휴대폰 브라우저의 주소창 색. theme.css 의 --shell 과 같다 */
 export const BROWSER_COLOR: Record<RootData["color"], Record<RootData["theme"], string>> = {
@@ -34,6 +38,9 @@ meta.content=colors[data.color][data.theme]};
 data.themeChoice=read("${STORAGE.themeChoice}",["dark","light"],"auto");
 data.color=read("${STORAGE.color}",Object.keys(colors),"one");
 data.osChoice=read("${STORAGE.osChoice}",["mac","windows","linux"],"auto");
+data.language=read("${STORAGE.language}",${JSON.stringify(site.languages)},"${site.languages[0]}");
+root.lang=${JSON.stringify(Object.fromEntries(site.languages.map((language) => [language, LANGUAGES[language].tag])))}[data.language];
+if(data.language!=="${site.languages[0]}")data.translating="";
 data.explorer=read("${STORAGE.explorer}",["closed"],"open");
 meta.name="theme-color";document.head.append(meta);apply();
 light.addEventListener("change",apply);

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { toAboutFiles } from "./about";
 import { titleOf } from "./document";
 import { isNew, ABOUT_ID, type Draft, type AboutDraft, type Removal } from "./drafts";
@@ -43,14 +44,14 @@ export function toChanges(posts: ManagedPost[], drafts: Draft[], removals: Remov
 
 /** 정보 화면을 고친 것 */
 export const toAboutChange = (draft: AboutDraft | undefined, sha: string | undefined): Change[] =>
-  draft && sha ? [{ kind: "about", id: ABOUT_ID, title: "정보 화면", draft, sha, isStale: draft.sha !== sha }] : [];
+  draft && sha ? [{ kind: "about", id: ABOUT_ID, title: t("정보 화면"), draft, sha, isStale: draft.sha !== sha }] : [];
 
 /** 올려도 블로그에는 나오지 않는 글 */
 export const isPrivate = (change: Change) => (change.kind === "new" || change.kind === "edit") && !change.draft.document.published;
 
 export function defaultMessage(change: Change) {
-  if (change.kind === "new") return `${change.title} ${change.draft.document.published ? "발행" : "저장"}`;
-  return `${change.title} ${change.kind === "delete" ? "삭제" : "수정"}`;
+  if (change.kind === "new") return change.draft.document.published ? t("{{title}} 발행", { title: change.title }) : t("{{title}} 저장", { title: change.title });
+  return change.kind === "delete" ? t("{{title}} 삭제", { title: change.title }) : t("{{title}} 수정", { title: change.title });
 }
 
 /** 새 글이 들어갈 폴더. 같은 카테고리의 글이 있는 곳이 있으면 거기에 둔다 */

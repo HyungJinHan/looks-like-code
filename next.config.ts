@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { site } from "./src/config/site";
 import { isTemplateSite } from "./src/config/template";
 
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -18,6 +19,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   turbopack: {
     root: import.meta.dirname,
+    // 처음부터 쓰는 언어의 문구만 화면과 함께 싣는다
+    resolveAlias: { "@/locales/default": `./src/locales/${site.languages[0]}.json` },
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
 };

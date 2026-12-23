@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { createContext, useContext, useEffect, useEffectEvent, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { fetchLatest } from "@/lib/template/fetch";
 import { findNewer, findNotice, isCheckNeeded, readMemory, remember, type Memory, type Notice } from "@/lib/template/notice";
 import type { VersionInfo } from "@/lib/template/versions";
@@ -16,8 +17,9 @@ type NewsContext = { installed: string; newer: VersionInfo | null; openNews: () 
 const Context = createContext<NewsContext | null>(null);
 
 export function useTemplateNews() {
+  const { t } = useTranslation();
   const news = useContext(Context);
-  if (!news) throw new Error("TemplateNews 안에서만 쓸 수 있습니다");
+  if (!news) throw new Error(t("TemplateNews 안에서만 쓸 수 있습니다"));
   return news;
 }
 

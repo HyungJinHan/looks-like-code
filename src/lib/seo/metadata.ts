@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { absoluteUrl, site } from "@/config/site";
+import { defaultLanguage } from "@/lib/i18n";
+import { LANGUAGES } from "@/lib/languages";
 import { toKstIso } from "@/lib/posts/date";
 import type { Post } from "@/lib/posts";
 
@@ -27,7 +29,7 @@ export function pageMetadata({ path, title, description = site.description, imag
       ...social,
       url,
       siteName: site.title,
-      locale: site.locale,
+      locale: LANGUAGES[defaultLanguage].locale,
       ...(article
         ? { type: "article", publishedTime: toKstIso(article.published), modifiedTime: toKstIso(article.modified) }
         : { type: "website" }),

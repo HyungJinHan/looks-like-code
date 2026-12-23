@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDrafts, useAboutDraft, useRemovals } from "@/hooks/use-drafts";
 import { usePublish } from "@/hooks/use-publish";
 import { useRoute } from "@/hooks/use-route";
@@ -39,6 +40,7 @@ const openNew = () => {
 
 /** 목록은 글을 고치는 동안에도 남겨 두어 돌아왔을 때 찾던 말과 보던 자리가 그대로다 */
 export function AdminHome({ session, content: { posts: saved, aboutSha }, calendar, onLogout, expire, renew, refresh, changeContent }: AdminHomeProps) {
+  const { t } = useTranslation();
   const written = useDrafts();
   const removals = useRemovals();
   const aboutDraft = useAboutDraft();
@@ -72,7 +74,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha }, calend
           status={
             <>
               <AccountStatus login={session.login} />
-              <span className="ml-auto">글 {posts.length}개</span>
+              <span className="ml-auto">{t("글 {{count}}개", { count: posts.length })}</span>
             </>
           }
         >

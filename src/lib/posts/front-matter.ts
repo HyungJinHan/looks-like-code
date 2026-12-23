@@ -1,10 +1,11 @@
 import { load } from "js-yaml";
 import { z } from "zod";
+import { t } from "@/lib/i18n";
 
 const schema = z.object({
   title: z.string(),
   description: z.string(),
-  categories: z.array(z.string()).min(1, "카테고리를 하나 이상 적어 주세요"),
+  categories: z.array(z.string()).min(1, { error: () => t("카테고리를 하나 이상 적어 주세요") }),
   tags: z.array(z.string()),
   date: z.string().optional(),
   pin: z.boolean().default(false),
@@ -34,6 +35,6 @@ export function parseFrontMatter(source: string, name: string) {
   const parts = splitSource(source);
   if (!parts) return null;
   const result = schema.safeParse(load(parts.header));
-  if (!result.success) throw new Error(`${name} 머리말 오류\n${z.prettifyError(result.error)}`);
+  if (!result.success) throw new Error(`${name} ${t("머리말 오류")}\n${z.prettifyError(result.error)}`);
   return { data: result.data, body: parts.body };
 }

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { SectionPage } from "@/components/section/section-page";
+import { t } from "@/lib/i18n";
 import { getTags } from "@/lib/posts";
 import { tagPath } from "@/lib/posts/paths";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = pageMetadata({ path: "/tags/", title: "태그" });
+export const metadata = pageMetadata({ path: "/tags/", title: t("태그") });
 
 export default function TagsPage() {
   const tags = getTags().filter(({ posts }) => posts.some((post) => post.listed));

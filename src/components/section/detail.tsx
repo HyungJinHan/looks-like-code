@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import { T } from "@/components/ui/t";
 import { cn } from "@/lib/utils";
 
 type DetailHeaderProps = {
   icon: ReactNode;
   name: string;
-  meta: string[];
-  description: string;
+  meta: ReactNode[];
+  description: ReactNode;
   actions?: ReactNode;
 };
 
@@ -26,8 +27,8 @@ export function DetailHeader({ icon, name, meta, description, actions }: DetailH
         {/* 항목마다 앞에 막대를 두고 21px 을 가린다. 줄이 바뀌어도 막대가 줄 끝이나 앞에 남지 않는다 */}
         <div className="my-1.5 overflow-hidden text-sm text-text-dim">
           <p className="-ml-[21px] flex flex-wrap gap-y-1">
-            {meta.map((item) => (
-              <span key={item} className="flex items-center before:mx-2.5 before:h-3 before:w-px before:bg-guide">
+            {meta.map((item, index) => (
+              <span key={index} className="flex items-center before:mx-2.5 before:h-3 before:w-px before:bg-guide">
                 {item}
               </span>
             ))}
@@ -50,12 +51,14 @@ export function DetailSection({ title, children }: { title: ReactNode; children:
   );
 }
 
-export function DetailFacts({ facts }: { facts: [label: string, value: string][] }) {
+export type Fact = [label: ReactNode, value: ReactNode];
+
+export function DetailFacts({ facts }: { facts: Fact[] }) {
   return (
-    <DetailSection title="정보">
+    <DetailSection title={<T k="정보" context="facts" />}>
       <dl className="space-y-2 text-sm lg:text-[13px]">
-        {facts.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-3">
+        {facts.map(([label, value], index) => (
+          <div key={index} className="flex justify-between gap-3">
             <dt className="shrink-0 text-text-dim">{label}</dt>
             <dd className="text-right">{value}</dd>
           </div>
