@@ -2,10 +2,12 @@ import { t } from "@/lib/i18n";
 import type { Change } from "./changes";
 import { draftStore, ABOUT_ID, aboutStore, BLOG_ID, blogStore, removalStore } from "./drafts";
 import { photoStore } from "./photos/store";
+import { unpick } from "./picks";
 import type { Row } from "./rows";
 
 /** 이 브라우저에 쓴 내용을 버린다. 지우지 못한 사진은 다음에 열 때 치운다 */
 export function discardDraft(id: string) {
+  unpick([{ id }]);
   if (id === ABOUT_ID) aboutStore.remove(id);
   else if (id === BLOG_ID) blogStore.remove(id);
   else draftStore.remove(id);
@@ -14,6 +16,7 @@ export function discardDraft(id: string) {
 
 /** 지우기로 한 글을 목록에 되돌린다 */
 export function restore(change: Change) {
+  unpick([change]);
   if (change.kind === "delete") removalStore.remove(change.id);
   if (change.kind === "samples") for (const { id } of change.removals) removalStore.remove(id);
 }

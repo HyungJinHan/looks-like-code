@@ -1,66 +1,45 @@
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { isConnected } from "@/config/admin";
-import type { Publishing } from "@/hooks/use-publish";
-import { isRemovalKind, isSettingKind } from "@/lib/admin/changes";
 import { isDemo } from "@/lib/admin/demo";
 import { CONNECT_PATH } from "@/lib/admin/route";
+import type { Upload } from "@/lib/admin/uploads";
 import { cn } from "@/lib/utils";
-import { BLOG } from "../admin-shell";
+import { Note, StepList } from "./step-list";
+import { UploadRow } from "./upload-row";
 
-const STEPS = [
-  { step: "save", name: "GitHub에 저장" },
-  { step: "build", name: "블로그 새로 만들기" },
-  { step: "site", name: "사이트에 반영" },
-];
+type PublishStepsProps = { /** 최신순 */ uploads: Upload[]; /** 올리는 버튼에 적힌 말 */ action: string; onRevert?: { upload: string; run: () => void } };
 
-const STATUS = {
-  wait: { label: "대기", color: "text-text-dim", dot: "" },
-  run: { label: "진행 중", color: "text-link", dot: "animate-pulse" },
-  done: isDemo ? { label: "체험", color: "text-syntax-number", dot: "bg-current" } : { label: "완료", color: "text-code", dot: "bg-current" },
-  fail: { label: "실패", color: "text-hash", dot: "bg-current" },
-};
-
-export const Note = ({ children }: { children: ReactNode }) => <div className="mt-3.5 text-[13px] leading-relaxed text-text-dim">{children}</div>;
-
-export type StepsAt = { step: "save" | "build" | "site" | "done"; failure?: unknown };
-
-/** 저장해서 블로그에 나올 때까지의 세 단계 */
-export const StepList = ({ at }: { at: StepsAt | null }) => {
+/** 방금 올린 것의 단계와, 이 화면을 연 뒤에 올린 것 모두 */
+export function PublishSteps({ uploads, action, onRevert }: PublishStepsProps) {
   const { t } = useTranslation();
-  const current = !at ? -1 : at.step === "done" ? STEPS.length : STEPS.findIndex(({ step }) => step === at.step);
+  const count = uploads.reduce((sum, { items }) => sum + items.length, 0);
   return (
-    <ol className="flex flex-col gap-3 text-[15px] lg:gap-2.5 lg:text-sm">
-      {STEPS.map(({ step, name }, index) => {
-        const { label, color, dot } = STATUS[index < current ? "done" : index > current ? "wait" : at?.failure ? "fail" : "run"];
-        return (
-          <li key={step} className="flex items-center gap-3">
-            <span aria-hidden="true" className={cn("size-[9px] shrink-0 rounded-full border-[1.5px] border-current", color, dot)} />
-            <span className="flex-1">{t(name)}</span>
-            <span className={cn("text-[13px]", color)}>{t(label)}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-};
-
-type PublishStepsProps = { publishing: Publishing | null; /** 올리는 버튼에 적힌 말 */ action: string };
-
-export function PublishSteps({ publishing, action }: PublishStepsProps) {
-  const { t } = useTranslation();
-  return (
-    <div aria-live="polite">
-      {isDemo && <p className="mb-3 text-[13px] leading-relaxed text-syntax-number">{t("체험입니다. 순서만 보여 주고 실제로 저장하지 않습니다.")}</p>}
-      <StepList at={publishing} />
-      <Result publishing={publishing} action={action} />
+    <div className="lg:grid lg:grid-cols-[minmax(0,440px)_minmax(0,440px)] lg:gap-14">
+      <div aria-live="polite">
+        <h2 className={cn("mb-3 text-[13px] font-bold text-text-strong lg:mb-3.5", !count && "max-lg:hidden")}>{t("진행 상황")}</h2>
+        {isDemo && <p className="mb-3 text-[13px] leading-relaxed text-syntax-number">{t("체험입니다. 순서만 보여 주고 실제로 저장하지 않습니다.")}</p>}
+        <StepList at={uploads[0] ?? null} />
+        <Result upload={uploads[0]} action={action} />
+      </div>
+      {count > 0 && (
+        <section aria-label={t("올린 것")} className="mt-6 lg:mt-0">
+          <h2 className="mb-1 text-[13px] font-bold text-text-strong">
+            {t("올린 것")} <span className="font-normal text-text-dim tabular-nums">{count}</span>
+          </h2>
+          <ul className="divide-y break-keep">
+            {uploads.flatMap((upload) =>
+              upload.items.map((item) => <UploadRow key={`${upload.id} ${item.id}`} upload={upload} item={item} onRevert={item.kind === "blog" && onRevert?.upload === upload.id ? onRevert.run : undefined} />),
+            )}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
 
-function Result({ publishing, action }: PublishStepsProps) {
+function Result({ upload, action }: { upload?: Upload; action: string }) {
   const { t } = useTranslation();
-  if (!publishing) {
+  if (!upload) {
     return (
       <Note>
         {isDemo
@@ -69,8 +48,7 @@ function Result({ publishing, action }: PublishStepsProps) {
       </Note>
     );
   }
-  const { title, kind, isPrivate, step, url, failure } = publishing;
-  const subject = kind === "about" ? t("정보 화면") : kind === "blog" ? t("블로그 설정") : kind === "samples" ? t("템플릿의 예시 글") : t("«{{title}}» 글", { title });
+  const { step, failure } = upload;
   if (failure) {
     return (
       <Note>
@@ -87,34 +65,8 @@ function Result({ publishing, action }: PublishStepsProps) {
       </Note>
     );
   }
-  if (isDemo) return step === "done" && <DemoResult />;
-  if (step !== "done") {
-    return (
-      <Note>
-        {isPrivate
-          ? t("{{subject}}을 저장하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
-          : isSettingKind(kind)
-            ? t("{{subject}}을 적용하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
-            : isRemovalKind(kind)
-              ? t("{{subject}}을 삭제하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })
-              : t("{{subject}}을 업로드하고 있습니다. 다른 화면으로 옮겨도 이어집니다.", { subject })}
-      </Note>
-    );
-  }
-  return (
-    <div className="mt-3.5 flex flex-wrap items-center gap-x-3.5 text-sm">
-      {isRemovalKind(kind)
-        ? t("{{subject}}을 지웠습니다.", { subject })
-        : isPrivate
-          ? t("{{subject}}을 비공개로 저장했습니다. 블로그에는 나오지 않습니다.", { subject })
-          : t("{{subject}}을 블로그에 반영했습니다.", { subject })}
-      {url && (
-        <a {...BLOG} href={url} className="text-link">
-          {kind === "about" ? t("정보 보기") : t("글 보기")}
-        </a>
-      )}
-    </div>
-  );
+  if (step !== "done") return <Note>{t("다른 화면으로 옮겨도 이어집니다.")}</Note>;
+  return isDemo && <DemoResult />;
 }
 
 const DemoResult = () => {

@@ -2,10 +2,12 @@ import type { Change, PostChange, SamplesChange } from "./changes";
 import { aboutStore, blogStore, draftStore, removalStore } from "./drafts";
 import { restore } from "./discard";
 import { photoStore } from "./photos/store";
+import { unpick } from "./picks";
 import type { Plan } from "./plan";
 
 /** 올린 것을 이 브라우저에서 치운다. 올리는 사이에 더 고쳤으면 그 내용은 이어서 고칠 수 있게 남긴다 */
 export async function cleanUp(change: Change, { post, photos }: Plan, sha: string) {
+  unpick([change]);
   if (change.kind === "about") cleanSetting(aboutStore, change.draft.savedAt, sha);
   else if (change.kind === "blog") cleanSetting(blogStore, change.draft.savedAt, sha);
   else if (change.kind === "samples") restore(change);
