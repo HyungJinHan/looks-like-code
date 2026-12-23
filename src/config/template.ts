@@ -20,5 +20,6 @@ export const templateLinks = {
   releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,
   olderReleases: `https://github.com/${template.repo}/releases`,
   updating: `${template.site}/posts/updating/`,
+  connecting: `${template.site}/posts/connecting-admin/`,
   contact: (version: string) => `${template.site}/contact/?version=${version}`,
 };

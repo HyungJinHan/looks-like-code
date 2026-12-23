@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
+import { templateLinks } from "@/config/template";
 import { isDemo } from "@/lib/admin/demo";
 import { LIST_PATH } from "@/lib/admin/route";
+import { cn } from "@/lib/utils";
 import { BackToBlog, Card, Detail, Title } from "./card";
 
 const Code = ({ children }: { children?: ReactNode }) => (
@@ -49,8 +51,12 @@ export const ConnectScreen = () => {
           </li>
         ))}
       </ol>
+      <a href={templateLinks.connecting} target="_blank" rel="noopener" className={cn(buttonStyle(), "mb-3.5 w-full")}>
+        <Icon name="external" size={15} />
+        {t("자세한 안내 보기")}
+      </a>
       {isDemo ? (
-        <a href={LIST_PATH} className={buttonStyle("outline")}>
+        <a href={LIST_PATH} className={cn(buttonStyle("outline"), "w-full")}>
           {t("체험으로 돌아가기")}
         </a>
       ) : (

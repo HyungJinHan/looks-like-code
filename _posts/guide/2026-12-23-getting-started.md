@@ -62,6 +62,10 @@ languages: ["ko", "en", "ja"],
 
 저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다. 그다음 `main`에 커밋하면 검사와 빌드를 거쳐 블로그가 바뀝니다.
 
+## 글 관리 연결하기
+
+브라우저에서 글을 쓰고 발행하려면 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)합니다. 연결하지 않으면 글은 `_posts` 폴더에 파일로 씁니다.
+
 ## 골라 쓰는 기능
 
 댓글, 조회수, 광고는 꺼져 있습니다. `src/config/site.ts`의 `features`에 값을 적은 것만 켜집니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다.

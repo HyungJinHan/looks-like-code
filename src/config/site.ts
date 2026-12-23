@@ -41,6 +41,7 @@ export const names: Record<string, Partial<Record<Language, string>>> = {
   글쓰기: { en: "Writing", ja: "書き方" },
   예시: { en: "Examples", ja: "例" },
   템플릿: { en: "template", ja: "テンプレート" },
+  "글 관리": { en: "post manager", ja: "記事の管理" },
   업데이트: { en: "updates", ja: "アップデート" },
   마크다운: { en: "markdown", ja: "マークダウン" },
   문법: { en: "syntax", ja: "文法" },

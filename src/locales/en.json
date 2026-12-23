@@ -804,5 +804,6 @@
   "첫 글 쓰기": "Write your first post",
   "예시 글 {{count}}개_one": "{{count}} sample post",
   "예시 글 {{count}}개_other": "{{count}} sample posts",
-  "템플릿의 예시 글": "The template's sample content"
+  "템플릿의 예시 글": "The template's sample content",
+  "자세한 안내 보기": "View the full guide"
 }
