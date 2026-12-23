@@ -19,16 +19,21 @@ export const KINDS = {
 export type Kind = keyof typeof KINDS;
 export type Contact = { kind: Kind; title: string; body: string; version: string };
 
-/** 문의 서버가 없으면 GitHub 의 새 이슈 화면으로 보낸다 */
+/** 문의 서버가 없으면 자기 GitHub 계정으로만 올릴 수 있다 */
 export const hasServer = template.contactServer !== "" && template.turnstileKey !== "";
 
-/** 길이 제한. contact-worker 의 LIMIT 과 같다. 새 이슈 화면으로 보낼 때는 주소에 담기는 만큼만 받는다 */
-export const LIMIT = { title: 100, body: hasServer ? 5000 : 600 };
+/** 길이 제한. contact-worker 의 LIMIT 과 같다 */
+export const LIMIT = { title: 100, body: 5000 };
 
+/** GitHub 는 긴 주소를 열지 못한다. 로그인하지 않았으면 로그인 화면을 거치면서 주소가 더 길어진다 */
+const MAX_URL = 4800;
+
+/** 적은 내용이 채워진 GitHub 의 새 이슈 화면. 내용이 길어 담지 못하면 null */
 export function newIssueUrl({ kind, title, body, version }: Contact) {
   const { name, label } = KINDS[kind];
   const query = new URLSearchParams({ title: `[${name}] ${title}`, body: `${body}\n\n---\n버전 ${version}`, labels: label });
-  return `https://github.com/${template.repo}/issues/new?${query}`;
+  const url = `https://github.com/${template.repo}/issues/new?${query}`;
+  return url.length <= MAX_URL ? url : null;
 }
 
 export type SendError = "not_human" | "failed";

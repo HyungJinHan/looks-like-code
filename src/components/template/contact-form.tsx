@@ -2,7 +2,7 @@
 
 import { RadioGroup } from "radix-ui";
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import { Icon } from "@/components/icons";
+import { GitHubIcon, Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
 import { template } from "@/config/template";
 import { useCopied } from "@/hooks/use-copied";
@@ -16,10 +16,11 @@ const FIELD =
 /** 문의 서버는 설명 사이트에서 온 것만 받으므로 로컬에서는 올리지 않는다 */
 const isLocal = process.env.NODE_ENV === "development";
 
-type Problem = SendError | "local";
+type Problem = SendError | "local" | "too_long";
 
 const ERRORS: Record<Problem, string> = {
   local: "로컬에서는 올리지 않습니다. 배포한 사이트에서 올릴 수 있습니다.",
+  too_long: "내용이 길어 GitHub로 넘길 수 없습니다. 조금 줄이고 나머지는 GitHub에서 이어서 적어 주세요.",
   not_human: "사람이 보낸 것인지 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.",
   failed: "올리지 못했습니다. 적은 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.",
 };
@@ -57,14 +58,17 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
   const options = versionInUrl && !versions.includes(versionInUrl) ? [versionInUrl, ...versions] : versions;
   const isReady = title.trim() !== "" && body.trim() !== "";
 
+  const contact = { kind, title: title.trim(), body: body.trim(), version };
+
+  const openGitHub = () => {
+    const url = newIssueUrl(contact);
+    if (url) open(url, "_blank", "noopener");
+    setStatus(url ? "idle" : "too_long");
+  };
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!isReady || status === "sending") return;
-    const contact = { kind, title: title.trim(), body: body.trim(), version };
-    if (!hasServer) {
-      open(newIssueUrl(contact), "_blank", "noopener");
-      return;
-    }
+    if (!hasServer) return openGitHub();
     if (isLocal) return setStatus("local");
     setStatus("sending");
     const token = await getToken();
@@ -78,7 +82,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
     <form onSubmit={submit}>
       <h1 className="mb-1.5 text-[26px] leading-[1.3] font-medium text-heading lg:text-[28px]">문의하기</h1>
       <p className="mb-6 text-[15px] text-text-dim">
-        잘 안 되는 것, 있으면 좋겠는 것, 궁금한 것을 적어 주세요. {hasServer ? "GitHub 계정이 없어도 됩니다." : "GitHub에서 이어서 올립니다."}
+        잘 안 되는 것, 있으면 좋겠는 것, 궁금한 것을 적어 주세요. {hasServer && "GitHub 계정이 없어도 됩니다."}
       </p>
       <div className="space-y-5">
         <div>
@@ -147,10 +151,25 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
           {ERRORS[status as Problem]}
         </p>
       )}
-      <button type="submit" disabled={!isReady || status === "sending"} className={cn(buttonStyle(), "w-full lg:h-9 lg:w-auto lg:px-[22px]")}>
-        {status === "sending" && <Icon name="sync" size={15} className="animate-spin" />}
-        {status === "sending" ? "올리는 중" : hasServer ? "문의 올리기" : "GitHub에서 이어서 쓰기"}
-      </button>
+      <div className="flex gap-2 max-lg:flex-col">
+        {hasServer && (
+          <button type="submit" disabled={!isReady || status === "sending"} className={cn(buttonStyle(), "lg:h-9 lg:px-[22px]")}>
+            {status === "sending" && <Icon name="sync" size={15} className="animate-spin" />}
+            {status === "sending" ? "올리는 중" : "문의 올리기"}
+          </button>
+        )}
+        <button
+          type={hasServer ? "button" : "submit"}
+          onClick={hasServer ? openGitHub : undefined}
+          disabled={!isReady || status === "sending"}
+          className={cn(buttonStyle(hasServer ? "outline" : "primary"), "lg:h-9")}
+        >
+          <GitHubIcon size={16} />내 GitHub 계정으로 올리기
+        </button>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-text-dim lg:text-[13px]">
+        내 계정으로 올리면 답글이 달릴 때 GitHub가 알려 줍니다. 적은 내용이 채워진 GitHub 화면이 열립니다.
+      </p>
     </form>
   );
 }

@@ -66,9 +66,10 @@ test("최근 문의에는 PR 과 종류를 모르는 이슈를 빼고 세 개만
   expect(recent[0]).toEqual({ number: 3, title: "제목 3", kind: "버그", isClosed: true, comments: 0 });
 });
 
-test("서버가 없으면 채워진 새 이슈 화면으로 보낸다", () => {
-  const url = new URL(newIssueUrl({ kind: "feature", title: "카드 & 목록", body: "가".repeat(600), version: "1.0.0" }));
+test("내 계정으로 올릴 때는 적은 내용을 GitHub 화면에 채운다", () => {
+  const contact = { kind: "feature", title: "카드 & 목록", version: "1.0.0" } as const;
+  const url = new URL(newIssueUrl({ ...contact, body: "가".repeat(400) })!);
   expect(url.searchParams.get("title")).toBe("[기능 요청] 카드 & 목록");
   expect(url.searchParams.get("labels")).toBe("enhancement");
-  expect(url.href.length).toBeLessThan(8000);
+  expect(newIssueUrl({ ...contact, body: "가".repeat(1000) })).toBeNull();
 });
