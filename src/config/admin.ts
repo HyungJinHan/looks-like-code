@@ -1,3 +1,4 @@
+import { deployment } from "./deployment";
 import { template } from "./template";
 
 /**
@@ -7,8 +8,8 @@ import { template } from "./template";
 export const admin = {
   loginServer: "" as string,
   clientId: "" as string,
-  /** 글을 올릴 저장소. "계정/저장소" */
-  repo: "HyungJinHan/looks-like-code",
+  /** 글을 올릴 저장소. "계정/저장소". 이 블로그의 저장소를 저절로 읽는다 */
+  repo: deployment.repo,
   branch: "main",
   /** main 이 바뀌면 블로그를 새로 만들어 올리는 작업 */
   deployWorkflow: "pages-deploy.yml",

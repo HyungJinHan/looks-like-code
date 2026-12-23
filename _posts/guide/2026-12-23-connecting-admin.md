@@ -80,12 +80,11 @@ https://이름.내계정.workers.dev/callback
 
 ## 3. 설정 파일에 적기
 
-`src/config/admin.ts`의 세 줄을 고칩니다. 모두 공개해도 되는 값입니다.
+`src/config/admin.ts`의 두 줄을 고칩니다. 모두 공개해도 되는 값입니다.
 
 ```ts
 loginServer: "https://이름.내계정.workers.dev",
 clientId: "적어 둔 Client ID",
-repo: "내아이디/내아이디.github.io",
 ```
 {: file="src/config/admin.ts" }
 
@@ -99,7 +98,7 @@ repo: "내아이디/내아이디.github.io",
 | 로그인하면 다시 로그인 화면으로 돌아옴 | `CLIENT_ID`와 `GITHUB_CLIENT_SECRET` |
 | 이 계정으로는 들어갈 수 없습니다 | `OWNER_ID`가 로그인한 계정의 번호인지 |
 | **블로그 주인인지 확인**에서 실패 | `BLOG`가 지금 연 블로그 주소와 같은지, 서버의 `ready`가 `true`인지 |
-| **글 목록 불러오기**에서 실패 | `admin.ts`의 `repo`, 앱을 그 저장소에 설치했는지 |
+| **글 목록 불러오기**에서 실패 | GitHub 앱을 블로그 저장소에 설치했는지 |
 | GitHub가 저장을 거절했습니다 | 앱의 Contents 권한, `main`에 바로 커밋하지 못하게 막아 두었는지 |
 
 앱의 권한을 나중에 바꾸면 GitHub가 한 번 더 승인하라고 합니다. **Install App → 톱니바퀴**에서 승인해야 바뀐 권한이 적용됩니다.

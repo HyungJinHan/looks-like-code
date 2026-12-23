@@ -14,7 +14,7 @@
 ## 시작하기
 
 1. **Use this template**으로 새 저장소를 만듭니다. 도메인을 따로 쓰지 않으면 이름을 `내아이디.github.io`로 짓습니다.
-2. `src/config/site.ts`에서 주소를, `src/config/blog.json`에서 제목과 소개를 바꿉니다.
+2. `src/config/blog.json`에서 제목과 소개를 바꿉니다.
 3. **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다.
 4. `main`에 커밋하면 블로그가 만들어집니다.
 
@@ -31,7 +31,7 @@ http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 
 | 위치 | 내용 |
 | :-- | :-- |
-| `src/config/site.ts` | 주소, 글의 라이선스, 카테고리와 태그의 번역 |
+| `src/config/site.ts` | 글의 라이선스, 카테고리와 태그의 번역 |
 | `src/config/blog.json` | 제목, 소개, 공유 그림, 파비콘, 화면의 언어, 댓글·조회수·광고. 글 관리의 **블로그 설정**에서도 바꿉니다 |
 | `src/locales/` | 메뉴와 버튼의 영어·일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
 | `src/config/profile.json` · `about.md` | 이름, 링크, 정보 화면의 글 |

@@ -1,6 +1,6 @@
 ---
 title: "내 블로그로 바꾸기"
-description: "저장소를 만들고, 제목과 주소를 바꾸고, GitHub Pages에 올리기까지"
+description: "저장소를 만들고, 제목을 바꾸고, GitHub Pages에 올리기까지"
 date: 2026-12-23 12:00:00 +0900
 categories: [사용법, 시작하기]
 tags: [github-pages, 설정]
@@ -16,14 +16,7 @@ GitHub에서 **Use this template**을 눌러 새 저장소를 만듭니다. 도�
 > `내아이디.github.io/blog`처럼 주소 뒤에 폴더가 붙는 곳에서는 화면이 깨집니다.
 {: .prompt-warning }
 
-## 제목과 주소 바꾸기
-
-주소는 `src/config/site.ts`에서 바꿉니다.
-
-```ts
-url: "https://내아이디.github.io",
-```
-{: file="src/config/site.ts" }
+## 제목과 소개 바꾸기
 
 제목과 소개는 `src/config/blog.json`에 있습니다. 화면, 검색 결과, RSS, 터미널에 모두 반영됩니다. 글 관리를 연결한 뒤에는 **블로그 설정**에서 바꿔도 됩니다.
 
@@ -69,7 +62,7 @@ url: "https://내아이디.github.io",
 
 ## 올리기
 
-저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다. 그다음 `main`에 커밋하면 검사와 빌드를 거쳐 블로그가 바뀝니다.
+저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다. 그다음 `main`에 커밋하면 검사와 빌드를 거쳐 블로그가 바뀝니다. 블로그 주소는 이 Pages 설정에서 읽으므로 따로 적지 않습니다.
 
 ## 글 관리 연결하기
 

@@ -26,7 +26,7 @@ Then follow these steps.
 
 1. In your repository, go to **Settings → Pages → Custom domain**, enter the domain and press **Save**. The check can take up to a day.
 2. Turn on **Enforce HTTPS**.
-3. Change `url` in `src/config/site.ts` to the new address and commit.
+3. Press **Actions → Build and Deploy → Run workflow** to deploy again. The blog picks up the new address.
 4. If you use the post manager, change `BLOG` in Cloudflare to the new address too.
 
 > These values can change, so check the [GitHub guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) as well.
