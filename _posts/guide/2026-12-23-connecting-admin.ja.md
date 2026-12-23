@@ -77,15 +77,17 @@ https://名前.アカウント.workers.dev/callback
 
 ## 3. 設定ファイルに書く
 
-`src/config/admin.ts` の 2 行を直します。すべて公開しても問題のない値です。
+`src/config/login.json` の空の引用符の中に 2 つの値を入れます。どちらも公開して問題のない値です。
 
-```ts
-loginServer: "https://名前.アカウント.workers.dev",
-clientId: "メモした Client ID",
+```json
+{
+  "loginServer": "https://名前.アカウント.workers.dev",
+  "clientId": "メモした Client ID"
+}
 ```
-{: file="src/config/admin.ts" }
+{: file="src/config/login.json" }
 
-`loginServer` の最後にも `/` を付けません。`main` にコミットしてデプロイが終わったら、ブログのアドレスの後ろに `/admin/` を付けて開きます。**GitHub でログイン**を押して記事の一覧が表示されたら完了です。
+`main` にコミットしてデプロイが終わったら、ブログのアドレスの後ろに `/admin/` を付けて開きます。**GitHub でログイン**を押して記事の一覧が表示されたら完了です。
 
 ## うまくいかないとき
 
@@ -104,4 +106,4 @@ clientId: "メモした Client ID",
 
 - **ブログのアドレスを変えたとき**: Cloudflare の `BLOG` も新しいアドレスに変えます。
 - **新しいバージョンに更新するとき**: デプロイの設定ファイルが変わるバージョンでだけ、アプリに **Workflows** 権限も必要です。そのときは記事の管理がお知らせします。
-- **使うのをやめるとき**: `admin.ts` の `loginServer` と `clientId` を空にして、GitHub アプリと Cloudflare のサーバーを削除します。ブログと記事はそのままです。
+- **使うのをやめるとき**: `login.json` の `loginServer` と `clientId` を空にして、GitHub アプリと Cloudflare のサーバーを削除します。ブログと記事はそのままです。

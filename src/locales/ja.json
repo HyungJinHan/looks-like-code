@@ -453,7 +453,7 @@
   "로그인 서버 올리기": "ログインサーバーを上げる",
   "<code>login-worker</code> 폴더를 Cloudflare에 올리고 GitHub 앱의 비밀 값을 넣습니다.": "<code>login-worker</code> フォルダーを Cloudflare に上げ、GitHub App のシークレットを入れます。",
   "설정 파일에 적기": "設定ファイルに書く",
-  "<code>src/config/admin.ts</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.": "<code>src/config/admin.ts</code> に GitHub App とログインサーバーのアドレスを書いて、もう一度デプロイします。",
+  "<code>src/config/login.json</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.": "<code>src/config/login.json</code> に GitHub App とログインサーバーのアドレスを書いて、もう一度デプロイします。",
   "글 관리를 아직 연결하지 않았습니다": "記事の管理はまだ連携されていません",
   "체험으로 돌아가기": "体験に戻る",
   "연결하기 전에 먼저 써 보고 싶으면 내 컴퓨터에서 <code>npm run dev</code>를 실행하고 이 화면을 여세요.": "連携する前に試したいときは、自分のパソコンで <code>npm run dev</code> を実行してこの画面を開いてください。",

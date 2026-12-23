@@ -77,15 +77,17 @@ To find your GitHub user number, open `https://api.github.com/users/your-id` and
 
 ## 3. Fill in the settings file
 
-Edit two lines in `src/config/admin.ts`. All of these values are safe to make public.
+Put two values inside the empty quotes in `src/config/login.json`. Both are safe to make public.
 
-```ts
-loginServer: "https://name.your-account.workers.dev",
-clientId: "the Client ID you wrote down",
+```json
+{
+  "loginServer": "https://name.your-account.workers.dev",
+  "clientId": "the Client ID you wrote down"
+}
 ```
-{: file="src/config/admin.ts" }
+{: file="src/config/login.json" }
 
-Do not put a `/` at the end of `loginServer` either. Commit to `main` and wait for the blog to be deployed. Then open your blog's address with `/admin/` at the end. Press **Sign in with GitHub**. If you see your list of posts, you are done.
+Commit to `main` and wait for the blog to be deployed. Then open your blog's address with `/admin/` at the end. Press **Sign in with GitHub**. If you see your list of posts, you are done.
 
 ## If something goes wrong
 
@@ -104,4 +106,4 @@ If you change the app's permissions later, GitHub asks you to approve them again
 
 - **You changed the blog's address**: Change `BLOG` in Cloudflare to the new address too.
 - **You update to a new version**: The app needs the **Workflows** permission as well, but only for versions that change the deployment files. The post manager tells you when it does.
-- **You want to stop using it**: Empty `loginServer` and `clientId` in `admin.ts`, then delete the GitHub App and the Cloudflare server. The blog and your posts stay as they are.
+- **You want to stop using it**: Empty `loginServer` and `clientId` in `login.json`, then delete the GitHub App and the Cloudflare server. The blog and your posts stay as they are.

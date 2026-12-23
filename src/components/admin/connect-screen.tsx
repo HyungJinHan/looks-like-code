@@ -22,7 +22,7 @@ const STEPS = [
   },
   {
     name: "설정 파일에 적기",
-    detail: "<code>src/config/admin.ts</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.",
+    detail: "<code>src/config/login.json</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.",
   },
 ];
 

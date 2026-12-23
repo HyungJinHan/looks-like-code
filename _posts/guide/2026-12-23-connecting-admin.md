@@ -80,15 +80,17 @@ https://이름.내계정.workers.dev/callback
 
 ## 3. 설정 파일에 적기
 
-`src/config/admin.ts`의 두 줄을 고칩니다. 모두 공개해도 되는 값입니다.
+`src/config/login.json`의 빈 따옴표 안에 두 값을 넣습니다. 모두 공개해도 되는 값입니다.
 
-```ts
-loginServer: "https://이름.내계정.workers.dev",
-clientId: "적어 둔 Client ID",
+```json
+{
+  "loginServer": "https://이름.내계정.workers.dev",
+  "clientId": "적어 둔 Client ID"
+}
 ```
-{: file="src/config/admin.ts" }
+{: file="src/config/login.json" }
 
-`loginServer`의 끝에도 `/`를 붙이지 않습니다. `main`에 커밋하고 배포가 끝나면 블로그 주소 뒤에 `/admin/`을 붙여 엽니다. **GitHub로 로그인**을 눌러 글 목록이 나오면 다 됐습니다.
+`main`에 커밋하고 배포가 끝나면 블로그 주소 뒤에 `/admin/`을 붙여 엽니다. **GitHub로 로그인**을 눌러 글 목록이 나오면 다 됐습니다.
 
 ## 잘 안 될 때
 
@@ -107,4 +109,4 @@ clientId: "적어 둔 Client ID",
 
 - **블로그 주소를 바꿨을 때**: Cloudflare의 `BLOG`도 새 주소로 바꿉니다.
 - **새 버전으로 업데이트할 때**: 배포 설정 파일이 바뀌는 버전에서만 앱에 **Workflows** 권한이 더 필요합니다. 그때 글 관리가 알려 줍니다.
-- **그만 쓰고 싶을 때**: `admin.ts`의 `loginServer`와 `clientId`를 비우고, GitHub 앱과 Cloudflare 서버를 지웁니다. 블로그와 글은 그대로입니다.
+- **그만 쓰고 싶을 때**: `login.json`의 `loginServer`와 `clientId`를 비우고, GitHub 앱과 Cloudflare 서버를 지웁니다. 블로그와 글은 그대로입니다.
