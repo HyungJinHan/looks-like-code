@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
 import { FileDrop } from "../file-drop";
@@ -13,6 +14,7 @@ const NOTES: { icon: IconName; text: string }[] = [
 ];
 
 export function UploadPane({ multiple, onFiles }: { multiple: boolean; onFiles: (files: File[]) => void }) {
+  const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const receive = (files: File[]) => onFiles(multiple ? files : files.slice(0, 1));
 
@@ -36,11 +38,11 @@ export function UploadPane({ multiple, onFiles }: { multiple: boolean; onFiles: 
             className="flex h-[250px] flex-col items-center justify-center gap-3.5 rounded-lg border border-dashed border-field-line text-text-dim transition-colors data-over:border-accent data-over:bg-accent/12 lg:h-[220px]"
           >
             <Icon name="image" size={34} />
-            <span className="hidden text-[15px] text-text lg:block">사진을 끌어다 놓거나 붙여넣으세요</span>
+            <span className="hidden text-[15px] text-text lg:block">{t("사진을 끌어다 놓거나 붙여넣으세요")}</span>
             <button type="button" onClick={() => input.current?.click()} className={buttonStyle()}>
               <Icon name="upload" size={15} />
-              <span className="lg:hidden">사진 고르기</span>
-              <span className="hidden lg:inline">파일 고르기</span>
+              <span className="lg:hidden">{t("사진 고르기")}</span>
+              <span className="hidden lg:inline">{t("파일 고르기")}</span>
             </button>
           </div>
         )}
@@ -60,7 +62,7 @@ export function UploadPane({ multiple, onFiles }: { multiple: boolean; onFiles: 
         {NOTES.map(({ icon, text }) => (
           <li key={icon} className="flex gap-2.5">
             <Icon name={icon} size={15} className="mt-0.5 shrink-0" />
-            {text}
+            {t(text)}
           </li>
         ))}
       </ul>

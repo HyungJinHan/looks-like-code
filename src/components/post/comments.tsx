@@ -2,6 +2,7 @@
 
 import Giscus from "@giscus/react";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { absoluteUrl, type features } from "@/config/site";
 import { useRootData } from "@/hooks/use-root-data";
 
@@ -11,6 +12,7 @@ const GISCUS_ORIGIN = "https://giscus.app";
 type CommentsProps = { settings: NonNullable<typeof features.comments>; onCount: (count: number) => void };
 
 export function Comments({ settings, onCount }: CommentsProps) {
+  const { i18n } = useTranslation();
   const theme = useRootData("theme", "dark");
   const color = useRootData("color", "one");
 
@@ -32,7 +34,7 @@ export function Comments({ settings, onCount }: CommentsProps) {
       reactionsEnabled="1"
       emitMetadata="1"
       inputPosition="bottom"
-      lang="ko"
+      lang={i18n.language}
       theme={absoluteUrl(`/comments/${color}-${theme}.css`)}
     />
   );

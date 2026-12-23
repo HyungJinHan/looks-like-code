@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { usePlan } from "@/hooks/use-plan";
 import type { usePublish } from "@/hooks/use-publish";
@@ -37,6 +38,7 @@ type ChangesScreenProps = {
 
 /** 한 번에 고른 것 하나를 발행한다. 쓰다 만 다른 글이 함께 올라가지 않는다 */
 export function ChangesScreen({ id, changes, posts, token, account, editPath, publisher, refresh, onExpire }: ChangesScreenProps) {
+  const { t } = useTranslation();
   const change = changes.find((item) => item.id === id) ?? changes[0];
   const { checked, failure, retry } = usePlan({ change, posts, token, refresh, onExpire });
   const { publishing, isSaving, publish } = publisher;
@@ -58,17 +60,17 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
       status={
         <>
           <AccountStatus login={account.login} />
-          <span className="ml-auto">글 {posts.length}개</span>
+          <span className="ml-auto">{t("글 {{count}}개", { count: posts.length })}</span>
         </>
       }
     >
       <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
-        <h1 className="flex h-12 items-center justify-center font-medium text-text-strong">변경 사항</h1>
+        <h1 className="flex h-12 items-center justify-center font-medium text-text-strong">{t("변경 사항")}</h1>
         <DemoBar />
       </div>
       <main className="px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex lg:p-0">
         <div className="lg:thin-scroll lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell">
-          <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">변경 사항</div>
+          <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("변경 사항")}</div>
           {change && (
             <PublishForm
               key={`${change.id} ${change.kind}`}
@@ -96,24 +98,24 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
             </div>
           )}
           {change && !checked && !failure && <div aria-hidden="true" className="progress" />}
-          <section aria-label="달라진 부분" className="thin-scroll flex min-h-0 flex-1 flex-col py-3.5 lg:overflow-y-auto">
+          <section aria-label={t("달라진 부분")} className="thin-scroll flex min-h-0 flex-1 flex-col py-3.5 lg:overflow-y-auto">
             {!change ? (
-              <p className="m-auto py-12 text-[15px] text-text-dim">바뀐 내용이 없습니다.</p>
+              <p className="m-auto py-12 text-[15px] text-text-dim">{t("바뀐 내용이 없습니다.")}</p>
             ) : failure ? (
-              <LoadFailed what={change.kind === "about" ? "정보를" : "글을"} message={failure} onRetry={retry} />
+              <LoadFailed title={change.kind === "about" ? t("정보를 불러오지 못했습니다") : t("글을 불러오지 못했습니다")} message={failure} onRetry={retry} />
             ) : (
               checked && (
                 <>
                   <h2 className="px-4 pb-3 text-[13px] text-text-dim lg:px-5">
-                    {change.kind === "new" ? "새로 올릴 내용" : "지금 블로그와 달라진 부분"}
+                    {change.kind === "new" ? t("새로 올릴 내용") : t("지금 블로그와 달라진 부분")}
                   </h2>
                   <Differences texts={checked.texts} />
                 </>
               )
             )}
           </section>
-          <section aria-label="발행 진행 상황" className="hidden h-[230px] shrink-0 overflow-y-auto border-t bg-shell px-5 py-3.5 lg:block">
-            <h2 className="mb-3.5 text-[13px] font-bold text-text-strong">발행 진행 상황</h2>
+          <section aria-label={t("발행 진행 상황")} className="hidden h-[230px] shrink-0 overflow-y-auto border-t bg-shell px-5 py-3.5 lg:block">
+            <h2 className="mb-3.5 text-[13px] font-bold text-text-strong">{t("발행 진행 상황")}</h2>
             <div className="max-w-[460px]">{steps}</div>
           </section>
         </div>

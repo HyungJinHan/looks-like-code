@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { FolderIcon, Icon, MarkdownIcon } from "@/components/icons";
 import { Collapse } from "@/components/ui/collapse";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,7 @@ export function CategoryGroup({ name, count, items }: CategoryGroupProps) {
 }
 
 function CategoryRow({ type, href, name, count, summary, date }: CategoryItem) {
+  const { t } = useTranslation();
   return (
     <Link
       href={href}
@@ -64,11 +66,11 @@ function CategoryRow({ type, href, name, count, summary, date }: CategoryItem) {
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="min-w-0 flex-1 truncate font-bold text-text-strong lg:text-[15px]">{name}</span>
-          {count !== undefined && <span className="shrink-0 text-xs text-text-dim">글 {count}</span>}
+          {count !== undefined && <span className="shrink-0 text-xs text-text-dim">{t("글 {{count}}", { count })}</span>}
         </span>
         {summary && <span className="mt-px block truncate text-[13px]">{summary}</span>}
         <span className="mt-px block text-xs text-text-dim">
-          {type === "folder" ? "최근 글" : "글 ·"} {date}
+          {type === "folder" ? t("최근 글 {{date}}", { date }) : t("글 · {{date}}", { date })}
         </span>
       </span>
     </Link>

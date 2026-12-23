@@ -1,3 +1,5 @@
+import { t } from "@/lib/i18n";
+
 /** 올릴 수 있게 다듬은 사진 */
 export type PreparedPhoto = { blob: Blob; extension: string; width: number; height: number; detail: string };
 
@@ -41,23 +43,23 @@ export function isAnimated(type: string, bytes: Uint8Array<ArrayBuffer>) {
 async function redraw(image: ImageBitmap, type: string, width: number, height: number) {
   const canvas = Object.assign(document.createElement("canvas"), { width, height });
   const pen = canvas.getContext("2d");
-  if (!pen) throw new PhotoError("이 브라우저에서 사진을 줄일 수 없습니다.");
+  if (!pen) throw new PhotoError(t("이 브라우저에서 사진을 줄일 수 없습니다."));
   pen.imageSmoothingQuality = "high";
   pen.drawImage(image, 0, 0, width, height);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.88));
-  if (!blob) throw new PhotoError("사진이 너무 커서 줄이지 못했습니다.");
+  if (!blob) throw new PhotoError(t("사진이 너무 커서 줄이지 못했습니다."));
   return blob;
 }
 
 /** 큰 사진은 줄이고, 저장소가 공개라 촬영 위치 같은 정보는 지운다. 움직이는 GIF 는 그대로 둔다 */
 export async function preparePhoto(file: File, maxWidth = MAX_WIDTH): Promise<PreparedPhoto> {
-  if (file.type.startsWith("video/")) throw new PhotoError("동영상은 올릴 수 없습니다. 유튜브에 올린 뒤 «유튜브» 탭에서 넣어 주세요.");
-  if (!EXTENSIONS[file.type]) throw new PhotoError("PNG · JPG · WebP · GIF 사진만 올릴 수 있습니다.");
-  if (file.size > MAX_SIZE) throw new PhotoError(`${formatSize(file.size)}입니다. 10MB까지 올릴 수 있습니다.`);
+  if (file.type.startsWith("video/")) throw new PhotoError(t("동영상은 올릴 수 없습니다. 유튜브에 올린 뒤 «유튜브» 탭에서 넣어 주세요."));
+  if (!EXTENSIONS[file.type]) throw new PhotoError(t("PNG · JPG · WebP · GIF 사진만 올릴 수 있습니다."));
+  if (file.size > MAX_SIZE) throw new PhotoError(t("{{size}}입니다. 10MB까지 올릴 수 있습니다.", { size: formatSize(file.size) }));
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (isAnimated(file.type, bytes)) throw new PhotoError("움직이는 사진은 GIF만 올릴 수 있습니다.");
+  if (isAnimated(file.type, bytes)) throw new PhotoError(t("움직이는 사진은 GIF만 올릴 수 있습니다."));
   const image = await createImageBitmap(file).catch(() => {
-    throw new PhotoError("사진을 열 수 없습니다. 파일이 깨졌는지 확인해 주세요.");
+    throw new PhotoError(t("사진을 열 수 없습니다. 파일이 깨졌는지 확인해 주세요."));
   });
   try {
     const scale = file.type === "image/gif" ? 1 : Math.min(1, maxWidth / image.width);

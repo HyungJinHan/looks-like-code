@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Avatar } from "@/components/ui/avatar";
 import { Menu } from "@/components/ui/menu";
@@ -17,8 +18,9 @@ const LINKS = [
 type ProfileMenuProps = { side: "right" | "bottom"; className: string; imageClass: string };
 
 export function ProfileMenu({ side, className, imageClass }: ProfileMenuProps) {
+  const { t } = useTranslation();
   return (
-    <Menu label="프로필과 사이트 링크" tip="프로필과 링크" side={side} className={className} icon={<Avatar className={cn("ring-1 ring-field-line dark:ring-0", imageClass)} />}>
+    <Menu label={t("프로필과 사이트 링크")} tip={t("프로필과 링크")} side={side} className={className} icon={<Avatar className={cn("ring-1 ring-field-line dark:ring-0", imageClass)} />}>
       <MenuProfile name={site.author} detail={site.title} />
       {LINKS.map(({ icon, name, detail, href }) => (
         <a

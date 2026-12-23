@@ -1,4 +1,3 @@
-import { site } from "./site";
 import { template } from "./template";
 
 /**
@@ -6,7 +5,6 @@ import { template } from "./template";
  * loginServer 와 clientId 를 비워 두면 글 관리를 쓰지 않는다. 그 화면에는 로그인 대신 연결하는 방법이 나온다.
  */
 export const admin = {
-  title: `${site.title} 글 관리`,
   loginServer: "" as string,
   clientId: "" as string,
   /** 글을 올릴 저장소. "계정/저장소" */

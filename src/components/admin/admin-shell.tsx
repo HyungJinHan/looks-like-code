@@ -1,14 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@/components/icons";
 import { ExplorerToggle } from "@/components/editor/explorer-toggle";
 import { CURRENT, SIDE_ITEM } from "@/components/editor/nav-style";
 import { WindowButtons } from "@/components/editor/window-buttons";
 import { Tip, TipArea } from "@/components/ui/tip";
 import { admin } from "@/config/admin";
+import { site } from "@/config/site";
 import { isDemo } from "@/lib/admin/demo";
 import { ABOUT_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { AccountMenu, type Account } from "./account-menu";
 import { DemoBadge } from "./demo-badge";
@@ -30,33 +33,34 @@ type AdminShellProps = {
   children: ReactNode;
 };
 
-export const changesLabel = (count: number) => (count ? `변경 사항 ${count}개` : "변경 사항");
+export const changesLabel = (count: number) => (count ? t("변경 사항 {{count}}개", { count }) : t("변경 사항"));
 
 /** 글 관리 화면의 PC 뼈대. 메뉴는 화면을 만들 때마다 하나씩 늘린다 */
 export function AdminShell({ account, screen, changeCount = 0, editPath, status, isLoading, children }: AdminShellProps) {
+  const { t } = useTranslation();
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-30 hidden h-title items-center justify-center border-b bg-shell text-[13px] text-text-dim lg:flex">
         <WindowButtons />
-        {admin.title}
+        {t("{{title}} 글 관리", { title: site.title })}
         <span className="ml-2.5">
           <DemoBadge />
         </span>
         <a {...BLOG} className="absolute right-[146px] flex h-[26px] items-center gap-1.5 rounded px-2.5 text-text transition-colors hover:bg-hover mac:right-2.5">
           <Icon name="external" size={14} />
-          블로그 보기
+          {t("블로그 보기")}
         </a>
       </header>
       <TipArea>
         <div className="fixed top-title bottom-status left-0 z-20 hidden w-12 flex-col justify-between border-r bg-shell lg:flex">
-          <nav aria-label="메뉴">
-            <SideLink icon="list" label="글 목록" href={LIST_PATH} isCurrent={screen === "list"} />
+          <nav aria-label={t("메뉴")}>
+            <SideLink icon="list" label={t("글 목록")} href={LIST_PATH} isCurrent={screen === "list"} />
             {screen === "edit" ? (
               <ExplorerToggle className={CURRENT} />
             ) : (
-              editPath && <SideLink icon="files" label="글 쓰기" href={editPath} />
+              editPath && <SideLink icon="files" label={t("글 쓰기")} href={editPath} />
             )}
-            <SideLink icon="branch" label="변경 사항" description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes"}>
+            <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes"}>
               {changeCount > 0 && (
                 <span
                   aria-hidden="true"
@@ -66,7 +70,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
                 </span>
               )}
             </SideLink>
-            <SideLink icon="info" label="정보" href={ABOUT_PATH} isCurrent={screen === "about"} />
+            <SideLink icon="info" label={t("정보")} href={ABOUT_PATH} isCurrent={screen === "about"} />
           </nav>
           <div className="pb-1.5">
             <AccountMenu {...account} side="right" className={SIDE_ITEM} imageClass="size-[18px]" />
@@ -87,7 +91,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
         {isLoading && (
           <span className="flex items-center gap-1.5">
             <Icon name="sync" size={12} className="animate-spin" />
-            {isDemo ? "글을" : "GitHub에서"} 불러오는 중
+            {isDemo ? t("글을 불러오는 중") : t("GitHub에서 불러오는 중")}
           </span>
         )}
       </footer>

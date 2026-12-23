@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { useIsMac } from "@/hooks/use-is-mac";
 import type { useTextHistory } from "@/hooks/use-text-history";
@@ -57,6 +58,7 @@ type Slash = { from: number; query: string; line: number };
 
 /** 글자색은 아래에 깔린 줄들이 보이고, 그 위에 투명한 입력칸을 똑같은 크기로 겹친다 */
 export function TextEditor({ field, value, syntax, history, onCaret, onFiles, onSkills }: TextEditorProps) {
+  const { t } = useTranslation();
   const [slash, setSlash] = useState<Slash | null>(null);
   const [active, setActive] = useState(0);
   /** Esc 로 닫은 자리에서는 다시 열지 않는다 */
@@ -152,10 +154,10 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
               </div>
               <textarea
                 ref={field}
-                aria-label="본문"
+                aria-label={t("본문")}
                 aria-controls={canChoose ? "slash-menu" : undefined}
                 aria-activedescendant={canChoose ? `slash-${active}` : undefined}
-                placeholder="내용을 쓰거나 / 를 눌러 문법을 넣으세요"
+                placeholder={t("내용을 쓰거나 / 를 눌러 문법을 넣으세요")}
                 spellCheck={false}
                 autoCapitalize="off"
                 autoCorrect="off"
@@ -201,13 +203,16 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
   );
 }
 
-const DropNotice = ({ count }: { count: number }) => (
-  <div className="pointer-events-none absolute inset-0 z-10 flex animate-fade-in flex-col items-center justify-center gap-2.5 rounded-lg border-2 border-dashed border-accent bg-[color-mix(in_srgb,var(--editor)_88%,var(--accent))] text-text-strong">
-    <Icon name="image" size={36} className="text-accent" />
-    <span className="font-medium">여기에 놓으면 커서 자리에 넣습니다</span>
-    <span className="text-[13px] text-text-dim">사진 {count}장</span>
-  </div>
-);
+const DropNotice = ({ count }: { count: number }) => {
+  const { t } = useTranslation();
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10 flex animate-fade-in flex-col items-center justify-center gap-2.5 rounded-lg border-2 border-dashed border-accent bg-[color-mix(in_srgb,var(--editor)_88%,var(--accent))] text-text-strong">
+      <Icon name="image" size={36} className="text-accent" />
+      <span className="font-medium">{t("여기에 놓으면 커서 자리에 넣습니다")}</span>
+      <span className="text-[13px] text-text-dim">{t("사진 {{count}}장", { count })}</span>
+    </div>
+  );
+};
 
 const Line = memo(function Line({ number, text, kind }: { number: number; text: string; kind: LineKind }) {
   return (

@@ -1,7 +1,9 @@
 "use client";
 
+import { localizeReleases } from "@/lib/template/versions";
 import { Dialog } from "radix-ui";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { ReleaseSections, ReleaseVersion } from "@/components/template/release-sections";
 import { buttonStyle } from "@/components/ui/button";
@@ -10,7 +12,7 @@ import { templateLinks } from "@/config/template";
 import { RECENT_COUNT, RELEASES, type Release } from "@/lib/releases";
 import { fetchReleases } from "@/lib/template/fetch";
 import type { Notice } from "@/lib/template/notice";
-import { releasesBetween, withParticle, type VersionInfo } from "@/lib/template/versions";
+import { releasesBetween, particleOf, type VersionInfo } from "@/lib/template/versions";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
 
 /** news 는 도움말 메뉴에서 열었을 때 */
@@ -21,17 +23,20 @@ type NewsDialogProps = { news: News; onMute: () => void; onClose: () => void };
 /** 아직 가져오지 않은 버전의 내용은 설명 사이트에서 받고, 쓰고 있는 버전까지는 이 블로그에 있는 것을 보인다 */
 function useReleases({ kind, from = "0.0.0", to }: News) {
   const isNewer = kind === "available";
-  const [state, setState] = useState<Release[] | "loading" | "failed">(isNewer ? "loading" : RELEASES);
+  const { t, i18n } = useTranslation();
+  const language = i18n.language;
+  const [state, setState] = useState<Release[] | "loading" | "failed">(isNewer ? "loading" : () => localizeReleases(RELEASES, t));
   useEffect(() => {
     if (!isNewer) return;
-    fetchReleases().then(setState, () => setState("failed"));
-  }, [isNewer]);
+    fetchReleases(language).then(setState, () => setState("failed"));
+  }, [isNewer, language]);
   if (typeof state === "string") return state;
   const releases = releasesBetween(state, from, to.version);
   return releases.length > 0 ? releases : "failed";
 }
 
 export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
+  const { t } = useTranslation();
   const isNewer = news.kind === "available";
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
@@ -47,8 +52,8 @@ export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
             className={`${BOTTOM_SHEET} flex max-h-[88dvh] flex-col lg:max-h-[min(700px,100%)] lg:w-[600px] lg:rounded-lg lg:border lg:shadow-[0_8px_28px_rgb(0_0_0/.4)] lg:data-[state=open]:animate-pop-in`}
           >
             <div className="flex h-14 shrink-0 items-center border-b pr-1.5 pl-[18px] lg:pr-3 lg:pl-6">
-              <Dialog.Title className="flex-1 text-lg font-bold text-text-strong">{isNewer ? "새 버전이 나왔습니다" : "새 소식"}</Dialog.Title>
-              <Dialog.Close aria-label="닫기" className="flex size-11 items-center justify-center text-text-dim transition-colors hover:text-text-strong lg:size-8">
+              <Dialog.Title className="flex-1 text-lg font-bold text-text-strong">{isNewer ? t("새 버전이 나왔습니다") : t("새 소식")}</Dialog.Title>
+              <Dialog.Close aria-label={t("닫기")} className="flex size-11 items-center justify-center text-text-dim transition-colors hover:text-text-strong lg:size-8">
                 <Icon name="close" size={18} />
               </Dialog.Close>
             </div>
@@ -60,15 +65,15 @@ export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
               {isNewer ? (
                 <>
                   <button type="button" onClick={onMute} className={buttonStyle("outline")}>
-                    이 버전은 알리지 않기
+                    {t("이 버전은 알리지 않기")}
                   </button>
                   <a href={templateLinks.updating} target="_blank" rel="noopener" className={buttonStyle()}>
                     <Icon name="external" size={15} />
-                    가져오는 방법
+                    {t("가져오는 방법")}
                   </a>
                 </>
               ) : (
-                <Dialog.Close className={buttonStyle()}>확인</Dialog.Close>
+                <Dialog.Close className={buttonStyle()}>{t("확인")}</Dialog.Close>
               )}
             </div>
           </Dialog.Content>
@@ -79,9 +84,10 @@ export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
 }
 
 function Lead({ news: { kind, from, to } }: { news: News }) {
-  if (kind === "news") return <p className="mb-4 text-[15px]">쓰고 있는 버전은 {to.version}입니다.</p>;
+  const { t } = useTranslation();
+  if (kind === "news") return <p className="mb-4 text-[15px]">{t("쓰고 있는 버전은 {{version}}입니다.", { version: to.version })}</p>;
   if (kind === "updated") {
-    return <p className="mb-4 text-[15px]">템플릿을 {withParticle(to.version, "로")} 바꿨습니다. 달라진 것을 알려 드립니다.</p>;
+    return <p className="mb-4 text-[15px]">{t("템플릿을 {{version}}{{particle}} 바꿨습니다. 달라진 것을 알려 드립니다.", { version: to.version, particle: particleOf(to.version, "로") })}</p>;
   }
   return (
     <>
@@ -91,17 +97,18 @@ function Lead({ news: { kind, from, to } }: { news: News }) {
         <span className="text-syntax-number">{to.version}</span>
       </p>
       <p className="mb-5 rounded-md bg-selected px-3.5 py-3 text-sm leading-[1.65]">
-        <b className="text-text-strong">블로그가 저절로 바뀌지는 않습니다.</b> 가져오는 방법을 보고 직접 옮겨야 합니다. 급하지 않으면 그대로 써도 됩니다.
+        <b className="text-text-strong">{t("블로그가 저절로 바뀌지는 않습니다.")}</b> {t("가져오는 방법을 보고 직접 옮겨야 합니다. 급하지 않으면 그대로 써도 됩니다.")}
       </p>
     </>
   );
 }
 
 function ReleaseList({ news }: { news: News }) {
+  const { t } = useTranslation();
   const releases = useReleases(news);
   if (releases === "loading") {
     return (
-      <div role="status" aria-label="불러오는 중" className="space-y-3">
+      <div role="status" aria-label={t("불러오는 중")} className="space-y-3">
         {[30, 50, 90, 80].map((width) => (
           <Bone key={width} className="h-4" width={width} />
         ))}
@@ -111,7 +118,7 @@ function ReleaseList({ news }: { news: News }) {
   const isFailed = releases === "failed";
   return (
     <>
-      {isFailed && <p className="text-[15px]">달라진 내용을 불러오지 못했습니다.</p>}
+      {isFailed && <p className="text-[15px]">{t("달라진 내용을 불러오지 못했습니다.")}</p>}
       {!isFailed &&
         releases.slice(0, RECENT_COUNT).map((release) => (
           <section key={release.version} className="mt-[22px] border-t pt-5 first-of-type:mt-0 first-of-type:border-t-0 first-of-type:pt-0">
@@ -122,7 +129,7 @@ function ReleaseList({ news }: { news: News }) {
         ))}
       {(isFailed || releases.length >= RECENT_COUNT) && (
         <a href={templateLinks.olderReleases} target="_blank" rel="noopener" className="mt-3 flex min-h-11 items-center gap-2 text-[15px] text-link hover:underline">
-          {isFailed ? "GitHub에서 보기" : "이전 버전은 GitHub에서 보기"}
+          {isFailed ? t("GitHub에서 보기") : t("이전 버전은 GitHub에서 보기")}
           <Icon name="external" size={15} />
         </a>
       )}

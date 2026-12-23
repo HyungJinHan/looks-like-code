@@ -11,6 +11,27 @@
 /* 눕힌 휴대폰처럼 높이가 낮은 화면 */
 @custom-variant short (@media (height < 480px));
 
+/* 고른 언어의 문구를 받는 동안 다른 언어가 먼저 보이지 않게 한다. 받지 못해도 1.5초 뒤에는 보인다 */
+[data-translating] body {
+  animation: wait-words 1.5s step-end;
+}
+
+@keyframes wait-words {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* 한자를 일본어 모양으로 보인다 */
+:lang(ja) {
+  --font-sans: "Pretendard Variable", Pretendard, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+
+/* 일본어는 띄어쓰지 않아 낱말 사이에서도 줄을 바꿔야 한다 */
+.break-keep:lang(ja) {
+  word-break: normal;
+}
+
 @theme {
   --spacing-title: 36px;
   --spacing-tabs: 36px;

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { isCurrent, navigation, templateMenu } from "@/config/navigation";
@@ -14,24 +15,25 @@ import { Timeline, type RecentUpdate } from "./timeline";
 
 /** 읽던 글이 목록 아래쪽에 있으면 열자마자 보이게 한다 */
 function showCurrentPost(box: HTMLDivElement | null) {
-  const current = box?.querySelector<HTMLElement>('nav[aria-label="글"] [aria-current]');
+  const current = box?.querySelector<HTMLElement>("[data-posts] [aria-current]");
   if (!box || !current) return;
   const bottom = current.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
   if (bottom > box.clientHeight) box.scrollTop = bottom - box.clientHeight / 2;
 }
 
 export function Drawer({ recent, version }: { recent: RecentUpdate[]; version: string }) {
+  const { t } = useTranslation();
   const { panel, setPanel, folders } = useShell();
   const pathname = useCurrentPath();
   const { open, toggle, closeAll } = useExplorer(folders);
   const close = () => setPanel(null);
   return (
-    <Sheet title="탐색기" open={panel === "drawer"} onOpenChange={(next) => setPanel(next ? "drawer" : null)}>
+    <Sheet title={t("탐색기")} open={panel === "drawer"} onOpenChange={(next) => setPanel(next ? "drawer" : null)}>
       <div ref={showCurrentPost} className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div aria-hidden="true" className="px-4 pt-3.5 pb-2 text-sm text-text-dim">
-          탐색기
+          {t("탐색기")}
         </div>
-        <nav aria-label="메뉴">
+        <nav aria-label={t("메뉴")}>
           {navigation.map(({ icon, label, href }) => {
             const current = isCurrent(href, pathname);
             return (
@@ -43,7 +45,7 @@ export function Drawer({ recent, version }: { recent: RecentUpdate[]; version: s
                 className={cn("flex h-11 items-center gap-2 px-4 text-[15px]", current ? "bg-selected text-text-strong" : "active:bg-selected")}
               >
                 <Icon name={icon} className="shrink-0 text-text-dim" />
-                {label}
+                {t(label)}
               </Link>
             );
           })}
@@ -52,20 +54,20 @@ export function Drawer({ recent, version }: { recent: RecentUpdate[]; version: s
           <span className="flex-1">posts</span>
           <button
             type="button"
-            aria-label="폴더 모두 접기"
+            aria-label={t("폴더 모두 접기")}
             onClick={closeAll}
             className="flex size-11 items-center justify-center text-text-dim active:text-text-strong"
           >
             <Icon name="collapse" size={18} />
           </button>
         </div>
-        <nav aria-label="글">
+        <nav data-posts aria-label={t("글")}>
           <ExplorerTree folders={folders} open={open} onToggle={toggle} onNavigate={close} />
         </nav>
       </div>
       <Timeline post={findPost(folders, pathname)?.post} recent={recent} defaultOpen={false} onNavigate={close} />
       {templateMenu.length > 0 && (
-        <nav aria-label="템플릿" className="shrink-0 border-t">
+        <nav aria-label={t("템플릿")} className="shrink-0 border-t">
           <div className="px-1.5">
             <TemplateTitle version={version} />
           </div>
@@ -79,7 +81,7 @@ export function Drawer({ recent, version }: { recent: RecentUpdate[]; version: s
                 className="flex h-[50px] flex-1 items-center justify-center gap-2 text-[15px] active:bg-selected aria-[current]:text-text-strong"
               >
                 <Icon name={icon} className="shrink-0 text-text-dim" />
-                {label}
+                {t(label)}
               </Link>
             ))}
           </div>

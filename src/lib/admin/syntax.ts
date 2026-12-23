@@ -1,6 +1,7 @@
+import { t, tRaw } from "@/lib/i18n";
 import { CALENDAR } from "@/lib/markdown/liquid";
 import { writeSkills } from "@/lib/skills";
-import type { Snippet } from "./insert";
+import { localize, type Snippet } from "./insert";
 
 export type Syntax = Snippet & {
   group: string;
@@ -9,8 +10,8 @@ export type Syntax = Snippet & {
   keywords: string;
   help: string;
   example: string;
-  /** 짧게 보여 주는 모양 */
-  short: string;
+  /** 바로 넣지 않는 것의 짧은 모양 */
+  short?: string;
   /** 바로 넣지 않고 창을 열어 고른다 */
   dialog?: "skills";
 };
@@ -53,10 +54,12 @@ const ENTRIES: Entry[] = [
   ["공부용", "각주", "footnote", "글 맨 아래에 설명을 답니다", "[^", "이름", "]", false, "트리는 `DAG`[^dag]의 한 종류이다.\n\n[^dag]: 방향성이 있고 순환하지 않는 그래프"],
 ];
 
-/** 안내 상자는 첫 줄이 모두 같아 이름으로 알아볼 수 있는 줄을 보인다 */
-function shorten(source: string, isPrompt: boolean) {
-  const lines = source.split("\n").map((line) => line.trim()).filter(Boolean);
-  return (isPrompt ? lines.at(-1) : lines[0]) ?? "";
+/** 목록에서 짧게 보여 주는 모양. 안내 상자는 첫 줄이 모두 같아 이름으로 알아볼 수 있는 줄을 보인다 */
+export function shortOf(item: Syntax) {
+  if (item.short) return tRaw(item.short);
+  const { before, text, after } = localize(item);
+  const lines = `${before}${text}${after}`.split("\n").map((line) => line.trim()).filter(Boolean);
+  return (item.keywords.startsWith("prompt") ? lines.at(-1) : lines[0]) ?? "";
 }
 
 /** 이 블로그에서 쓰는 문법 전부. 문법 안내와 / 메뉴가 함께 쓴다 */
@@ -70,7 +73,6 @@ export const SYNTAX: Syntax[] = ENTRIES.map(([group, name, keywords, help, befor
   after,
   block,
   example,
-  short: shorten(before + text + after, keywords.startsWith("prompt")),
 }));
 
 const ABOUT = { group: "정보 화면", before: "", text: "", after: "", block: true };
@@ -93,7 +95,6 @@ export const ABOUT_SYNTAX: Syntax[] = [
     help: "언제 글을 썼는지 보여 줍니다",
     before: CALENDAR,
     example: CALENDAR,
-    short: CALENDAR,
   },
   ...SYNTAX,
 ];
@@ -102,7 +103,7 @@ const compact = (text: string) => text.toLowerCase().replace(/\s/g, "");
 
 export function searchSyntax(syntax: Syntax[], query: string) {
   const word = compact(query);
-  return syntax.filter(({ name, keywords, group }) => compact(`${name} ${keywords} ${group}`).includes(word));
+  return syntax.filter(({ name, keywords, group }) => compact(`${name} ${t(name, { context: "syntax" })} ${keywords} ${t(keywords)} ${group} ${t(group)}`).includes(word));
 }
 
 /** 줄 맨 앞이나 빈칸 뒤에 / 를 쓰면 메뉴를 연다. 주소나 날짜 안의 / 는 아니다 */

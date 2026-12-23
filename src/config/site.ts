@@ -1,5 +1,6 @@
 // next.config.ts 도 이 파일을 읽는데 거기서는 @ 로 시작하는 주소를 모른다
 import { readLinks } from "../lib/sites";
+import type { Language } from "../lib/languages";
 import profile from "./profile.json";
 
 const links = readLinks(profile.links);
@@ -13,7 +14,8 @@ export const site = {
   url: "https://template.hyungjinhan.com",
   title: "looks-like-code",
   description: "코드 편집기를 닮은 Next.js 블로그 템플릿. 글은 마크다운으로 쓰고 GitHub Pages에 올립니다.",
-  locale: "ko_KR",
+  /** 화면의 언어. 맨 앞의 것으로 만들고, 둘 이상이면 방문자가 고를 수 있다. 쓴 글은 옮기지 않는다 */
+  languages: ["ko", "en", "ja"] as readonly Language[],
   postsPerPage: 10,
 
   tagline: profile.tagline,

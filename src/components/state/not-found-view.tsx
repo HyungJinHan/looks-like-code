@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { useTranslation } from "react-i18next";
 import { EditorPage } from "@/components/editor/editor-page";
 import { PANEL_BUTTONS, useShell } from "@/components/editor/shell-context";
 import { Icon, MarkdownIcon } from "@/components/icons";
@@ -22,6 +23,7 @@ const useAddress = () =>
   );
 
 export function NotFoundView({ candidates }: { candidates: Candidate[] }) {
+  const { t } = useTranslation();
   const { setPanel } = useShell();
   const address = useAddress();
   const similar = address ? findSimilar(candidates, lastSegment(address)) : undefined;
@@ -40,16 +42,16 @@ export function NotFoundView({ candidates }: { candidates: Candidate[] }) {
             <div className="mt-2 h-[5px] animate-draw squiggle" />
           </div>
         }
-        title="해당 URL은 존재하지 않습니다."
-        detail="주소가 바뀌었거나 삭제된 글일 수 있습니다."
+        title={t("해당 URL은 존재하지 않습니다.")}
+        detail={t("주소가 바뀌었거나 삭제된 글일 수 있습니다.")}
         actions={
           <>
             <Link href="/" className={buttonStyle()}>
-              홈으로 가기
+              {t("홈으로 가기")}
             </Link>
             <span {...PANEL_BUTTONS}>
               <Button variant="outline" onClick={() => setPanel("search")}>
-                글 검색
+                {t("글 검색")}
               </Button>
             </span>
           </>
@@ -58,7 +60,7 @@ export function NotFoundView({ candidates }: { candidates: Candidate[] }) {
         {similar && (
           <div className="mx-auto mt-7 max-w-[480px] animate-fade-in overflow-hidden rounded-md border text-left">
             <h2 className="flex items-center gap-2 bg-shell px-3.5 py-2.5 text-sm lg:px-3">
-              <span aria-hidden="true">💡</span>혹시 이 글을 찾으셨나요?
+              <span aria-hidden="true">💡</span>{t("혹시 이 글을 찾으셨나요?")}
             </h2>
             <Link
               href={similar.url}

@@ -1,4 +1,5 @@
 import { animateHeadings } from "@/lib/emoji";
+import { t } from "@/lib/i18n";
 import type { Attrs } from "@/lib/markdown/kramdown/types";
 import type { PostDocument } from "./document";
 import { markImages, readMark, removeMarks } from "./photos/image-text";
@@ -48,7 +49,7 @@ export async function renderPreview({ body, imagePath, math, mermaid, isAbout }:
     const { index, alt } = readMark(attrs.alt);
     return `<img${attributes({ src: toImageUrl(src), ...attrs, alt, ...(index && { "data-image": index, role: "button", tabindex: "0" }) })} />`;
   };
-  const markdown = expandLiquid(markImages(body), { imagePath, name: isAbout ? "정보" : "이 글", isAbout });
+  const markdown = expandLiquid(markImages(body), { imagePath, name: isAbout ? t("정보") : t("이 글"), isAbout });
   const html = removeMarks(renderMarkdown(markdown, { image, diagram: diagram?.renderDiagram, lines: true }));
   const written = formula ? formula.renderMath(html) : html;
   return clean(isAbout ? animateHeadings(written) : written);

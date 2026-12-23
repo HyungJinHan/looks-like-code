@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, use, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { ExplorerFolder } from "@/lib/posts/explorer-tree";
 
-export type Panel = "drawer" | "outline" | "search" | "theme" | "game" | null;
+export type Panel = "drawer" | "outline" | "search" | "settings" | "game" | null;
 type SiteIndex = { folders: ExplorerFolder[]; popularTags: string[] };
 type Shell = SiteIndex & { panel: Panel; setPanel: (panel: Panel) => void };
 
@@ -23,7 +24,8 @@ export function ShellProvider({ folders, popularTags, children }: SiteIndex & { 
 }
 
 export function useShell() {
+  const { t } = useTranslation();
   const shell = use(ShellContext);
-  if (!shell) throw new Error("ShellProvider 안에서만 쓸 수 있습니다");
+  if (!shell) throw new Error(t("ShellProvider 안에서만 쓸 수 있습니다"));
   return shell;
 }

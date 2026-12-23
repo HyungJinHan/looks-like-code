@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { isConnected } from "@/config/admin";
@@ -12,29 +13,32 @@ const POINTS = [
 ] as const;
 
 /** 로컬에서 로그인 대신 나온다 */
-export const DemoScreen = ({ onStart }: { onStart: () => void }) => (
-  <Card>
-    <span className="flex size-16 items-center justify-center rounded-full bg-syntax-number/16 text-syntax-number">
-      <Icon name="pen" size={28} />
-    </span>
-    <Title>글 관리 체험하기</Title>
-    <Detail>로컬에서 열었습니다. GitHub 로그인 없이 글 관리를 둘러볼 수 있습니다.</Detail>
-    <ul className="mb-[22px] text-sm leading-relaxed">
-      {POINTS.map(({ icon, color, text }) => (
-        <li key={text} className="flex gap-2.5 py-[5px]">
-          <Icon name={icon} size={15} className={cn("mt-1 shrink-0", color)} />
-          {text}
-        </li>
-      ))}
-    </ul>
-    <div className="grid gap-2">
-      <Button onClick={onStart}>체험 시작하기</Button>
-      {!isConnected && (
-        <a href={CONNECT_PATH} className={buttonStyle("outline")}>
-          진짜로 연결하는 방법
-        </a>
-      )}
-    </div>
-    <BackToBlog />
-  </Card>
-);
+export const DemoScreen = ({ onStart }: { onStart: () => void }) => {
+  const { t } = useTranslation();
+  return (
+    <Card>
+      <span className="flex size-16 items-center justify-center rounded-full bg-syntax-number/16 text-syntax-number">
+        <Icon name="pen" size={28} />
+      </span>
+      <Title>{t("글 관리 체험하기")}</Title>
+      <Detail>{t("로컬에서 열었습니다. GitHub 로그인 없이 글 관리를 둘러볼 수 있습니다.")}</Detail>
+      <ul className="mb-[22px] text-sm leading-relaxed">
+        {POINTS.map(({ icon, color, text }) => (
+          <li key={text} className="flex gap-2.5 py-[5px]">
+            <Icon name={icon} size={15} className={cn("mt-1 shrink-0", color)} />
+            {t(text)}
+          </li>
+        ))}
+      </ul>
+      <div className="grid gap-2">
+        <Button onClick={onStart}>{t("체험 시작하기")}</Button>
+        {!isConnected && (
+          <a href={CONNECT_PATH} className={buttonStyle("outline")}>
+            {t("진짜로 연결하는 방법")}
+          </a>
+        )}
+      </div>
+      <BackToBlog />
+    </Card>
+  );
+};

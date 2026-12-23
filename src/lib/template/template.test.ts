@@ -2,9 +2,9 @@ import { expect, test } from "vitest";
 import type { Release } from "@/lib/releases";
 import { newIssueUrl, toRecent } from "./contact";
 import { findNewer, findNotice, isCheckNeeded } from "./notice";
-import { compareVersions, isFeature, releasesBetween, toVersionInfo, withParticle } from "./versions";
+import { compareVersions, isFeature, releasesBetween, toVersionInfo, particleOf } from "./versions";
 
-const info = (version: string) => ({ version, summary: "" });
+const info = (version: string) => ({ version, added: 0, fixed: 0 });
 
 test("버전을 숫자로 견준다", () => {
   expect(compareVersions("1.10.0", "1.9.9")).toBeGreaterThan(0);
@@ -22,12 +22,12 @@ test("다음 버전부터 새 버전까지만 고른다", () => {
 test("몇 가지가 바뀌었는지 센다", () => {
   const item = { text: "" };
   const release = { version: "1.1.0", sections: [{ kind: "new", items: [item, item] }, { kind: "ui", items: [item] }, { kind: "fix", items: [item] }] } as Release;
-  expect(toVersionInfo(release)).toEqual({ version: "1.1.0", summary: "새로운 것 3개, 고친 것 1개" });
+  expect(toVersionInfo(release)).toEqual({ version: "1.1.0", added: 3, fixed: 1 });
 });
 
 test("숫자에 맞는 조사를 붙인다", () => {
-  expect(["1.0.1", "1.0.2", "1.0.10"].map((version) => withParticle(version, "이"))).toEqual(["1.0.1이", "1.0.2가", "1.0.10이"]);
-  expect(["1.0.1", "1.0.3", "1.1.0", "1.0.7"].map((version) => withParticle(version, "로"))).toEqual(["1.0.1로", "1.0.3으로", "1.1.0으로", "1.0.7로"]);
+  expect(["1.0.1", "1.0.2", "1.0.10"].map((version) => particleOf(version, "이"))).toEqual(["이", "가", "이"]);
+  expect(["1.0.1", "1.0.3", "1.1.0", "1.0.7"].map((version) => particleOf(version, "로"))).toEqual(["로", "으로", "으로", "로"]);
 });
 
 test("새 버전은 한 번만 알리고 크기에 따라 모양을 고른다", () => {

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { t } from "@/lib/i18n";
 
 /** 블로그 여러 곳에 나오는 글쓴이의 정보. 원본은 config/profile.json 이고 글 관리에서 고친다 */
 const profileSchema = z.strictObject({
@@ -23,7 +24,7 @@ export function parseProfile(source: string): Profile {
     return profileSchema.parse(JSON.parse(source));
   } catch {
     // 모르는 항목을 두고 고치면 그 항목이 사라진다
-    throw new Error(`정보 파일의 모양이 다릅니다. ${PROFILE_FILE} 을 확인해 주세요.`);
+    throw new Error(t("정보 파일의 모양이 다릅니다. {{file}} 을 확인해 주세요.", { file: PROFILE_FILE }));
   }
 }
 

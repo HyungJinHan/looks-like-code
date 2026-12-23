@@ -1,4 +1,5 @@
 import { admin } from "@/config/admin";
+import { t } from "@/lib/i18n";
 import { isDemo } from "./demo";
 
 export type Session = {
@@ -110,7 +111,7 @@ export async function finishLogin({ code, verifier, keep }: { code: string; veri
 /** 로컬에서는 로그인하지 않고 둘러본다. 창을 닫으면 끝난다 */
 export function startDemo() {
   if (!isDemo) return;
-  const session: Session = { login: "체험 계정", token: "demo", expiresAt: Number.MAX_SAFE_INTEGER };
+  const session: Session = { login: t("체험 계정"), token: "demo", expiresAt: Number.MAX_SAFE_INTEGER };
   storageFor(false).setItem(SESSION, JSON.stringify(session));
 }
 
