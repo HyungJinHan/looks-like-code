@@ -126,6 +126,11 @@ const PATHS = {
       <path d="M12 5v14M5 12h14" />
     </>
   ),
+  minus: (
+    <>
+      <path d="M5 12h14" />
+    </>
+  ),
   pen: (
     <>
       <path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4" />

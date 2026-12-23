@@ -89,6 +89,18 @@ export function defaultMessage(change: Change, texts?: TextChange[]) {
   return texts ? describeSettings(parseSettings(texts[0].before), parseSettings(texts[0].after)) : t("feat: 블로그 설정 바꾸기");
 }
 
+/** 여러 개를 한 번에 올릴 때의 커밋 메시지 */
+const NAME_LIMIT = 3;
+export function groupMessage(changes: Change[]) {
+  const titles = changes.map(({ title }) => title);
+  const names = titles.slice(0, NAME_LIMIT).join(", ");
+  const list = titles.length > NAME_LIMIT ? t("{{names}} 외 {{count}}개", { names, count: titles.length - NAME_LIMIT }) : names;
+  if (changes.some(({ kind }) => kind === "blog")) return t("chore: {{names}} 수정", { names: list });
+  if (changes.every(({ kind }) => kind === "new")) return t("docs: {{names}} 글 추가", { names: list });
+  if (changes.every(({ kind }) => isRemovalKind(kind))) return t("docs: {{names}} 삭제", { names: list });
+  return t("docs: {{names}} 수정", { names: list });
+}
+
 /** 새 글이 들어갈 폴더. 같은 카테고리의 글이 있는 곳이 있으면 거기에 둔다 */
 function folderFor(categories: string[], posts: ManagedPost[]) {
   const name = categories.join("/");

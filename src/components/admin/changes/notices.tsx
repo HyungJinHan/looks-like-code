@@ -57,7 +57,7 @@ export const PrivateNotice = ({ isLeaving, disabled, onMakePublic }: PrivateNoti
 };
 
 /** 블로그에서 사라지는 글을 다른 글이 링크하고 있으면 알린다 */
-export function LinkNotice({ change, posts }: { change: Change; posts: ManagedPost[] }) {
+export function LinkNotice({ change, posts, isNamed }: { change: Change; posts: ManagedPost[]; /** 여럿을 올릴 때는 어느 글인지 적는다 */ isNamed: boolean }) {
   const { t } = useTranslation();
   if (isSetting(change)) return null;
   const leaves = change.kind === "samples" || (change.post?.status === "published" && (change.kind === "delete" || !change.draft.document.published));
@@ -65,6 +65,7 @@ export function LinkNotice({ change, posts }: { change: Change; posts: ManagedPo
   if (!linking.length) return null;
   return (
     <Notice color="border-syntax-number/60">
+      {isNamed && <p className="text-text-strong">{change.title}</p>}
       <p className="font-bold text-syntax-number">{t("이 글로 가는 링크가 있는 글 {{count}}개", { count: linking.length })}</p>
       <p className="mt-1">{t("{{titles}}. 이 글이 사라지면 그 링크는 열리지 않습니다.", { titles: linking.map(({ title }) => title).join(", ") })}</p>
     </Notice>
