@@ -8,7 +8,7 @@ import { isCurrent } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { BOTTOM_ITEM, CURRENT } from "./nav-style";
 import { PANEL_BUTTONS, useShell, type Panel } from "./shell-context";
-import { ThemeSheet } from "./theme-sheet";
+import { SettingsSheet } from "./settings-sheet";
 
 /** 창이 열려도 창 위에 남아서, 다른 메뉴로 바로 옮기거나 같은 메뉴를 다시 눌러 닫을 수 있다 */
 export function BottomNav() {
@@ -44,9 +44,9 @@ export function BottomNav() {
         {pathname.startsWith("/posts/") ? button("outline", t("목차"), "outline") : button("files", t("탐색기"), "drawer")}
         {button("search", t("검색"), "search")}
         {link("tag", t("태그"), "/tags/")}
-        {button("theme", t("테마"), "theme")}
+        {button("settings", t("설정"), "settings")}
       </nav>
-      <ThemeSheet open={panel === "theme"} onOpenChange={(open) => setPanel(open ? "theme" : null)} />
+      <SettingsSheet open={panel === "settings"} onOpenChange={(open) => setPanel(open ? "settings" : null)} />
     </>
   );
 }

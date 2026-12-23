@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BOTTOM_ITEM, CURRENT } from "@/components/editor/nav-style";
-import { ThemeSheet } from "@/components/editor/theme-sheet";
+import { SettingsSheet } from "@/components/editor/settings-sheet";
 import { Icon } from "@/components/icons";
 import { ABOUT_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
@@ -45,10 +45,10 @@ function ThemeButton() {
   return (
     <>
       <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(true)} className={BOTTOM_ITEM}>
-        <Icon name="theme" size={21} />
-        {t("테마")}
+        <Icon name="settings" size={21} />
+        {t("설정")}
       </button>
-      <ThemeSheet open={isOpen} onOpenChange={setIsOpen} />
+      <SettingsSheet open={isOpen} onOpenChange={setIsOpen} />
     </>
   );
 }

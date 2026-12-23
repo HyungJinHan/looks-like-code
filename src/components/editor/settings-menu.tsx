@@ -5,10 +5,12 @@ import { useId, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Menu } from "@/components/ui/menu";
+import { site } from "@/config/site";
 import { template } from "@/config/template";
 import { useSetting } from "@/hooks/use-root-data";
 import type { RootData } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
+import { LanguageMenu } from "./language-menu";
 
 export const THEMES: Record<RootData["themeChoice"], string> = { auto: "자동", light: "밝게", dark: "어둡게" };
 export const COLORS: Record<RootData["color"], string> = { one: "One", github: "GitHub", dracula: "Dracula", catppuccin: "Catppuccin" };
@@ -46,6 +48,12 @@ export const SettingsMenu = ({ className, hasNews, version, children }: Settings
         <Choice name="color" initial="one" label={t("색 테마")} options={COLORS} />
         <Choice name="osChoice" initial="auto" label={t("화면 모양")} options={SYSTEMS} />
       </div>
+      {site.languages.length > 1 && (
+        <>
+          <div className="mx-2.5 border-t" />
+          <LanguageMenu />
+        </>
+      )}
       {children && (
         <>
           <div className="mx-2.5 border-t" />
@@ -66,10 +74,6 @@ export const TemplateTitle = ({ version }: { version: string }) => (
 );
 
 export const NewsDot = () => <span aria-hidden="true" className="absolute -top-px -right-px size-2 rounded-full bg-syntax-number" />;
-
-/** 톱니와 도움말 메뉴의 한 줄 */
-export const MENU_ITEM =
-  "flex h-[50px] w-full items-center gap-3 rounded px-2.5 text-left text-base transition-colors hover:bg-hover active:bg-selected lg:h-[34px] lg:text-[13px]";
 
 type ChoiceName = "themeChoice" | "color" | "osChoice";
 type ChoiceProps<K extends ChoiceName> = {

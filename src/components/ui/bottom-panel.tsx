@@ -80,7 +80,7 @@ function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs 
   return (
     <Tabs.Root
       ref={box}
-      defaultValue={tabs[0].label}
+      defaultValue="0"
       style={{ height: dragged ?? size }}
       className="flex max-h-[calc(100dvh-var(--spacing-nav)-env(safe-area-inset-top)-49px)] flex-col short:max-h-[calc(100dvh-var(--spacing-nav)-env(safe-area-inset-top)-1px)]"
     >
@@ -93,8 +93,8 @@ function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs 
       >
         <span aria-hidden="true" className="absolute top-[5px] left-1/2 h-[3px] w-9 -translate-x-1/2 rounded-full bg-guide" />
         <Tabs.List aria-label={title(tabs)} className="flex gap-[22px]">
-          {tabs.map(({ label }) => (
-            <TabTrigger key={label} value={label} className="h-11 text-sm">
+          {tabs.map(({ label }, index) => (
+            <TabTrigger key={index} value={`${index}`} className="h-11 text-sm">
               {label}
             </TabTrigger>
           ))}
@@ -103,8 +103,9 @@ function PanelBody({ size, onResize, onClose, closeBelow, resize = "free", tabs 
           <Icon name="close" size={18} />
         </Dialog.Close>
       </div>
-      {tabs.map(({ label, content }) => (
-        <Tabs.Content key={label} value={label} className="flex min-h-0 flex-1 flex-col outline-none">
+      {/* 언어를 바꾸면 이름이 달라지므로 차례로 구분한다 */}
+      {tabs.map(({ content }, index) => (
+        <Tabs.Content key={index} value={`${index}`} className="flex min-h-0 flex-1 flex-col outline-none">
           {content}
         </Tabs.Content>
       ))}

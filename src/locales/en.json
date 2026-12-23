@@ -424,7 +424,6 @@
   "아래 메뉴": "Bottom menu",
   "탐색기": "Explorer",
   "검색": "Search",
-  "테마": "Theme",
   "폴더 모두 접기": "Collapse all folders",
   "템플릿": "Template",
   "탭 닫기": "Close tab",
@@ -779,5 +778,10 @@
   "글_argument": "post",
   "제목_syntax": "Heading",
   "목록_syntax": "Bulleted list",
-  "이미지_syntax": "Image"
+  "이미지_syntax": "Image",
+  "언어": "Language",
+  "메뉴와 버튼만 바뀝니다. 글은 쓴 언어 그대로 보입니다.": "Only menus and buttons change. Posts stay in the language they were written in.",
+  "기본_language": "Default",
+  "세 언어": "Three languages",
+  "메뉴와 버튼을 한국어, 영어, 일본어로 볼 수 있어요. 설정에서 고르고, 글은 쓴 언어 그대로 보여요.": "See menus and buttons in Korean, English or Japanese. Pick one in the settings. Posts stay in the language they were written in."
 }

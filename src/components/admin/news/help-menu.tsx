@@ -3,7 +3,8 @@
 import { Dialog, Popover } from "radix-ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { MENU_ITEM, NewsDot, SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
+import { MENU_ITEM } from "@/components/editor/nav-style";
+import { NewsDot, SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
 import { Icon, type IconName } from "@/components/icons";
 import { template, templateLinks } from "@/config/template";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function AdminSettings({ className }: { className: string }) {
   );
 }
 
-/** 휴대폰의 위 메뉴. 휴대폰에는 톱니가 없어 따로 둔다 */
+/** 휴대폰의 위 메뉴. 아래의 설정 창에는 고르는 것만 두어 따로 둔다 */
 export function HelpSheet({ className }: { className: string }) {
   const { t } = useTranslation();
   const { installed, newer } = useTemplateNews();

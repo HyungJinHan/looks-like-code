@@ -4,7 +4,7 @@ import { createContext, use, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ExplorerFolder } from "@/lib/posts/explorer-tree";
 
-export type Panel = "drawer" | "outline" | "search" | "theme" | "game" | null;
+export type Panel = "drawer" | "outline" | "search" | "settings" | "game" | null;
 type SiteIndex = { folders: ExplorerFolder[]; popularTags: string[] };
 type Shell = SiteIndex & { panel: Panel; setPanel: (panel: Panel) => void };
 

@@ -9,9 +9,9 @@ import { isCurrent, navigation, templateMenu } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { Tip, TipArea } from "@/components/ui/tip";
 import { ExplorerToggle } from "./explorer-toggle";
-import { CURRENT, SIDE_ITEM } from "./nav-style";
+import { CURRENT, MENU_ITEM, SIDE_ITEM } from "./nav-style";
 import { ProfileMenu } from "./profile-menu";
-import { MENU_ITEM, SettingsMenu } from "./settings-menu";
+import { SettingsMenu } from "./settings-menu";
 
 export function ActivityBar({ version }: { version: string }) {
   const { t } = useTranslation();

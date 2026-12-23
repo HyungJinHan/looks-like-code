@@ -4,27 +4,31 @@ import { RadioGroup } from "radix-ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { BottomPanel, PromptLine } from "@/components/ui/bottom-panel";
+import { site } from "@/config/site";
 import { useRootData, useSetting } from "@/hooks/use-root-data";
+import { LANGUAGES } from "@/lib/languages";
 import type { RootData } from "@/lib/preferences";
 import { COLORS, THEMES } from "./settings-menu";
 
+const LANGUAGE_NAMES = Object.fromEntries(site.languages.map((language) => [language, LANGUAGES[language].name]));
 const SWATCHES = ["bg-syntax-keyword", "bg-syntax-string", "bg-syntax-function", "bg-syntax-number", "bg-hash"];
 
-type ThemeSheetProps = { open: boolean; onOpenChange: (open: boolean) => void };
+type SettingsSheetProps = { open: boolean; onOpenChange: (open: boolean) => void };
 
-/** 휴대폰 아래 메뉴의 «테마». 창 버튼이 없어 화면 모양은 고르지 않는다 */
-export const ThemeSheet = (props: ThemeSheetProps) => {
+/** 휴대폰 아래 메뉴의 «설정». 창 버튼이 없어 화면 모양은 고르지 않는다 */
+export const SettingsSheet = (props: SettingsSheetProps) => {
   const { t } = useTranslation();
   return (
     <BottomPanel
       {...props}
-      title={t("테마")}
+      title={t("설정")}
       height={269}
       closeBelow={190}
       resize="fixed"
       tabs={[
         { label: t("밝기"), content: <BrightnessList /> },
         { label: t("색 테마"), content: <ColorList /> },
+        ...(site.languages.length > 1 ? [{ label: t("언어"), content: <LanguageList /> }] : []),
       ]}
     />
   );
@@ -66,17 +70,34 @@ function ColorList() {
   );
 }
 
-type ChoiceName = "themeChoice" | "color";
+const LanguageList = () => {
+  const { t } = useTranslation();
+  return (
+    <ChoiceList
+      name="language"
+      initial={site.languages[0]}
+      label={t("언어")}
+      command="lang"
+      options={LANGUAGE_NAMES}
+      renderNote={(option) => option === site.languages[0] && <span className="font-sans text-[13px] text-text-dim">{t("기본", { context: "language" })}</span>}
+      note={t("메뉴와 버튼만 바뀝니다. 글은 쓴 언어 그대로 보입니다.")}
+    />
+  );
+};
+
+type ChoiceName = "themeChoice" | "color" | "language";
 type ChoiceListProps<K extends ChoiceName> = {
   name: K;
   initial: RootData[K];
   label: string;
   command: string;
-  options: Record<RootData[K], string>;
+  options: Partial<Record<RootData[K], string>>;
   renderNote: (option: RootData[K]) => ReactNode;
+  /** 목록 아래의 안내 */
+  note?: string;
 };
 
-function ChoiceList<K extends ChoiceName>({ name, initial, label, command, options, renderNote }: ChoiceListProps<K>) {
+function ChoiceList<K extends ChoiceName>({ name, initial, label, command, options, renderNote, note }: ChoiceListProps<K>) {
   const { t } = useTranslation();
   const [value, setValue] = useSetting(name, initial);
   return (
@@ -99,6 +120,7 @@ function ChoiceList<K extends ChoiceName>({ name, initial, label, command, optio
           </RadioGroup.Item>
         ))}
       </RadioGroup.Root>
+      {note && <p className="px-4 pt-2.5 pb-1 text-[13px] leading-[1.6] break-keep text-text-dim">{note}</p>}
     </div>
   );
 }
