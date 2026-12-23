@@ -26,7 +26,7 @@ CNAME  www  自分のID.github.io
 
 1. リポジトリの **Settings → Pages → Custom domain** にドメインを書いて **Save** を押します。確認が終わるまで、長いと 1 日かかります。
 2. **Enforce HTTPS** をオンにします。
-3. `src/config/site.ts` の `url` を新しいアドレスに変えてコミットします。
+3. **Actions → Build and Deploy → Run workflow** を押して、もう一度デプロイします。ブログが新しいアドレスを読み取ります。
 4. 記事の管理を使っている場合は、Cloudflare の `BLOG` も新しいアドレスに変えます。
 
 > 値は変わることがあるので、[GitHub の案内](https://docs.github.com/ja/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)も一緒に確認します。

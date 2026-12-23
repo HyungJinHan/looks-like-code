@@ -463,7 +463,7 @@
   "로그인 서버 올리기": "Deploy the sign-in server",
   "<code>login-worker</code> 폴더를 Cloudflare에 올리고 GitHub 앱의 비밀 값을 넣습니다.": "Deploy the <code>login-worker</code> folder to Cloudflare and add the GitHub App secrets.",
   "설정 파일에 적기": "Fill in the settings file",
-  "<code>src/config/admin.ts</code>에 저장소, GitHub 앱, 로그인 서버 주소를 적고 다시 배포합니다.": "Write the repository, GitHub App and sign-in server address in <code>src/config/admin.ts</code> and deploy again.",
+  "<code>src/config/admin.ts</code>에 GitHub 앱과 로그인 서버 주소를 적고 다시 배포합니다.": "Write the GitHub App and sign-in server address in <code>src/config/admin.ts</code> and deploy again.",
   "글 관리를 아직 연결하지 않았습니다": "The post manager is not connected yet",
   "체험으로 돌아가기": "Back to the demo",
   "연결하기 전에 먼저 써 보고 싶으면 내 컴퓨터에서 <code>npm run dev</code>를 실행하고 이 화면을 여세요.": "To try it before connecting, run <code>npm run dev</code> on your computer and open this page.",
@@ -981,5 +981,7 @@
   "구글 검색 결과": "Google search result",
   "브라우저 탭": "Browser tab",
   "파비콘": "Favicon",
-  "제목, 공유 그림, 파비콘, 화면 언어, 댓글, 조회수, 광고를 글 관리에서 바꿔요. 켠 것만 바깥 사이트를 불러요. 적용한 뒤에도 되돌릴 수 있어요.": "Change the title, share image, favicon, interface languages, comments, view counts and ads in the post manager. Only what you turn on calls outside sites. You can go back even after applying."
+  "제목, 공유 그림, 파비콘, 화면 언어, 댓글, 조회수, 광고를 글 관리에서 바꿔요. 켠 것만 바깥 사이트를 불러요. 적용한 뒤에도 되돌릴 수 있어요.": "Change the title, share image, favicon, interface languages, comments, view counts and ads in the post manager. Only what you turn on calls outside sites. You can go back even after applying.",
+  "블로그 주소": "Blog address",
+  "블로그 주소와 저장소 이름은 GitHub에서 저절로 읽어요. 파일에 적지 않아도 돼요.": "The blog reads its address and repository name from GitHub. You do not have to write them in a file."
 }

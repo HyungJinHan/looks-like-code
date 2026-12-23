@@ -1,6 +1,6 @@
 ---
 title: "自分のブログに変える"
-description: "リポジトリを作り、タイトルとアドレスを変えて、GitHub Pages に公開するまで"
+description: "リポジトリを作り、タイトルを変えて、GitHub Pages に公開するまで"
 ---
 
 この記事はサンプルです。読み終わったら、記事の管理の**サンプル記事をすべて削除**を押すか、`_posts` フォルダーのファイルをすべて削除して、自分の記事を書きます。
@@ -12,14 +12,7 @@ GitHub で **Use this template** を押して、新しいリポジトリを作�
 > `自分のID.github.io/blog` のように、アドレスの後ろにフォルダーが付く場所では画面が崩れます。
 {: .prompt-warning }
 
-## タイトルとアドレスを変える
-
-アドレスは `src/config/site.ts` で変えます。
-
-```ts
-url: "https://自分のID.github.io",
-```
-{: file="src/config/site.ts" }
+## タイトルと紹介を変える
 
 タイトルと紹介は `src/config/blog.json` にあります。画面、検索結果、RSS、ターミナルのすべてに反映されます。記事の管理を接続した後は、**ブログの設定**でも変えられます。
 
@@ -65,7 +58,7 @@ url: "https://自分のID.github.io",
 
 ## 公開する
 
-リポジトリの **Settings → Pages → Source** で **GitHub Actions** を選びます。その後 `main` にコミットすると、チェックとビルドを経てブログが変わります。
+リポジトリの **Settings → Pages → Source** で **GitHub Actions** を選びます。その後 `main` にコミットすると、チェックとビルドを経てブログが変わります。ブログのアドレスはこの Pages の設定から読み取るので、別に書く必要はありません。
 
 ## 記事の管理を接続する
 

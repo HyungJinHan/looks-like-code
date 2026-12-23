@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { deployment } from "./deployment";
 
 /**
  * 이 블로그의 바탕인 템플릿. 새 버전 소식과 문의하기가 여기를 본다. 내 블로그로 바꿀 때 고치지 않아도 된다.
@@ -13,8 +13,8 @@ export const template = {
   turnstileKey: "0x4AAAAAAG9rFSIIscQXi7W7" as string,
 } as const;
 
-/** 템플릿을 설명하는 사이트인지. site.ts 의 주소를 바꾸면 릴리스 노트와 문의하기 화면이 함께 빠진다 */
-export const isTemplateSite = (site.url as string) === template.site;
+/** 템플릿을 설명하는 사이트인지. 다른 저장소에서는 릴리스 노트와 문의하기 화면이 빠진다 */
+export const isTemplateSite = deployment.repo.toLowerCase() === template.repo.toLowerCase();
 
 export const templateLinks = {
   releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,

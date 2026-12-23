@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
+import "./scripts/read-deployment"; // 아래의 설정 파일들이 이 값을 읽으므로 먼저 불러온다
 import { site } from "./src/config/site";
 import { isTemplateSite } from "./src/config/template";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_REPOSITORY: process.env.NEXT_PUBLIC_REPOSITORY },
   // 개발 서버는 이 설정이 있으면 한글 주소의 글을 없는 글로 보고 오류를 낸다. 빌드할 때만 켠다
   output: isDevelopment ? undefined : "export",
   // 이름이 .dev.ts 로 끝나는 파일은 개발 서버에서만 주소가 된다. 배포하는 파일에는 들어가지 않는다

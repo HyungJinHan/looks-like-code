@@ -1,6 +1,6 @@
 ---
 title: "Make it your blog"
-description: "Create a repository, change the title and address, and publish to GitHub Pages"
+description: "Create a repository, change the title, and publish to GitHub Pages"
 ---
 
 This is a sample post. When you have finished reading, press **Delete all sample posts** in the post manager, or delete every file in the `_posts` folder, and start writing your own.
@@ -12,14 +12,7 @@ On GitHub, press **Use this template** to create a new repository. If you do not
 > The blog breaks at addresses with a folder at the end, such as `your-id.github.io/blog`.
 {: .prompt-warning }
 
-## Change the title and address
-
-Change the address in `src/config/site.ts`.
-
-```ts
-url: "https://your-id.github.io",
-```
-{: file="src/config/site.ts" }
+## Change the title and description
 
 The title and description are in `src/config/blog.json`. They are used on the blog, in search results, in RSS and in the terminal. Once the post manager is connected, you can change them in **Blog settings** too.
 
@@ -65,7 +58,7 @@ Category and tag names change only if you list them under `names` in `src/config
 
 ## Publish
 
-In your repository, go to **Settings → Pages → Source** and choose **GitHub Actions**. Then commit to `main`. The blog is checked, built and updated.
+In your repository, go to **Settings → Pages → Source** and choose **GitHub Actions**. Then commit to `main`. The blog is checked, built and updated. It reads its address from this Pages setting, so you do not have to write it anywhere.
 
 ## Connect the post manager
 
