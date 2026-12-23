@@ -10,9 +10,9 @@ tags: [마크다운, 문법]
 
 ## 파일 만들기
 
-`_posts` 안에 `YYYY-MM-DD-주소.md`로 만듭니다. 폴더는 마음대로 나눠도 됩니다. 이 글의 파일은 `2026-12-22-writing-posts.md`이고, 주소는 `/posts/writing-posts/`입니다.
+[_posts에 새 파일 만들기]({{site.repo}}/new/main/_posts){: target="_blank" }를 열고, 이름 칸에 `2026-01-01-first-post.md`처럼 **날짜-주소.md**를 적습니다. 그러면 글의 주소는 `/posts/first-post/`가 됩니다. 폴더는 마음대로 나눠도 됩니다.
 
-맨 위에는 머리말을 적습니다. `title`, `description`, `categories`, `tags`는 꼭 있어야 합니다.
+맨 위에는 머리말을 적습니다. `title`, `description`, `categories`, `tags`는 꼭 있어야 합니다. `image`는 대표 이미지이고, 없으면 두 줄을 지웁니다.
 
 ```yaml
 ---
@@ -26,7 +26,16 @@ image:
 ---
 ```
 
+머리말 아래에 본문을 쓰고 **Commit changes**를 누르면 올라갑니다. 몇 분 뒤 블로그에 나옵니다.
+
 ## 안내 상자
+
+`>` 뒤에 글을 쓰고, 바로 아래 줄에 종류를 적습니다. `tip`, `info`, `warning`, `danger`가 있습니다.
+
+```markdown
+> 도움이 되는 말
+{: .prompt-tip }
+```
 
 > 도움이 되는 말
 {: .prompt-tip }
@@ -40,9 +49,16 @@ image:
 > 하면 안 되는 것
 {: .prompt-danger }
 
-## 다른 글로 연결
+## 링크
 
-글 주소를 그대로 적습니다. [내 블로그로 바꾸기]({{site.url}}/posts/getting-started/)처럼 됩니다.
+{% raw %}
+```markdown
+[내 블로그의 다른 글]({{site.url}}/posts/getting-started/)
+[새 창으로 열리는 링크](https://github.com){: target="_blank" }
+```
+{% endraw %}
+
+[내 블로그의 다른 글]({{site.url}}/posts/getting-started/)은 보던 창에서 열립니다. 주소 뒤에 `{: target="_blank" }`를 붙이면 [새 창으로 열리는 링크](https://github.com){: target="_blank" }가 되고 옆에 아이콘이 나옵니다.
 
 ## 다른 언어로 옮기기
 
@@ -57,14 +73,13 @@ description: "File names, front matter and common syntax"
 
 카테고리, 태그, 날짜는 원본을 따릅니다. 대표 이미지도 적지 않으면 원본의 것을 씁니다. 영어 글의 주소는 `/en/posts/writing-posts/`입니다. 글 관리에서 원본을 지우거나 주소를 바꾸면 번역도 함께 바뀝니다. 번역을 쓰고 고치는 것은 파일로 합니다.
 
-카테고리와 태그 이름은 `src/config/site.ts`의 `names`에 한 번만 적으면 모든 글에서 바뀝니다.
+카테고리와 태그 이름은 [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }의 `names`에 한 번만 적으면 모든 글에서 바뀝니다.
 
-## 목록과 표
+## 고정하거나 감추기
 
-- [x] 다 한 일
-- [ ] 할 일
+머리말에 한 줄을 더합니다.
 
-| 항목 | 뜻 |
+| 적는 것 | 하는 일 |
 | :-- | :-- |
 | `pin: true` | 홈 맨 위에 고정 |
 | `done: false` | 글은 열리지만 홈 목록에서 빠짐 |
