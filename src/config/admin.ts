@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { template } from "./template";
 
 /**
  * 글 관리. 비밀 값은 로그인 서버(login-worker)에만 두고 여기 있는 것은 모두 공개해도 된다.
@@ -26,7 +27,7 @@ export const adminPolicy = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
-  `connect-src 'self' ${admin.loginServer} https://api.github.com`,
+  `connect-src 'self' ${admin.loginServer} https://api.github.com ${template.site}`,
   "frame-src https://www.youtube.com", // 미리보기의 동영상
   "object-src 'none'",
   "base-uri 'none'",

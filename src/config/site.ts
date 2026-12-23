@@ -1,4 +1,5 @@
-import { readLinks } from "@/lib/sites";
+// next.config.ts 도 이 파일을 읽는데 거기서는 @ 로 시작하는 주소를 모른다
+import { readLinks } from "../lib/sites";
 import profile from "./profile.json";
 
 const links = readLinks(profile.links);

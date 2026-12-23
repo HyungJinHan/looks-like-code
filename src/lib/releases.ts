@@ -1,6 +1,6 @@
 /**
  * 릴리스 노트 — 이 파일 하나가 원본이다.
- * GitHub 릴리스 본문(`npm run release:notes -- <버전>`)이 여기서 만들어진다.
+ * GitHub 릴리스 본문(`npm run release:notes -- <버전>`), 설명 사이트의 릴리스 노트, 글 관리의 새 버전 알림이 여기서 만들어진다.
  * 새 버전은 배열 맨 앞에 넣고 package.json 의 version 도 같이 올린다. 글만 바뀐 배포는 적지 않는다.
  */
 
@@ -21,7 +21,7 @@ export type Release = {
   sections: { kind: SectionKind; items: ReleaseItem[] }[];
 };
 
-const SECTION_TITLE: Record<SectionKind, string> = {
+export const SECTION_TITLE: Record<SectionKind, string> = {
   new: "✨ 할 수 있는 것",
   ui: "🎨 화면 정리",
   fix: "🐛 고친 것",
@@ -40,12 +40,16 @@ export const RELEASES: Release[] = [
           { title: "블로그", text: "탐색기, 탭, 상태 표시줄이 있는 화면에서 글을 읽어요. 색 테마 네 가지를 고를 수 있어요. 추천은 One Dark인데, 개발자 본인의 취향이에요." },
           { title: "터미널", text: "명령을 쳐서 글을 찾고 열어요. 작은 게임도 두 개 있어요." },
           { title: "글 관리", text: "GitHub로 로그인해 브라우저에서 글을 쓰고 발행해요. 연결하지 않고 파일로만 써도 돼요." },
+          { title: "새 버전 알림", text: "템플릿이 바뀌면 글 관리에서 알려 줘요. 큰 변화는 창으로, 작은 고침은 구석의 알림으로 보여요." },
           { title: "골라 쓰는 기능", text: "댓글, 조회수, 광고는 설정에 값을 적은 것만 켜져요." },
         ],
       },
     ],
   },
 ];
+
+/** 화면에는 이만큼만 보인다. 그보다 오래된 것은 GitHub 에서 본다 */
+export const RECENT_COUNT = 10;
 
 export const findRelease = (version: string) =>
   RELEASES.find((release) => release.version === version.replace(/^v/, ""));

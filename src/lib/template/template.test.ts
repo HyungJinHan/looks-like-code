@@ -1,0 +1,74 @@
+import { expect, test } from "vitest";
+import type { Release } from "@/lib/releases";
+import { newIssueUrl, toRecent } from "./contact";
+import { findNewer, findNotice, isCheckNeeded } from "./notice";
+import { compareVersions, isFeature, releasesBetween, toVersionInfo, withParticle } from "./versions";
+
+const info = (version: string) => ({ version, summary: "" });
+
+test("버전을 숫자로 견준다", () => {
+  expect(compareVersions("1.10.0", "1.9.9")).toBeGreaterThan(0);
+  expect(compareVersions("1.0.0", "1.0.0")).toBe(0);
+  expect(isFeature("1.0.0", "1.0.9")).toBe(false);
+  expect(isFeature("1.0.5", "1.1.0")).toBe(true);
+  expect(isFeature("1.9.0", "2.0.0")).toBe(true);
+});
+
+test("다음 버전부터 새 버전까지만 고른다", () => {
+  const releases = ["1.2.0", "1.1.0", "1.0.1", "1.0.0"].map((version) => ({ version }));
+  expect(releasesBetween(releases, "1.0.0", "1.1.0").map(({ version }) => version)).toEqual(["1.1.0", "1.0.1"]);
+});
+
+test("몇 가지가 바뀌었는지 센다", () => {
+  const item = { text: "" };
+  const release = { version: "1.1.0", sections: [{ kind: "new", items: [item, item] }, { kind: "ui", items: [item] }, { kind: "fix", items: [item] }] } as Release;
+  expect(toVersionInfo(release)).toEqual({ version: "1.1.0", summary: "새로운 것 3개, 고친 것 1개" });
+});
+
+test("숫자에 맞는 조사를 붙인다", () => {
+  expect(["1.0.1", "1.0.2", "1.0.10"].map((version) => withParticle(version, "이"))).toEqual(["1.0.1이", "1.0.2가", "1.0.10이"]);
+  expect(["1.0.1", "1.0.3", "1.1.0", "1.0.7"].map((version) => withParticle(version, "로"))).toEqual(["1.0.1로", "1.0.3으로", "1.1.0으로", "1.0.7로"]);
+});
+
+test("새 버전은 한 번만 알리고 크기에 따라 모양을 고른다", () => {
+  const installed = info("1.0.0");
+  expect(findNotice(installed, {})).toBeNull();
+  expect(findNotice(installed, { seen: "1.0.0", latest: info("1.0.0") })).toBeNull();
+  expect(findNotice(installed, { seen: "1.0.0", latest: info("1.0.1") })).toMatchObject({ kind: "available", shape: "toast" });
+  expect(findNotice(installed, { seen: "1.0.0", latest: info("1.1.0") })).toMatchObject({ kind: "available", shape: "dialog" });
+  expect(findNotice(installed, { seen: "1.0.0", latest: info("1.1.0"), notified: "1.1.0" })).toBeNull();
+  expect(findNotice(installed, { seen: "1.0.0", latest: info("1.2.0"), notified: "1.1.0" })).not.toBeNull();
+});
+
+test("블로그를 새 버전으로 바꾸면 그 소식을 먼저 알린다", () => {
+  const memory = { seen: "1.0.0", latest: info("1.2.0") };
+  expect(findNotice(info("1.1.0"), memory)).toMatchObject({ kind: "updated", shape: "dialog", from: "1.0.0" });
+  expect(findNotice(info("1.0.1"), memory)).toMatchObject({ kind: "updated", shape: "toast" });
+});
+
+test("알리지 말라고 한 버전은 점도 찍지 않는다", () => {
+  expect(findNewer("1.0.0", { latest: info("1.1.0") })?.version).toBe("1.1.0");
+  expect(findNewer("1.0.0", { latest: info("1.1.0"), muted: "1.1.0" })).toBeNull();
+  expect(findNewer("1.0.0", { latest: info("1.2.0"), muted: "1.1.0" })?.version).toBe("1.2.0");
+});
+
+test("하루에 한 번만 확인한다", () => {
+  const now = Date.now();
+  expect(isCheckNeeded({}, now)).toBe(true);
+  expect(isCheckNeeded({ checkedAt: now - 1000 }, now)).toBe(false);
+  expect(isCheckNeeded({ checkedAt: now - 25 * 3600_000 }, now)).toBe(true);
+});
+
+test("최근 문의에는 PR 과 종류를 모르는 이슈를 빼고 세 개만 보인다", () => {
+  const issue = (number: number, more = {}) => ({ number, title: `[버그] 제목 ${number}`, state: "open", comments: 0, labels: [{ name: "bug" }], ...more });
+  const recent = toRecent([issue(1, { pull_request: {} }), issue(2, { labels: [] }), issue(3, { state: "closed" }), issue(4), issue(5), issue(6)]);
+  expect(recent.map(({ number }) => number)).toEqual([3, 4, 5]);
+  expect(recent[0]).toEqual({ number: 3, title: "제목 3", kind: "버그", isClosed: true, comments: 0 });
+});
+
+test("서버가 없으면 채워진 새 이슈 화면으로 보낸다", () => {
+  const url = new URL(newIssueUrl({ kind: "feature", title: "카드 & 목록", body: "가".repeat(600), version: "1.0.0" }));
+  expect(url.searchParams.get("title")).toBe("[기능 요청] 카드 & 목록");
+  expect(url.searchParams.get("labels")).toBe("enhancement");
+  expect(url.href.length).toBeLessThan(8000);
+});

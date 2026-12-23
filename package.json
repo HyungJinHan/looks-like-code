@@ -19,7 +19,7 @@
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "dev": "next dev -p 4870",
+    "dev": "next dev -p 4871",
     "build": "next build",
     "predev": "node scripts/copy-static.mjs && tsx scripts/make-images.ts",
     "prebuild": "node scripts/copy-static.mjs && tsx scripts/make-images.ts",

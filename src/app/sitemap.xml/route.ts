@@ -1,4 +1,5 @@
 import { absoluteUrl } from "@/config/site";
+import { isTemplateSite } from "@/config/template";
 import { getPosts } from "@/lib/posts";
 import { toKstIso } from "@/lib/posts/date";
 import { xmlResponse } from "@/lib/seo/xml";
@@ -18,6 +19,7 @@ export function GET() {
     ...getPosts().map((post) => entry(post.url, post.updatedAt ?? post.date, "weekly", "0.8")),
     entry("/", now, "monthly", "0.5"),
     entry("/about/", now, "monthly", "0.5"),
+    ...(isTemplateSite ? ["/releases/", "/contact/"].map((path) => entry(path, now, "monthly", "0.5")) : []),
   ];
   return xmlResponse(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`);
 }
