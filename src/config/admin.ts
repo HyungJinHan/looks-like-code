@@ -2,12 +2,16 @@ import { deployment } from "./deployment";
 import { template } from "./template";
 
 /**
- * 글 관리. 비밀 값은 로그인 서버(login-worker)에만 두고 여기 있는 것은 모두 공개해도 된다.
- * loginServer 와 clientId 를 비워 두면 글 관리를 쓰지 않는다. 그 화면에는 로그인 대신 연결하는 방법이 나온다.
+ * 글 관리를 연결하는 값. 비밀 값은 로그인 서버(login-worker)에만 두고 여기 있는 것은 모두 공개해도 된다.
+ * 비워 두면 글 관리를 쓰지 않는다. 그 화면에는 로그인 대신 연결하는 방법이 나온다.
  */
+const connection: { loginServer: string; clientId: string } = {
+  loginServer: "",
+  clientId: "",
+};
+
 export const admin = {
-  loginServer: "" as string,
-  clientId: "" as string,
+  ...connection,
   /** 글을 올릴 저장소. "계정/저장소". 이 블로그의 저장소를 저절로 읽는다 */
   repo: deployment.repo,
   branch: "main",
