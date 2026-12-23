@@ -4,18 +4,22 @@ import { readLinks } from "../lib/sites";
 import type { BlogSettings } from "../lib/blog-settings";
 import type { Language } from "../lib/languages";
 import blog from "./blog.json";
+import { deployment } from "./deployment";
 import profile from "./profile.json";
 
 const { title, description, shareImage, icon, languages, ...options } = blog as BlogSettings;
 const links = readLinks(profile.links);
 
+/** 비워 두면 GitHub Pages 설정의 주소를 쓴다. 다른 주소를 쓸 때만 "https://…" 로 적고, 뒤에 / 를 붙이지 않는다 */
+const MY_URL: string = "";
+
 /**
- * 블로그를 내 것으로 바꾸는 곳. 블로그 주소부터 고친다.
+ * 블로그를 내 것으로 바꾸는 곳.
  * 제목 · 소개 · 공유 그림 · 아이콘 · 언어 · 댓글 · 광고는 blog.json 에, 이름 · 직업 · 링크처럼 정보 화면에 나오는 것은 profile.json 과 about.md 에 있고, 글 관리에서도 고칠 수 있다.
  */
 export const site = {
-  /** 블로그 주소. 뒤에 / 를 붙이지 않는다 */
-  url: "https://template.hyungjinhan.com",
+  /** 블로그 주소 */
+  url: MY_URL || deployment.url || "http://localhost:4871",
   title,
   description,
   /** 화면의 언어. 맨 앞의 것으로 만들고, 둘 이상이면 방문자가 고를 수 있다. 글은 옆에 번역 파일(글.en.md)을 둔 것만 바뀐다 */

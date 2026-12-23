@@ -29,7 +29,7 @@ CNAME  www  내아이디.github.io
 
 1. 저장소의 **Settings → Pages → Custom domain**에 도메인을 적고 **Save**를 누릅니다. 확인되기까지 길면 하루가 걸립니다.
 2. **Enforce HTTPS**를 켭니다.
-3. `src/config/site.ts`의 `url`을 새 주소로 바꾸고 커밋합니다.
+3. **Actions → Build and Deploy → Run workflow**를 눌러 다시 배포합니다. 블로그가 새 주소를 읽습니다.
 4. 글 관리를 쓰고 있다면 Cloudflare의 `BLOG`도 새 주소로 바꿉니다.
 
 > 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)도 함께 봅니다.

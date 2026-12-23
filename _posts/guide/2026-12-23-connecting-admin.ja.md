@@ -77,12 +77,11 @@ https://名前.アカウント.workers.dev/callback
 
 ## 3. 設定ファイルに書く
 
-`src/config/admin.ts` の 3 行を直します。すべて公開しても問題のない値です。
+`src/config/admin.ts` の 2 行を直します。すべて公開しても問題のない値です。
 
 ```ts
 loginServer: "https://名前.アカウント.workers.dev",
 clientId: "メモした Client ID",
-repo: "自分のID/自分のID.github.io",
 ```
 {: file="src/config/admin.ts" }
 
@@ -96,7 +95,7 @@ repo: "自分のID/自分のID.github.io",
 | ログインしてもログイン画面に戻る | `CLIENT_ID` と `GITHUB_CLIENT_SECRET` |
 | このアカウントでは入れません | `OWNER_ID` がログインしたアカウントの番号か |
 | **ブログの持ち主か確認**で失敗 | `BLOG` がいま開いているブログのアドレスと同じか、サーバーの `ready` が `true` か |
-| **記事の一覧を読み込む**で失敗 | `admin.ts` の `repo`、アプリをそのリポジトリにインストールしたか |
+| **記事の一覧を読み込む**で失敗 | GitHub アプリをブログのリポジトリにインストールしたか |
 | GitHub が保存を拒否しました | アプリの Contents 権限、`main` に直接コミットできないようにしていないか |
 
 アプリの権限を後で変えると、GitHub がもう一度承認を求めます。**Install App → 歯車**で承認すると、変えた権限が有効になります。

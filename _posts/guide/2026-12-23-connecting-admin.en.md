@@ -77,12 +77,11 @@ To find your GitHub user number, open `https://api.github.com/users/your-id` and
 
 ## 3. Fill in the settings file
 
-Edit three lines in `src/config/admin.ts`. All of these values are safe to make public.
+Edit two lines in `src/config/admin.ts`. All of these values are safe to make public.
 
 ```ts
 loginServer: "https://name.your-account.workers.dev",
 clientId: "the Client ID you wrote down",
-repo: "your-id/your-id.github.io",
 ```
 {: file="src/config/admin.ts" }
 
@@ -96,7 +95,7 @@ Do not put a `/` at the end of `loginServer` either. Commit to `main` and wait f
 | You sign in and return to the sign-in screen | `CLIENT_ID` and `GITHUB_CLIENT_SECRET` |
 | This account cannot get in | Whether `OWNER_ID` is the number of the account you signed in with |
 | **Check that you own the blog** fails | Whether `BLOG` is the address of the blog you have open, and whether the server's `ready` is `true` |
-| **Load the post list** fails | `repo` in `admin.ts`, and whether the app is installed on that repository |
+| **Load the post list** fails | Whether the GitHub App is installed on the blog repository |
 | GitHub refused to save | The app's Contents permission, and whether direct commits to `main` are blocked |
 
 If you change the app's permissions later, GitHub asks you to approve them again. They take effect only after you approve them in **Install App → the gear icon**.
