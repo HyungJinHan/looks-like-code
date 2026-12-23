@@ -5,8 +5,10 @@ import { compareSettings, describeSettings, findMistakes, isSameForm, readCommen
 import { defaultMessage, toBlogChange } from "./changes";
 import { assertFresh, ConflictError, makePlan } from "./plan";
 
-const SETTINGS: BlogSettings = { title: "내 블로그", description: "소개", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", googleVerification: "" };
+const SETTINGS: BlogSettings = { title: "내 블로그", description: "소개", shareImage: "", icon: "", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", googleVerification: "" };
 const COMMENTS = { repo: "my-id/my-id.github.io", repoId: "R_1", category: "Q&A", categoryId: "DIC_1" };
+const SHARE = "/assets/img/blog/share-1.jpg";
+const ICON = "/assets/img/blog/icon-1.png";
 /** giscus.app 이 보여 주는 모양 */
 const CODE = `<script src="https://giscus.app/client.js"
         data-repo="my-id/my-id.github.io"
@@ -23,7 +25,7 @@ test("설정 파일을 읽어 그대로 다시 쓴다", () => {
   const source = readFileSync(BLOG_FILE, "utf8");
   expect(writeSettings(parseSettings(source))).toBe(source);
   expect(() => parseSettings('{"title":"a"}')).toThrow(BLOG_FILE);
-  const settings = { ...SETTINGS, comments: COMMENTS };
+  const settings = { ...SETTINGS, comments: COMMENTS, shareImage: "/assets/img/blog/share-1.jpg", icon: "/assets/img/blog/icon-1.png" };
   expect(toSettings(toForm(settings))).toEqual(settings);
 });
 
@@ -84,4 +86,35 @@ test("설정 파일 하나만 올리고, 그 사이 바뀌었으면 멈춘다", 
   expect(defaultMessage(change, plan.texts)).toBe("feat: 조회수 켜기");
   expect(() => assertFresh(change, plan, [{ path: BLOG_FILE, sha: "old" }])).not.toThrow();
   expect(() => assertFresh(change, plan, [{ path: BLOG_FILE, sha: "new" }])).toThrow(ConflictError);
+});
+
+test("공유 그림은 올린 것을 쓸 때만 적고, 고르지 않았으면 막는다", () => {
+  const own = { ...form, hasOwnShare: true };
+  expect(findMistakes(own)).toHaveProperty("shareImage");
+  expect(findMistakes({ ...own, shareImage: SHARE })).toEqual({});
+  // 자동으로 만들기로 돌아와도 고른 그림은 남겨 둔다
+  expect(toSettings({ ...form, shareImage: SHARE }).shareImage).toBe("");
+  expect(isSameForm(form, { ...form, shareImage: SHARE })).toBe(true);
+  const after = toSettings({ ...own, shareImage: SHARE, icon: ICON });
+  expect(compareSettings(SETTINGS, after)).toEqual([
+    { name: "공유 그림", before: "자동으로 만들기", after: "share-1.jpg" },
+    { name: "파비콘", before: "처음 아이콘", after: "icon-1.png" },
+  ]);
+  expect(describeSettings(SETTINGS, after)).toBe("feat: 공유 그림, 파비콘 바꾸기");
+});
+
+test("예전 설정 파일에 없던 항목은 처음 값으로 읽는다", () => {
+  const { shareImage, icon, ...old } = SETTINGS;
+  expect(parseSettings(JSON.stringify(old))).toEqual({ ...old, shareImage, icon });
+});
+
+test("쓰는 그림만 함께 올리고, 이름이 겹치면 설정도 새 이름으로 적는다", async () => {
+  const toPhoto = (path: string) => [path, { path, draft: "blog", blob: new Blob([path]), detail: "", savedAt: 1, url: "" }] as const;
+  const photos = new Map([toPhoto(SHARE), toPhoto(ICON), toPhoto("/assets/img/blog/icon-9.png")]);
+  vi.stubGlobal("fetch", async () => new Response(writeSettings(SETTINGS)));
+  const [change] = toBlogChange({ id: "blog", sha: "old", savedAt: 1, document: { ...form, hasOwnShare: true, shareImage: SHARE, icon: ICON } }, "old");
+  const plan = await makePlan(change, { files: [{ path: ICON.slice(1), sha: "taken" }], posts: [], photos }, "t");
+  vi.unstubAllGlobals();
+  expect(plan.files.map(({ path }) => path)).toEqual([BLOG_FILE, "assets/img/blog/share-1.jpg", "assets/img/blog/icon-10.png"]);
+  expect(parseSettings(plan.texts[0].after)).toMatchObject({ shareImage: SHARE, icon: "/assets/img/blog/icon-10.png" });
 });

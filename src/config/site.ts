@@ -1,16 +1,17 @@
 // next.config.ts 도 이 파일을 읽는데 거기서는 @ 로 시작하는 주소를 모른다
+import { SHARE_PATH, SHARE_SIZE } from "../lib/share-card";
 import { readLinks } from "../lib/sites";
 import type { BlogSettings } from "../lib/blog-settings";
 import type { Language } from "../lib/languages";
 import blog from "./blog.json";
 import profile from "./profile.json";
 
-const { title, description, languages, ...options } = blog as BlogSettings;
+const { title, description, shareImage, icon, languages, ...options } = blog as BlogSettings;
 const links = readLinks(profile.links);
 
 /**
  * 블로그를 내 것으로 바꾸는 곳. 블로그 주소부터 고친다.
- * 제목 · 소개 · 언어 · 댓글 · 광고는 blog.json 에, 이름 · 직업 · 링크처럼 정보 화면에 나오는 것은 profile.json 과 about.md 에 있고, 글 관리에서도 고칠 수 있다.
+ * 제목 · 소개 · 공유 그림 · 아이콘 · 언어 · 댓글 · 광고는 blog.json 에, 이름 · 직업 · 링크처럼 정보 화면에 나오는 것은 profile.json 과 about.md 에 있고, 글 관리에서도 고칠 수 있다.
  */
 export const site = {
   /** 블로그 주소. 뒤에 / 를 붙이지 않는다 */
@@ -31,8 +32,10 @@ export const site = {
   logo: "/assets/img/logo.png",
   avatar: profile.avatar,
   favicons: "/assets/img/favicons",
+  /** 올린 아이콘으로 favicons 를 만들었다. 이때는 SVG 가 없다 */
+  hasOwnIcon: Boolean(icon),
   /** 주소를 메신저에 보낼 때 나오는 그림. 글은 대표 이미지가 먼저다 */
-  shareImage: { path: "/assets/img/share.png", width: 1200, height: 630 },
+  shareImage: { path: shareImage || SHARE_PATH, ...SHARE_SIZE },
   /** 글 아래에 적는 글의 라이선스 */
   license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
 } as const;

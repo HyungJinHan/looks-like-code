@@ -36,5 +36,5 @@ export const aboutStore = createStore<AboutDraft>("admin-about:", (draft) => {
   const { body, ...profile } = draft.document;
   return typeof body === "string" ? { ...draft, document: { ...parseProfile(JSON.stringify(profile)), body } } : null;
 });
-export const blogStore = createStore<BlogDraft>("admin-blog:", (draft) => (typeof draft.document?.commentCode === "string" ? draft : null));
+export const blogStore = createStore<BlogDraft>("admin-blog:", (draft) => (typeof draft.document?.commentCode === "string" && typeof draft.document.hasOwnShare === "boolean" ? draft : null));
 export const removalStore = createStore<Removal>("admin-removal:", (removal) => (removal.sha ? removal : null));

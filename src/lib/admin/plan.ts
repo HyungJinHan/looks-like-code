@@ -8,7 +8,7 @@ import { toSettings, type BlogForm } from "./blog-form";
 import { filePath, savedFiles, type Change } from "./changes";
 import { toDocument, type PostDocument } from "./document";
 import { contentSha, readFile, type FileChange, type RepoFile } from "./github";
-import { ABOUT_PREFIX, nextNumber, photoPrefix } from "./photos/library";
+import { ABOUT_PREFIX, ICON_PREFIX, nextNumber, photoPrefix, SHARE_PREFIX } from "./photos/library";
 import type { LocalPhoto } from "./photos/store";
 import type { ManagedPost } from "./posts";
 import { tidy, writeSource } from "./source";
@@ -98,10 +98,16 @@ async function planAbout({ draft, sha }: Extract<Change, { kind: "about" }>, rep
   return { texts, about, photos, files: [...changed.map(({ path, after }) => ({ path, content: after })), ...toFiles(photos)] };
 }
 
-async function planBlog({ draft, sha }: Extract<Change, { kind: "blog" }>, token: string): Promise<Plan> {
+async function planBlog({ draft, sha }: Extract<Change, { kind: "blog" }>, repository: Repository, token: string): Promise<Plan> {
   const before = await readFile(token, sha);
-  const after = writeSettings(toSettings(draft.document));
-  return { texts: [{ path: BLOG_FILE, before, after }], blog: draft.document, photos: [], files: [{ path: BLOG_FILE, content: after }] };
+  const { shareImage, icon, ...settings } = toSettings(draft.document);
+  const [share, icons] = await Promise.all([
+    placePhotos({ uses: (path) => path === shareImage, prefix: SHARE_PREFIX }, repository),
+    placePhotos({ uses: (path) => path === icon, prefix: ICON_PREFIX }, repository),
+  ]);
+  const after = writeSettings({ ...settings, shareImage: rename(shareImage, share), icon: rename(icon, icons) });
+  const photos = [...share, ...icons];
+  return { texts: [{ path: BLOG_FILE, before, after }], blog: draft.document, photos, files: [{ path: BLOG_FILE, content: after }, ...toFiles(photos)] };
 }
 
 const toFiles = (photos: UsedPhoto[]): FileChange[] => photos.map(({ photo, path }) => ({ path: path.slice(1), content: photo.blob }));
@@ -127,7 +133,7 @@ export async function makePlan(change: Change, repository: Repository, token: st
     };
   }
   if (change.kind === "about") return planAbout(change, repository, token);
-  if (change.kind === "blog") return planBlog(change, token);
+  if (change.kind === "blog") return planBlog(change, repository, token);
   const { id, draft, post } = change;
   const now = toKstIso(new Date()).slice(0, 19).replace("T", " ");
   const { document, used } = await placePostPhotos(tidy(draft.document), id, repository);

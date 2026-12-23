@@ -21,8 +21,8 @@
   "scripts": {
     "dev": "next dev -p 4871",
     "build": "next build",
-    "predev": "node scripts/copy-static.mjs && tsx scripts/make-images.ts",
-    "prebuild": "node scripts/copy-static.mjs && tsx scripts/make-images.ts",
+    "predev": "node scripts/copy-static.mjs && tsx scripts/make-icons.ts && tsx scripts/make-images.ts",
+    "prebuild": "node scripts/copy-static.mjs && tsx scripts/make-icons.ts && tsx scripts/make-images.ts",
     "postbuild": "node scripts/fix-paths.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -32,6 +32,7 @@
     "release:notes": "tsx scripts/release-notes.ts"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@giscus/react": "^3.1.0",
     "clsx": "^2.1.1",
     "dompurify": "^3.5.2",

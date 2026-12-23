@@ -8,6 +8,10 @@ import { t } from "@/lib/i18n";
 const settingsSchema = z.strictObject({
   title: z.string(),
   description: z.string(),
+  /** 주소를 메신저에 보낼 때 나오는 그림. 비워 두면 제목과 정보로 만든다 */
+  shareImage: z.string().default(""),
+  /** 정사각형 그림 하나. 비워 두면 assets/img/favicons 를 그대로 쓴다 */
+  icon: z.string().default(""),
   /** 맨 앞의 것으로 만들고, 둘 이상이면 방문자가 고를 수 있다 */
   languages: z.array(z.enum(["ko", "en", "ja"])).min(1),
   /** giscus.app 에서 만든 값. 댓글은 GitHub Discussions 에 글 주소로 저장된다 */

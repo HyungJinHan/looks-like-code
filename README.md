@@ -32,11 +32,11 @@ http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 | 위치 | 내용 |
 | :-- | :-- |
 | `src/config/site.ts` | 주소, 글의 라이선스, 카테고리와 태그의 번역 |
-| `src/config/blog.json` | 제목, 소개, 화면의 언어, 댓글·조회수·광고. 글 관리의 **블로그 설정**에서도 바꿉니다 |
+| `src/config/blog.json` | 제목, 소개, 공유 그림, 파비콘, 화면의 언어, 댓글·조회수·광고. 글 관리의 **블로그 설정**에서도 바꿉니다 |
 | `src/locales/` | 메뉴와 버튼의 영어·일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
 | `src/config/profile.json` · `about.md` | 이름, 링크, 정보 화면의 글 |
 | `src/config/admin.ts` | 글 관리 연결. 순서는 [여기](_posts/guide/2026-12-23-connecting-admin.md)에 있습니다 |
-| `assets/img/` | 로고, 프로필 사진, 파비콘, 공유 그림 |
+| `assets/img/` | 로고, 프로필 사진 |
 | `src/static/` | 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
 | `_posts/` | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다. `글.en.md`·`글.ja.md`는 그 글의 번역입니다 |
 

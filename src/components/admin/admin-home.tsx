@@ -9,7 +9,7 @@ import { useRoute } from "@/hooks/use-route";
 import type { Session } from "@/lib/admin/auth";
 import { removedFiles, toChanges, toAboutChange, toBlogChange } from "@/lib/admin/changes";
 import type { Content } from "@/lib/admin/content";
-import { createId, draftStore, aboutStore } from "@/lib/admin/drafts";
+import { createId, draftStore, aboutStore, blogStore } from "@/lib/admin/drafts";
 import { photoStore } from "@/lib/admin/photos/store";
 import type { RepoFile } from "@/lib/admin/github";
 import { editPath } from "@/lib/admin/route";
@@ -66,7 +66,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
   const [lastId, setLastId] = useState<string>();
   if (target && target.id !== lastId) setLastId(target.id);
   useEffect(() => {
-    photoStore.sweep([...draftStore.all(), ...aboutStore.all()].map(({ id }) => id)).catch(() => {});
+    photoStore.sweep([...draftStore.all(), ...aboutStore.all(), ...blogStore.all()].map(({ id }) => id)).catch(() => {});
   }, []);
   const list = useScrollMemory(isList);
 

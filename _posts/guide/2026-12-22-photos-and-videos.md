@@ -65,7 +65,7 @@ image:
   alt: 무엇이 보이는 사진인지
 ```
 
-적지 않으면 메신저에는 블로그의 공유 그림(`assets/img/share.png`)이 나옵니다.
+적지 않으면 메신저에는 [블로그의 공유 그림]({{site.url}}/posts/profile-and-images/)이 나옵니다.
 
 ## 유튜브 영상
 

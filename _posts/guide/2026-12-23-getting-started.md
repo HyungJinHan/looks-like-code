@@ -37,7 +37,8 @@ url: "https://내아이디.github.io",
 | :-- | :-- |
 | 이름, 직업, 링크, 이메일 | `src/config/profile.json` |
 | 정보 화면의 글 | `src/config/about.md` |
-| 로고, 프로필 사진, 공유 그림, 파비콘 | `assets/img/` |
+| 로고, 프로필 사진 | `assets/img/` |
+| 공유 그림, 파비콘 | 글 관리의 **블로그 설정** |
 
 자세한 것은 [정보 화면과 로고 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
 

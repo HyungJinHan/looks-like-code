@@ -9,10 +9,12 @@ import { readComments, type BlogForm, type Field as FieldName } from "@/lib/admi
 import { LANGUAGES, type Language } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 import { FIELD } from "../editor/field";
+import { Note } from "./note";
+import { PicturesField } from "./pictures-field";
 
-type FormProps = { form: BlogForm; /** 잘못 적은 칸과 그 까닭 */ mistakes: Partial<Record<FieldName, string>>; onChange: (change: Partial<BlogForm>) => void };
+type FormProps = { form: BlogForm; /** 잘못 적은 칸과 그 까닭 */ mistakes: Partial<Record<FieldName, string>>; token: string; onExpire: () => void; onChange: (change: Partial<BlogForm>) => void };
 
-export function BlogSettingsForm({ form, mistakes, onChange }: FormProps) {
+export function BlogSettingsForm({ form, mistakes, token, onExpire, onChange }: FormProps) {
   const { t } = useTranslation();
   return (
     <>
@@ -26,6 +28,9 @@ export function BlogSettingsForm({ form, mistakes, onChange }: FormProps) {
         onValue={(description) => onChange({ description })}
       />
       <LanguagesField languages={form.languages} onChange={(languages) => onChange({ languages })} />
+
+      <Heading>{t("공유 그림과 아이콘")}</Heading>
+      <PicturesField form={form} token={token} onExpire={onExpire} onChange={onChange} />
 
       <Heading>{t("글 아래")}</Heading>
       <SwitchField
@@ -78,13 +83,6 @@ export function BlogSettingsForm({ form, mistakes, onChange }: FormProps) {
 const Heading = ({ isFirst, children }: { isFirst?: boolean; children: ReactNode }) => (
   <h2 className={cn("mb-3 text-lg font-bold text-text-strong lg:mb-2.5 lg:text-[17px]", !isFirst && "mt-7.5 lg:mt-7")}>{children}</h2>
 );
-
-const Note = ({ id, problem, children }: { id: string; problem?: string; children?: ReactNode }) =>
-  (problem || children) && (
-    <p id={id} role={problem ? "alert" : undefined} className={cn("mt-1.5 text-sm leading-relaxed lg:text-[13px]", problem ? "text-hash" : "text-text-dim")}>
-      {problem ?? children}
-    </p>
-  );
 
 type FieldProps = Omit<ComponentProps<"input">, "onChange"> & { label: string; help?: string; problem?: string; onValue: (value: string) => void };
 
