@@ -22,7 +22,7 @@ export const BLOG = { href: "/", target: "_blank", rel: "noopener" };
 
 type AdminShellProps = {
   account: Account;
-  screen: "list" | "edit" | "changes" | "about";
+  screen: "list" | "edit" | "changes" | "update" | "about";
   /** 아직 올리지 않은 것의 수 */
   changeCount?: number;
   /** 목록에서 글 쓰기 메뉴를 누르면 갈 곳 */
@@ -60,7 +60,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
             ) : (
               editPath && <SideLink icon="files" label={t("글 쓰기")} href={editPath} />
             )}
-            <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes"}>
+            <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes" || screen === "update"}>
               {changeCount > 0 && (
                 <span
                   aria-hidden="true"

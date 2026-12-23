@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
-import { template, templateLinks } from "@/config/template";
+import { template } from "@/config/template";
+import { UPDATE_PATH } from "@/lib/admin/route";
 import type { Notice } from "@/lib/template/notice";
 import { particleOf } from "@/lib/template/versions";
 import { cn } from "@/lib/utils";
@@ -31,8 +32,8 @@ export const NewsToast = ({ notice: { kind, to }, onDetail, onClose }: NewsToast
         .join(", ")}
     >
       {kind === "available" && (
-        <a href={templateLinks.updating} target="_blank" rel="noopener" className={cn(ACTION, "bg-selected text-text-strong")}>
-          {t("가져오는 방법")}
+        <a href={UPDATE_PATH} onClick={onClose} className={cn(ACTION, "bg-selected text-text-strong")}>
+          {t("업데이트")}
         </a>
       )}
       <button type="button" onClick={onDetail} className={cn(ACTION, "bg-primary text-white")}>
