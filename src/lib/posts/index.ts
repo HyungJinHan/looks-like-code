@@ -28,6 +28,8 @@ export type Post = {
   description: string;
   categories: string[];
   tags: string[];
+  /** 이 글에만 따로 적은 글쓴이 */
+  author?: string;
   date: Date;
   updatedAt: Date | null;
   pinned: boolean;
@@ -102,6 +104,7 @@ export const getPosts = cache((): Post[] => {
       description: data.description,
       categories: data.categories,
       tags: data.tags,
+      author: data.author,
       date: parseKst(data.date ?? name.date),
       updatedAt: updated.get(file) ?? null,
       pinned: data.pin,

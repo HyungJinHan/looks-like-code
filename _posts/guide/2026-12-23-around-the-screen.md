@@ -2,10 +2,11 @@
 title: "화면 둘러보기"
 description: "탐색기, 검색, 터미널과 단축키"
 date: 2026-12-23 11:20:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 시작하기]
 tags: [터미널, 단축키]
 image:
-  path: /assets/img/posts/around-the-screen/cover.png
+  path: /assets/img/posts/around-the-screen/cover.gif
   alt: ""
 ---
 

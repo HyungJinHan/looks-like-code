@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useDrafts, useAboutDraft, useBlogDraft, useRemovals } from "@/hooks/use-drafts";
+import { useDrafts, useAboutDraft, useBlogDraft, useRemovals, useVisibilities } from "@/hooks/use-drafts";
 import { useTemplateUpdate } from "@/hooks/use-template-update";
 import { usePublish } from "@/hooks/use-publish";
 import { useRoute } from "@/hooks/use-route";
@@ -12,6 +12,7 @@ import type { Content } from "@/lib/admin/content";
 import { createId, draftStore, aboutStore, blogStore } from "@/lib/admin/drafts";
 import { photoStore } from "@/lib/admin/photos/store";
 import type { RepoFile } from "@/lib/admin/github";
+import type { ManagedPost } from "@/lib/admin/posts";
 import { editPath } from "@/lib/admin/route";
 import { findTarget, toRows } from "@/lib/admin/rows";
 import type { Calendar } from "@/lib/archive/calendar";
@@ -48,12 +49,17 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
   const { t } = useTranslation();
   const written = useDrafts();
   const removals = useRemovals();
+  const visibilities = useVisibilities();
   const aboutDraft = useAboutDraft();
   const blogDraft = useBlogDraft();
-  const changes = [...toChanges(saved, written, removals), ...toAboutChange(aboutDraft, aboutSha), ...toBlogChange(blogDraft, blogSha)];
+  const changes = [...toChanges(saved, written, removals, visibilities), ...toAboutChange(aboutDraft, aboutSha), ...toBlogChange(blogDraft, blogSha)];
   // 지우기로 한 글은 올리기 전에도 목록에서 뺀다
   const removed = new Set(changes.flatMap(removedFiles));
-  const posts = saved.filter(({ file }) => !removed.has(file));
+  const visibility = changes.find((change) => change.kind === "visibility");
+  const switched = new Set(visibility?.posts.map(({ file }) => file));
+  const posts = saved
+    .filter(({ file }) => !removed.has(file))
+    .map((post): ManagedPost => (visibility && switched.has(post.file) ? { ...post, status: visibility.published ? "published" : "private" } : post));
   const drafts = written.filter(({ id }) => !removed.has(id));
   const route = useRoute();
   const target = findTarget(route.screen === "edit" ? route.id : null, posts, drafts);
@@ -89,7 +95,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           }
         >
           <ListScreen account={account} onNew={openNew} changeCount={changes.length}>
-            <PostList rows={rows} samples={untouched} removedSamples={changes.find((change) => change.kind === "samples")} onNew={openNew} />
+            <PostList rows={rows} samples={untouched} removedSamples={changes.find((change) => change.kind === "samples")} visibility={visibility} onNew={openNew} />
           </ListScreen>
         </AdminShell>
       </div>

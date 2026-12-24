@@ -9,7 +9,7 @@ import { BLOG } from "../admin-shell";
 import { SMALL } from "./notices";
 import { Dot, STATUS, type Status } from "./step-list";
 
-const nameOf = ({ kind, title }: UploadItem) => (kind === "about" ? t("정보 화면") : kind === "blog" ? t("블로그 설정") : kind === "samples" ? t("템플릿의 예시 글") : t("«{{title}}» 글", { title }));
+const nameOf = ({ kind, title }: UploadItem) => (kind === "about" ? t("정보 화면") : kind === "blog" ? t("블로그 설정") : kind === "samples" || kind === "visibility" ? t("템플릿의 예시 글") : t("«{{title}}» 글", { title }));
 
 /** 앞의 것이 어느 배포에 담겼는지 */
 const nameOfAll = (items: UploadItem[]) => (items.length > 1 ? t("뒤에 올린 {{count}}개", { count: items.length }) : nameOf(items[0]));

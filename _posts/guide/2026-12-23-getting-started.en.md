@@ -5,7 +5,7 @@ description: "Create a repository, put it on the internet, and change the title"
 
 Steps 1 to 3 are all you need to open your blog. You do not need your own domain. Read the rest when you need it.
 
-This is a sample post. When you have finished reading, press **Delete all sample posts** in the post manager, or delete every file in the `_posts` folder, and start writing your own.
+This is a sample post. When you have finished reading, open the post list in the post manager and press **Make all private** to keep the sample posts for later, or **Delete all**. If you have not connected the post manager, delete every file in the `_posts` folder and start writing your own.
 
 ## 1. Create a repository
 

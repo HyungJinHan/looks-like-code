@@ -2,10 +2,11 @@
 title: "글 쓰기"
 description: "파일 이름과 머리말, 자주 쓰는 문법"
 date: 2026-12-22 12:00:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 글쓰기]
 tags: [마크다운, 문법]
 image:
-  path: /assets/img/posts/writing-posts/cover.png
+  path: /assets/img/posts/writing-posts/cover.gif
   alt: ""
 ---
 
@@ -105,5 +106,7 @@ description: "File names, front matter and common syntax"
 | `pin: true` | 홈 맨 위에 고정 |
 | `done: false` | 글은 열리지만 홈 목록에서 빠짐 |
 | `published: false` | 블로그에 만들지 않음 |
+
+글쓴이는 정보 화면의 이름으로 나옵니다. 글 하나만 다르게 하려면 `author: 이름`을 적습니다.
 
 `published: false`로 감춘 글도 저장소가 공개라면 GitHub에서는 보입니다.

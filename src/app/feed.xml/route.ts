@@ -22,7 +22,7 @@ export function GET() {
 <updated>${toKstIso(post.updatedAt ?? post.date)}</updated>
 <id>${url}</id>
 <content type="text/html" src="${url}"/>
-<author><name>${site.author}</name></author>
+<author><name>${escapeXml(post.author ?? site.author)}</name></author>
 ${post.categories.map((name) => `<category term="${escapeXml(name)}"/>`).join("\n")}
 <summary>${escapeXml(post.description)}</summary>
 </entry>`;

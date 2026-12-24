@@ -2,10 +2,11 @@
 title: "정보 화면과 사진 바꾸기"
 description: "이름과 링크, 소개 글, 공유 그림과 파비콘을 내 것으로"
 date: 2026-12-23 11:50:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 시작하기]
 tags: [프로필, 설정]
 image:
-  path: /assets/img/posts/profile-and-images/cover.png
+  path: /assets/img/posts/profile-and-images/cover.gif
   alt: ""
 ---
 

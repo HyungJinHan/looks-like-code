@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
-import type { SamplesChange } from "@/lib/admin/changes";
+import type { SamplesChange, VisibilityChange } from "@/lib/admin/changes";
 import { toDeletion } from "@/lib/admin/discard";
 import { editPath } from "@/lib/admin/route";
 import type { PostStatus } from "@/lib/admin/posts";
@@ -21,9 +21,9 @@ const FILTERS: { label: string; status?: PostStatus }[] = [
   { label: "비공개", status: "private" },
 ];
 
-type PostListProps = { rows: Row[]; samples: Row[]; removedSamples?: SamplesChange; onNew: () => void };
+type PostListProps = { rows: Row[]; samples: Row[]; removedSamples?: SamplesChange; visibility?: VisibilityChange; onNew: () => void };
 
-export function PostList({ rows, samples, removedSamples, onNew }: PostListProps) {
+export function PostList({ rows, samples, removedSamples, visibility, onNew }: PostListProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<PostStatus>();
@@ -61,7 +61,7 @@ export function PostList({ rows, samples, removedSamples, onNew }: PostListProps
           className="h-11 w-full rounded border border-field-line bg-field px-3 text-base outline-none placeholder:text-text-dim focus:border-accent lg:h-8 lg:w-[300px] lg:text-sm"
         />
       </div>
-      <Samples rows={rows} samples={samples} removed={removedSamples} onAsk={setDeleting} />
+      <Samples rows={rows} samples={samples} removed={removedSamples} visibility={visibility} isPrivateList={status === "private"} onAsk={setDeleting} />
       {rows.length > 0 && <PostListColumns />}
       <ul>
         {found.map((row) => (

@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n";
 import type { Change } from "./changes";
-import { draftStore, ABOUT_ID, aboutStore, BLOG_ID, blogStore, removalStore } from "./drafts";
+import { draftStore, ABOUT_ID, aboutStore, BLOG_ID, blogStore, removalStore, visibilityStore } from "./drafts";
 import { photoStore } from "./photos/store";
 import { unpick } from "./picks";
 import type { Row } from "./rows";
@@ -14,11 +14,12 @@ export function discardDraft(id: string) {
   photoStore.removeOf(id).catch(() => {});
 }
 
-/** 지우기로 한 글을 목록에 되돌린다 */
+/** 지우거나 공개를 바꾸기로 한 글을 되돌린다 */
 export function restore(change: Change) {
   unpick([change]);
   if (change.kind === "delete") removalStore.remove(change.id);
   if (change.kind === "samples") for (const { id } of change.removals) removalStore.remove(id);
+  if (change.kind === "visibility") for (const { id } of change.items) visibilityStore.remove(id);
 }
 
 /** 글을 지울 때 묻는 말과 할 일. GitHub 에 있는 글은 «변경 사항»에서 지운다 */
