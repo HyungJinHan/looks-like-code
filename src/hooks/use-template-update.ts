@@ -138,7 +138,7 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
     running.current?.abort();
     const { signal } = (running.current = new AbortController());
     // 배포하는 파일에 체험용 코드가 들어가지 않게 조건을 여기에 바로 적는다
-    if (process.env.NODE_ENV === "development") remote.current = (await import("@/lib/update/sample")).createSample(sample, installed);
+    if (process.env.NEXT_PUBLIC_DEMO) remote.current = (await import("@/lib/update/sample")).createSample(sample, installed);
     else remote.current = createRemote(() => latestToken.current);
     if (!signal.aborted) await load(signal);
   });

@@ -112,7 +112,7 @@ https://api.github.com/users/내아이디
 
 내 블로그 주소 뒤에 `/admin/`을 붙여 열고 **GitHub로 로그인**을 누릅니다. 글 목록이 나오면 성공입니다.
 
-> 연결하기 전에 써 보고 싶으면 내 컴퓨터에서 `npm run dev`를 실행하고 `http://localhost:4871/admin/`을 엽니다.
+> 연결하기 전에 써 보고 싶으면 [설명 사이트의 글 관리 체험](https://template.hyungjinhan.com/admin/){: target="_blank" }을 엽니다. 내 글로 써 보려면 내 컴퓨터에서 `npm run dev`를 실행하고 `http://localhost:4871/admin/`을 엽니다.
 {: .prompt-tip }
 
 ## 잘 안 될 때

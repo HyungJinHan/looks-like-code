@@ -19,6 +19,7 @@ export const isTemplateSite = deployment.repo.toLowerCase() === template.repo.to
 export const templateLinks = {
   releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,
   olderReleases: `https://github.com/${template.repo}/releases`,
+  starting: `${template.site}/posts/getting-started/`,
   updating: `${template.site}/posts/updating/`,
   /** 내 블로그 주소와 계정을 함께 보내, 설명 글이 예시 대신 내 값을 보이게 한다 */
   connecting: `${template.site}/posts/connecting-admin/${deployment.url && !isTemplateSite ? `?${new URLSearchParams({ blog: deployment.url, account: deployment.repo.split("/")[0] })}` : ""}`,

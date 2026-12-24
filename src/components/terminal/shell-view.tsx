@@ -5,7 +5,7 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useRootData } from "@/hooks/use-root-data";
 import { runInTerminal } from "@/hooks/use-terminal";
-import { prompt, type Line, type Span, type Tone } from "@/lib/terminal/commands";
+import { prompt, promptHeading, type Line, type Span, type Tone } from "@/lib/terminal/commands";
 import { cn } from "@/lib/utils";
 import type { ShellSession } from "./use-shell-session";
 import { useTypedCommand } from "./use-typed-command";
@@ -18,12 +18,14 @@ const TONE: Record<Tone, string> = {
   link: "text-link",
   error: "text-hash",
   mark: "bg-selected text-text-strong",
+  here: "font-bold text-link",
+  rule: "mx-2.5 flex-1 border-t border-text-dim/60",
 };
 
 export function ShellView({ session }: { session: ShellSession }) {
   const { t } = useTranslation();
   const os = useRootData("os", "mac");
-  const { lines, input, cwd, setInput, submit, fill, recall, clear } = session;
+  const { lines, input, cwd, folders, setInput, submit, fill, recall, clear } = session;
   const field = useRef<HTMLInputElement>(null);
   const request = useTypedCommand(session);
 
@@ -50,9 +52,10 @@ export function ShellView({ session }: { session: ShellSession }) {
     <>
       <div role="log">
         {lines.map((line, index) => (
-          <div key={index} className="wrap-anywhere whitespace-pre-wrap">
-            <Spans line={line} onFill={setInput} />
-          </div>
+          <Row key={index} line={line} onFill={setInput} />
+        ))}
+        {promptHeading(os, { folders, cwd }).map((line, index) => (
+          <Row key={`heading ${index}`} line={line} />
         ))}
       </div>
       <div className="flex">
@@ -75,6 +78,15 @@ export function ShellView({ session }: { session: ShellSession }) {
     </>
   );
 }
+
+const isHeading = (line: Line) => line.some(({ tone }) => tone === "rule");
+
+/** 지금 폴더를 적는 줄은 오른쪽 끝까지 선을 긋는다 */
+const Row = ({ line, onFill }: { line: Line } & OnFill) => (
+  <div className={isHeading(line) ? "flex items-center pt-1 whitespace-pre first:pt-0" : "wrap-anywhere whitespace-pre-wrap"}>
+    <Spans line={line} onFill={onFill} />
+  </div>
+);
 
 type OnFill = { onFill?: (command: string) => void };
 

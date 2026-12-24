@@ -3,7 +3,7 @@ import { nameOf, t } from "@/lib/i18n";
 import type { ExplorerFolder, ExplorerPost } from "@/lib/posts/explorer-tree";
 import type { RootData } from "@/lib/preferences";
 
-export type Tone = "text" | "dim" | "string" | "folder" | "link" | "error" | "mark";
+export type Tone = "text" | "dim" | "string" | "folder" | "link" | "error" | "mark" | "here" | "rule";
 export type Span = { text: string; tone: Tone; href?: string; /** 뒤의 글을 나란히 맞춘다 */ isWide?: boolean; /** 누르면 대신 친다. 빈칸으로 끝나면 나머지를 기다린다 */ command?: string };
 export type Line = Span[];
 export type Owner = { name: string; job: string; tagline: string };
@@ -64,8 +64,17 @@ const HOST = site.title.trim().replace(/\s+/g, "-");
 export function prompt(os: System, folders: string[]): Line {
   const cwd = folders.map((name) => nameOf(name));
   if (os === "windows") return [span(`PS C:\\${[HOST, ...cwd].join("\\")}> `)];
-  if (os === "linux") return [span(`guest@${HOST}`, "string"), span(":"), span(["~", ...cwd].join("/"), "link"), span("$ ")];
-  return [span([HOST, ...cwd].join("/"), "string"), span(" % ", "dim")];
+  return [span("❯ ", "string")];
+}
+
+/** 명령을 치는 줄 위에 지금 폴더와 글의 수를 적는다. PowerShell 은 한 줄에 함께 적는다 */
+export function promptHeading(os: System, { folders, cwd }: Place): Line[] {
+  if (os === "windows") return [];
+  const path = [HOST, ...cwd.map((name) => nameOf(name))];
+  const parents = ["~", ...path.slice(0, -1)];
+  const inside = here({ folders, cwd });
+  const count = allPosts(inside.folders).length + inside.posts.length;
+  return [[span(`${parents.join("/")}/`, "link"), span(path.at(-1)!, "here"), span(" main", "string"), span("", "rule"), span(t("글 {{count}}개", { count }), "dim")]];
 }
 
 /** 폴더 안에 바로 있는 것. 맨 위에는 글이 없다 */
