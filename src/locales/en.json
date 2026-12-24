@@ -1,4 +1,6 @@
 {
+  "새 소식이 열리지 않던 문제 고치기": "What's new opens everywhere",
+  "글 목록이 아닌 화면에서 톱니의 «새 소식»을 눌러도 창이 열리지 않던 문제": "What's new in the gear menu did not open outside the post list",
   "업데이트 끝난 뒤의 안내와 되돌리기": "After an update",
   "업데이트가 끝나면 알림": "A notice when the update is done",
   "업데이트가 끝나면 화면 위에 알림과 폭죽이 나와요. 바로 새로고침해서 새 버전으로 열 수 있어요.": "When an update finishes, a notice and some confetti appear at the top. Reload from there to open the new version.",

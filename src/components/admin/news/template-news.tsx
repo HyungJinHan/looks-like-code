@@ -39,12 +39,22 @@ export function TemplateNews({ installed, token, canNotify, children }: Template
   const [memory, setMemory] = useState<Memory>(readMemory);
   const [toast, setToast] = useState<Notice | null>(null);
   const [dialog, setDialog] = useState<News | null>(null);
+  /** 메뉴에서 직접 연 것은 어느 화면에서나 보인다 */
+  const [isAsked, setIsAsked] = useState(false);
   const newer = findNewer(installed.version, memory);
   const checkedAt = useRef(0);
 
   const save = (changes: Memory) => {
     remember(changes);
     setMemory(readMemory());
+  };
+  const ask = (news: News) => {
+    setIsAsked(true);
+    setDialog(news);
+  };
+  const close = () => {
+    setIsAsked(false);
+    setDialog(null);
   };
   const announce = () => {
     const notice = findNotice(installed, readMemory());
@@ -71,8 +81,8 @@ export function TemplateNews({ installed, token, canNotify, children }: Template
   const context: NewsContext = {
     installed: installed.version,
     newer,
-    openNews: () => setDialog({ kind: "news", to: installed }),
-    openNewer: () => newer && setDialog({ kind: "available", from: installed.version, to: newer }),
+    openNews: () => ask({ kind: "news", to: installed }),
+    openNewer: () => newer && ask({ kind: "available", from: installed.version, to: newer }),
   };
   return (
     <Context value={context}>
@@ -87,15 +97,15 @@ export function TemplateNews({ installed, token, canNotify, children }: Template
           onClose={() => setToast(null)}
         />
       )}
-      {dialog && canNotify && (
+      {dialog && (isAsked || canNotify) && (
         <NewsDialog
           news={dialog}
           token={token}
           onMute={() => {
             save({ muted: dialog.to.version });
-            setDialog(null);
+            close();
           }}
-          onClose={() => setDialog(null)}
+          onClose={close}
         />
       )}
     </Context>

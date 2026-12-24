@@ -29,6 +29,12 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.1",
+    date: "2026-12-25",
+    title: "새 소식이 열리지 않던 문제 고치기",
+    sections: [{ kind: "fix", items: [{ text: "글 목록이 아닌 화면에서 톱니의 «새 소식»을 눌러도 창이 열리지 않던 문제" }] }],
+  },
+  {
     version: "1.3.0",
     date: "2026-12-25",
     title: "업데이트 끝난 뒤의 안내와 되돌리기",
