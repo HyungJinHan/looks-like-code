@@ -78,7 +78,7 @@ function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirs
           width={120}
           height={66}
           loading={isFirst ? "eager" : "lazy"}
-          className="h-[52px] w-19 shrink-0 rounded bg-white object-contain sm:h-[66px] sm:w-30"
+          className="h-auto max-h-[52px] w-19 shrink-0 rounded bg-white object-contain sm:max-h-[66px] sm:w-30"
         />
       )}
     </PostLink>

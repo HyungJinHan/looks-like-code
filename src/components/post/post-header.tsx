@@ -73,7 +73,7 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
             {...getImageSources(post.image.path)}
             fetchPriority={isExample ? undefined : "high"}
             loading={isExample ? "lazy" : undefined}
-            className="h-[200px] w-full rounded-md bg-white object-contain lg:h-[340px]"
+            className="mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-md bg-white lg:max-h-[340px]"
           />
         </div>
       )}
