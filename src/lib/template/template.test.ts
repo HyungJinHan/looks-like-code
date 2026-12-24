@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { Release } from "@/lib/releases";
 import { newIssueUrl, toPosted } from "./contact";
-import { findNewer, findNotice, isCheckNeeded } from "./notice";
+import { findNewer, findNotice } from "./notice";
 import { compareVersions, isFeature, releasesBetween, toVersionInfo, particleOf } from "./versions";
 
 const info = (version: string) => ({ version, added: 0, fixed: 0 });
@@ -50,13 +50,6 @@ test("알리지 말라고 한 버전은 점도 찍지 않는다", () => {
   expect(findNewer("1.0.0", { latest: info("1.1.0") })?.version).toBe("1.1.0");
   expect(findNewer("1.0.0", { latest: info("1.1.0"), muted: "1.1.0" })).toBeNull();
   expect(findNewer("1.0.0", { latest: info("1.2.0"), muted: "1.1.0" })?.version).toBe("1.2.0");
-});
-
-test("하루에 한 번만 확인한다", () => {
-  const now = Date.now();
-  expect(isCheckNeeded({}, now)).toBe(true);
-  expect(isCheckNeeded({ checkedAt: now - 1000 }, now)).toBe(false);
-  expect(isCheckNeeded({ checkedAt: now - 25 * 3600_000 }, now)).toBe(true);
 });
 
 test("문의에는 PR 과 종류를 모르는 이슈를 뺀다", () => {

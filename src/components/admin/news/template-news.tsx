@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { createContext, useContext, useEffect, useEffectEvent, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { fetchLatest } from "@/lib/template/fetch";
-import { findNewer, findNotice, isCheckNeeded, readMemory, remember, type Memory, type Notice } from "@/lib/template/notice";
+import { findNewer, findNotice, readMemory, remember, type Memory, type Notice } from "@/lib/template/notice";
 import type { VersionInfo } from "@/lib/template/versions";
 import { NewsToast } from "./news-toast";
 import type { News } from "./news-dialog";
@@ -23,6 +23,9 @@ export function useTemplateNews() {
   return news;
 }
 
+/** 열어 둔 채 목록을 오갈 때 이보다 자주 묻지 않는다 */
+const SHORTEST = 10 * 60_000;
+
 type TemplateNewsProps = {
   installed: VersionInfo;
   /** 지금 알려도 되는지. 글을 쓰는 중에는 알리지 않고 목록으로 돌아올 때까지 미룬다 */
@@ -30,12 +33,13 @@ type TemplateNewsProps = {
   children: ReactNode;
 };
 
-/** 템플릿의 새 버전을 하루에 한 번 확인해 알린다. 확인하지 못하면 아무것도 보이지 않는다 */
+/** 글 관리를 열 때마다 템플릿의 새 버전을 확인하고, 버전마다 한 번만 알린다. 확인하지 못하면 아무것도 보이지 않는다 */
 export function TemplateNews({ installed, canNotify, children }: TemplateNewsProps) {
   const [memory, setMemory] = useState<Memory>(readMemory);
   const [toast, setToast] = useState<Notice | null>(null);
   const [dialog, setDialog] = useState<News | null>(null);
   const newer = findNewer(installed.version, memory);
+  const checkedAt = useRef(0);
 
   const save = (changes: Memory) => {
     remember(changes);
@@ -48,13 +52,13 @@ export function TemplateNews({ installed, canNotify, children }: TemplateNewsPro
     return notice !== null;
   };
   const check = useEffectEvent(async () => {
-    if (announce() || !isCheckNeeded(readMemory(), Date.now())) return;
-    remember({ checkedAt: Date.now() });
+    if (announce() || Date.now() - checkedAt.current < SHORTEST) return;
+    checkedAt.current = Date.now();
     try {
       remember({ latest: await fetchLatest() });
       announce();
     } catch {
-      // 연결이 끊겼으면 다음 날 다시 확인한다
+      // 연결이 끊겼으면 다음에 다시 확인한다
     }
   });
   useEffect(() => {
