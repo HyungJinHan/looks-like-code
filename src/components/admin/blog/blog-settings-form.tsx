@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Switch } from "@/components/ui/switch";
 import { admin } from "@/config/admin";
-import { readComments, type BlogForm, type Field as FieldName } from "@/lib/admin/blog-form";
+import { hasAds, readComments, type BlogForm, type Field as FieldName } from "@/lib/admin/blog-form";
 import { LANGUAGES, type Language } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 import { FIELD } from "../editor/field";
@@ -59,6 +59,15 @@ export function BlogSettingsForm({ form, mistakes, token, onExpire, onChange }: 
         problem={mistakes.adsenseClient}
         onValue={(adsenseClient) => onChange({ adsenseClient })}
       />
+      <div className="mb-4 border-b">
+        <SwitchField
+          label={t("광고 차단 안내")}
+          help={[t("광고를 막아 둔 방문자에게 글을 가리지 않고 한 번 부탁합니다. 닫으면 일주일 동안 나오지 않습니다."), !hasAds(form) && t("애드센스 번호를 적으면 켤 수 있습니다.")].filter(Boolean).join(" ")}
+          checked={hasAds(form) && Boolean(form.adBlockNotice)}
+          disabled={!hasAds(form)}
+          onChange={(adBlockNotice) => onChange({ adBlockNotice })}
+        />
+      </div>
       <Field
         label={t("구글 검색 확인")}
         help={t("서치 콘솔에서 «HTML 태그»로 받은 줄을 그대로 붙여넣으면 됩니다.")}
@@ -145,9 +154,9 @@ function LanguagesField({ languages, onChange }: { languages: Language[]; onChan
   );
 }
 
-type SwitchFieldProps = { label: string; help: string; checked: boolean; onChange: (checked: boolean) => void; children?: ReactNode };
+type SwitchFieldProps = { label: string; help: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void; children?: ReactNode };
 
-function SwitchField({ label, help, checked, onChange, children }: SwitchFieldProps) {
+function SwitchField({ label, help, checked, disabled, onChange, children }: SwitchFieldProps) {
   const id = useId();
   return (
     <div className="border-t">
@@ -160,7 +169,7 @@ function SwitchField({ label, help, checked, onChange, children }: SwitchFieldPr
             {help}
           </p>
         </div>
-        <Switch id={id} describedBy={`${id}-help`} checked={checked} onCheckedChange={onChange} />
+        <Switch id={id} describedBy={`${id}-help`} checked={checked} disabled={disabled} onCheckedChange={onChange} />
       </div>
       {children}
     </div>

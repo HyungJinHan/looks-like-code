@@ -66,6 +66,8 @@ When this is on, every post shows its view count. [myhits](https://myhits.vercel
 
 After Google AdSense approves you, enter the number that starts with `ca-pub-` in **Google AdSense ID**. `ads.txt` is made for you. At an address with a name after it, such as `your-id.github.io/blog`, AdSense cannot find this file. **Auto ads** in AdSense decides where ads appear. The post manager never shows ads.
 
+Turn on **Ad blocker notice** under the ID, and visitors who block ads are asked once, in the corner, to allow them on this blog. It never covers the post, and after it is closed it stays away for a week. It can also appear when ads are blocked for another reason, such as a company network.
+
 ### Turn them on with a file
 
 If you did not connect the post manager, edit [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } directly and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
@@ -80,6 +82,7 @@ If you did not connect the post manager, edit [blog.config.json]({{site.repo}}/b
   },
   "viewCounter": true,
   "adsenseClient": "ca-pub-0000000000000000",
+  "adBlockNotice": true,
   "googleVerification": "verification value"
 },
 ```

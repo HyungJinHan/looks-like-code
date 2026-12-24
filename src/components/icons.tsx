@@ -66,6 +66,11 @@ const PATHS = {
       <path d="M9 6h12M9 12h12M9 18h12M4 6h.5M4 12h.5M4 18h.5"/>
     </>
   ),
+  refresh: (
+    <>
+      <path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6"/>
+    </>
+  ),
   close: (
     <>
       <path d="M6 6l12 12M18 6L6 18"/>

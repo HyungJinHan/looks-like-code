@@ -29,6 +29,19 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.1.0",
+    date: "2026-12-24",
+    title: "광고 차단 안내",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "광고 차단 안내", text: "블로그 설정에서 켜면 광고를 막아 둔 방문자에게 지친 거북이가 구석에서 한 번 부탁해요. 글은 가리지 않고, 닫으면 일주일 동안 나오지 않아요. 처음에는 꺼져 있어요." },
+        ],
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-24",
     title: "첫 버전",
