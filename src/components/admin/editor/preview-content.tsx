@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { PostContent } from "@/components/post/post-content";
 import { AboutContent } from "@/components/section/about-content";
+import { withBase, withBaseInHtml } from "@/config/base-path";
 import { hasKatex } from "@/lib/admin/preview";
 
 /** 각주로 가는 링크는 주소의 # 을 바꾸므로 직접 옮긴다. # 뒤는 글 관리 화면이 쓴다 */
@@ -31,6 +32,8 @@ export function PreviewContent({ html, isAbout, calendar, onImage }: PreviewCont
   const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const [badge, setBadge] = useState<{ top: number; right: number } | null>(null);
+
+  const shown = useMemo(() => withBaseInHtml(html), [html]);
 
   const open = (event: MouseEvent | KeyboardEvent) => {
     const image = onImage && findImage(event.target);
@@ -59,9 +62,8 @@ export function PreviewContent({ html, isAbout, calendar, onImage }: PreviewCont
       className="relative [&_img[data-image]]:cursor-pointer!"
     >
       {/* 수식을 그릴 때만 받는다. precedence 를 주면 받는 동안 React 가 화면을 멈춰, 그때 친 글자가 사라진다 */}
-      {/* eslint-disable-next-line @next/next/no-css-tags */}
-      {hasKatex(html) && <link rel="stylesheet" href="/katex/katex.min.css" />}
-      {isAbout ? <AboutContent html={html} calendar={calendar} /> : <PostContent html={html} />}
+      {hasKatex(html) && <link rel="stylesheet" href={withBase("/katex/katex.min.css")} />}
+      {isAbout ? <AboutContent html={shown} calendar={calendar} /> : <PostContent html={shown} />}
       {badge && (
         <span
           aria-hidden="true"

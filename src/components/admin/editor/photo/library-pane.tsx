@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { useLibrary } from "@/hooks/use-library";
 import { usePhotos } from "@/hooks/use-photos";
 import { fileName, groupPhotos, thumbnailPath } from "@/lib/admin/photos/library";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 import type { Written } from "./types";
 import { FIELD } from "../field";
 import { cn } from "@/lib/utils";
@@ -82,7 +82,7 @@ function Thumbnail({ path, local, chosen, onChoose }: ThumbnailProps) {
   return (
     <button type="button" aria-pressed={chosen} title={path} onClick={() => onChoose(path)} className="group relative min-w-0 text-left outline-none">
       <img
-        src={local ?? toImageUrl(noCopy ? path : thumbnailPath(path))}
+        src={local ?? toPhotoSrc(noCopy ? path : thumbnailPath(path))}
         alt=""
         loading="lazy"
         decoding="async"

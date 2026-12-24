@@ -4,6 +4,9 @@ description: "사진의 크기와 자리, 대표 이미지, 유튜브 영상"
 date: 2026-12-22 10:00:00 +0900
 categories: [사용법, 글쓰기]
 tags: [사진, 동영상, 문법]
+image:
+  path: /assets/img/posts/photos-and-videos/cover.png
+  alt: ""
 ---
 
 ## 글 관리에서 넣기

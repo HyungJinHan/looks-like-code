@@ -19,6 +19,7 @@ import { AboutScreen } from "./about/about-screen";
 import { AdminShell } from "./admin-shell";
 import { BlogScreen } from "./blog/blog-screen";
 import { ChangesScreen } from "./changes/changes-screen";
+import { ContactScreen } from "./contact/contact-screen";
 import { AccountStatus } from "./demo-badge";
 import { EditScreen } from "./editor/edit-screen";
 import { ListScreen } from "./list-screen";
@@ -56,7 +57,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
   const drafts = written.filter(({ id }) => !removed.has(id));
   const route = useRoute();
   const target = findTarget(route.screen === "edit" ? route.id : null, posts, drafts);
-  const isList = !target && !["changes", "update", "about", "blog"].includes(route.screen);
+  const isList = !target && !["changes", "update", "about", "blog", "contact"].includes(route.screen);
   const publisher = usePublish({ posts: saved, token: session.token, renew, refresh, onContent: changeContent, onExpire: expire });
   const isUpdate = route.screen === "update";
   const { installed } = useTemplateNews();
@@ -131,8 +132,11 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           onExpire={expire}
         />
       )}
+      {route.screen === "contact" && (
+        <ContactScreen isList={route.isList} account={account} installed={installed} changeCount={changes.length} editPath={last && editPath(last)} postCount={posts.length} />
+      )}
       {isUpdate && (
-        <UpdateScreen updater={updater} account={account} installed={installed} changeCount={changes.length} editPath={last && editPath(last)} postCount={posts.length} />
+        <UpdateScreen updater={updater} account={account} changeCount={changes.length} editPath={last && editPath(last)} postCount={posts.length} />
       )}
       {route.screen === "changes" && (
         <ChangesScreen

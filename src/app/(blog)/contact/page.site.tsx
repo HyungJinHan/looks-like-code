@@ -1,7 +1,7 @@
 import { EditorPage } from "@/components/editor/editor-page";
 import { Icon } from "@/components/icons";
 import { ContactForm } from "@/components/template/contact-form";
-import { RecentContacts } from "@/components/template/recent-contacts";
+import { RecentContacts } from "@/components/template/posted-contacts";
 import { T } from "@/components/ui/t";
 import { template } from "@/config/template";
 import { t } from "@/lib/i18n";

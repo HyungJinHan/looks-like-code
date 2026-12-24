@@ -23,15 +23,13 @@ import { UpdateForm, useActionName } from "./update-form";
 type UpdateScreenProps = {
   updater: ReturnType<typeof useTemplateUpdate>;
   account: Account;
-  /** 지금 열려 있는 블로그의 버전 */
-  installed: string;
   changeCount: number;
   editPath?: string;
   postCount: number;
 };
 
 /** 템플릿의 새 버전을 가져온다. 바뀔 내용을 먼저 보이고, 누르기 전에는 아무것도 바꾸지 않는다 */
-export function UpdateScreen({ updater, account, installed, changeCount, editPath, postCount }: UpdateScreenProps) {
+export function UpdateScreen({ updater, account, changeCount, editPath, postCount }: UpdateScreenProps) {
   const { t } = useTranslation();
   const { plan, progress, picks, isLatest, failure, pick, revert, reload } = updater;
   const [selected, setSelected] = useState<string>();
@@ -90,7 +88,7 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
                 <p className="mt-2 mb-3 text-sm leading-relaxed lg:text-[13px]">{t("글과 사진, 내 정보는 바뀌지 않습니다.")}</p>
               </>
             )}
-            <UpdateForm updater={updater} installed={installed} onRevert={askRevert} />
+            <UpdateForm updater={updater} onRevert={askRevert} />
           </div>
           {steps && !isChoosing && <div className="order-2 px-4 pt-[18px] pb-2 lg:hidden">{steps}</div>}
           {plan && (

@@ -1,3 +1,4 @@
+import { withBase } from "@/config/base-path";
 import { animateHeadings } from "@/lib/emoji";
 import { t } from "@/lib/i18n";
 import type { Attrs } from "@/lib/markdown/kramdown/types";
@@ -13,6 +14,9 @@ const YOUTUBE = /^https:\/\/www\.youtube\.com\/embed\//;
 /** 옛 글의 폴더 이름에는 ? # % 가 들어 있어 그대로 쓰면 주소가 끊긴다 */
 export const toImageUrl = (src: string) =>
   src.startsWith("/assets/") ? src.replace(PLAIN_PERCENT, "%25").replace(/[?#]/g, encodeURIComponent) : src;
+
+/** 화면에 보일 사진 주소 */
+export const toPhotoSrc = (path: string) => withBase(toImageUrl(path));
 
 async function loadCleaner() {
   const { default: cleaner } = await import("dompurify");

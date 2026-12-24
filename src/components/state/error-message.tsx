@@ -5,13 +5,14 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
+import { withBase } from "@/config/base-path";
 import { toKstIso } from "@/lib/posts/date";
 import { Message } from "./message";
 
 /** 새로 배포한 뒤 옛 파일을 찾다가 멈춘 것일 수 있어 화면을 통째로 다시 받는다 */
 const reload = () => location.reload();
 const goHome = () => {
-  location.pathname = "/";
+  location.pathname = withBase("/");
 };
 
 export function ErrorMessage({ error }: { error: unknown }) {

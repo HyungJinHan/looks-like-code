@@ -8,6 +8,7 @@ import { CURRENT, SIDE_ITEM } from "@/components/editor/nav-style";
 import { WindowButtons } from "@/components/editor/window-buttons";
 import { Tip, TipArea } from "@/components/ui/tip";
 import { admin } from "@/config/admin";
+import { withBase } from "@/config/base-path";
 import { site } from "@/config/site";
 import { isDemo } from "@/lib/admin/demo";
 import { ABOUT_PATH, BLOG_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
@@ -19,11 +20,11 @@ import { DemoBadge } from "./demo-badge";
 import { AdminSettings } from "./news/help-menu";
 
 /** 새 탭으로 연다. 같은 탭에서 열면 블로그의 광고 스크립트가 이 탭에 둔 로그인 정보에 닿을 수 있다 */
-export const BLOG = { href: "/", target: "_blank", rel: "noopener" };
+export const BLOG = { href: withBase("/"), target: "_blank", rel: "noopener" };
 
 type AdminShellProps = {
   account: Account;
-  screen: "list" | "edit" | "changes" | "update" | "about" | "blog";
+  screen: "list" | "edit" | "changes" | "update" | "about" | "blog" | "contact";
   /** 아직 올리지 않은 것의 수 */
   changeCount?: number;
   /** 목록에서 글 쓰기 메뉴를 누르면 갈 곳 */

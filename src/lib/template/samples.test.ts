@@ -3,7 +3,7 @@ import { globSync } from "node:fs";
 import { expect, test } from "vitest";
 import { template } from "@/config/template";
 import known from "./samples.json";
-import { findSamples, isSample } from "./samples";
+import { findSamplePhotos, findSamples, isSample } from "./samples";
 
 const [[path, [sha]]] = Object.entries(known).filter(([name]) => name.endsWith("writing-posts.md"));
 const english = path.replace(".md", ".en.md");
@@ -21,9 +21,18 @@ test("손대지 않은 예시 글만 찾는다", () => {
   expect([path, english, own.path].map(isSample)).toEqual([true, false, false]);
 });
 
+test("예시 글을 지울 때는 손대지 않은 그 글의 사진만 함께 찾는다", () => {
+  const cover = "assets/img/posts/writing-posts/cover.png";
+  const files = [{ path: cover, sha: (known as Record<string, string[]>)[cover][0] }, { path: "assets/img/posts/writing-posts/1.png", sha: "mine" }];
+  expect(findSamplePhotos(files, path)).toEqual([files[0]]);
+  expect(findSamplePhotos([{ path: cover, sha: "edited" }], path)).toEqual([]);
+  expect(findSamplePhotos(files, "_posts/2027-01-01-mine.md")).toEqual([]);
+  expect(isSample(cover)).toBe(false);
+});
+
 // 템플릿으로 만든 블로그에서는 글을 마음대로 고치므로 보지 않는다
 test.runIf(process.env.GITHUB_REPOSITORY === template.repo)("예시 글의 지문이 모두 적혀 있다 (npm run samples)", () => {
-  const files = globSync("_posts/**/*.md").map((file) => file.replaceAll("\\", "/"));
+  const files = globSync(["_posts/**/*.md", "assets/img/posts/**/*.*"]).map((file) => file.replaceAll("\\", "/"));
   const missing = files.filter((file) => !(known as Record<string, string[]>)[file]?.includes(execFileSync("git", ["hash-object", file], { encoding: "utf8" }).trim()));
   expect(missing).toEqual([]);
 });

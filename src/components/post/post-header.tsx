@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { T } from "@/components/ui/t";
+import { withBase } from "@/config/base-path";
 import { features, site } from "@/config/site";
 import { t } from "@/lib/i18n";
 import { getImageSize, getImageSources } from "@/lib/markdown/image";
@@ -66,13 +67,13 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
       {post.image && (
         <div {...part("image")}>
           <img
-            src={post.image.path}
+            src={withBase(post.image.path)}
             alt={post.image.alt}
             {...getImageSize(post.image.path)}
             {...getImageSources(post.image.path)}
             fetchPriority={isExample ? undefined : "high"}
             loading={isExample ? "lazy" : undefined}
-            className="h-[200px] w-full rounded-md bg-white object-contain lg:h-[340px]"
+            className="mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-md bg-white lg:max-h-[340px]"
           />
         </div>
       )}

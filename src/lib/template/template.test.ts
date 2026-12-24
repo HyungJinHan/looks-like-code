@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Release } from "@/lib/releases";
-import { newIssueUrl, toRecent } from "./contact";
+import { newIssueUrl, toPosted } from "./contact";
 import { findNewer, findNotice, isCheckNeeded } from "./notice";
 import { compareVersions, isFeature, releasesBetween, toVersionInfo, particleOf } from "./versions";
 
@@ -59,11 +59,11 @@ test("하루에 한 번만 확인한다", () => {
   expect(isCheckNeeded({ checkedAt: now - 25 * 3600_000 }, now)).toBe(true);
 });
 
-test("최근 문의에는 PR 과 종류를 모르는 이슈를 빼고 세 개만 보인다", () => {
-  const issue = (number: number, more = {}) => ({ number, title: `[버그] 제목 ${number}`, state: "open", comments: 0, labels: [{ name: "bug" }], ...more });
-  const recent = toRecent([issue(1, { pull_request: {} }), issue(2, { labels: [] }), issue(3, { state: "closed" }), issue(4), issue(5), issue(6)]);
-  expect(recent.map(({ number }) => number)).toEqual([3, 4, 5]);
-  expect(recent[0]).toEqual({ number: 3, title: "제목 3", kind: "버그", isClosed: true, comments: 0 });
+test("문의에는 PR 과 종류를 모르는 이슈를 뺀다", () => {
+  const issue = (number: number, more = {}) => ({ number, title: `[버그] 제목 ${number}`, state: "open", comments: 0, created_at: "2026-12-24T00:00:00Z", labels: [{ name: "bug" }], ...more });
+  const posted = toPosted([issue(1, { pull_request: {} }), issue(2, { labels: [] }), issue(3, { state: "closed" }), issue(4), issue(5), issue(6)]);
+  expect(posted.map(({ number }) => number)).toEqual([3, 4, 5, 6]);
+  expect(posted[0]).toEqual({ number: 3, title: "제목 3", kind: "버그", isClosed: true, comments: 0, createdAt: "2026-12-24T00:00:00Z" });
 });
 
 test("내 계정으로 올릴 때는 적은 내용을 GitHub 화면에 채운다", () => {

@@ -45,4 +45,5 @@ export const names: Record<string, Partial<Record<Language, string>>> = config.n
 /** 선택 사항. 비워 두면 화면에도 나오지 않고 바깥 사이트를 부르지도 않는다 */
 export const features = config.features;
 
-export const absoluteUrl = (path: string) => new URL(path, site.url).href;
+/** 블로그 주소 뒤에 폴더가 있어도 그 뒤에 잇는다 */
+export const absoluteUrl = (path: string) => new URL(path.startsWith("/") ? site.url + path : path, `${site.url}/`).href;

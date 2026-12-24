@@ -2,6 +2,7 @@ import { ConnectMemo } from "@/components/memo/memo-loader";
 import { EditorPage } from "@/components/editor/editor-page";
 import { MarkdownIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { withBase } from "@/config/base-path";
 import { LANGUAGES } from "@/lib/languages";
 import { renderPlain, renderPost } from "@/lib/markdown";
 import { hasMath } from "@/lib/markdown/math";
@@ -39,8 +40,7 @@ export function PostView({ post }: { post: Post }) {
     >
       {urls && <LanguageSwitch current={post.language} urls={urls} />}
       <JsonLd data={postJsonLd(post)} />
-      {/* eslint-disable-next-line @next/next/no-css-tags -- 수식이 있는 글 몇 개에서만 받도록 따로 부른다 */}
-      {hasMath(html) && <link rel="stylesheet" href="/katex/katex.min.css" precedence="default" />}
+      {hasMath(html) && <link rel="stylesheet" href={withBase("/katex/katex.min.css")} precedence="default" />}
       <article lang={LANGUAGES[post.language].tag} data-url={post.url} data-version={postVersion(post)}>
         <PostHeader post={post} minutes={readingMinutes(renderPlain(post.markdown))} />
         <PostContent html={example?.before ?? html} language={post.language} />

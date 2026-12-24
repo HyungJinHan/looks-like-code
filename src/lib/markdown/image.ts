@@ -3,6 +3,7 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { imageSize } from "image-size";
 import { cache } from "react";
+import { withBase } from "@/config/base-path";
 import { copyPath, copyWidths } from "@/config/images";
 
 /** 글 본문과 대표 이미지가 화면에서 차지하는 너비 */
@@ -26,7 +27,7 @@ export const getImageSize = cache((src: string) => {
 });
 
 /** 주소에 쉼표나 빈칸이 있으면 srcset 이 잘못 나뉜다 */
-const toSource = (path: string, width: number) => `${encodeURI(path).replace(/[,?#]/g, encodeURIComponent)} ${width}w`;
+const toSource = (path: string, width: number) => `${withBase(encodeURI(path)).replace(/[,?#]/g, encodeURIComponent)} ${width}w`;
 
 /** 화면에 맞는 가벼운 사본을 고르게 한다. 사본이 없으면(GIF · SVG 등) 원본만 쓴다 */
 export function getImageSources(src: string, sizes = CONTENT_SIZES) {

@@ -7,6 +7,14 @@ test("주소는 뒤에 붙은 것을 떼고 https 로 맞춘다", () => {
   expect(readValue("server", "서버 주소").problem).toBeDefined();
 });
 
+test("저장소 이름이 붙은 블로그 주소는 남기고, 화면 주소는 뗀다", () => {
+  expect(readValue("blog", "https://me.github.io/blog/").value).toBe("https://me.github.io/blog");
+  expect(readValue("blog", "https://me.github.io/blog/admin/#/").value).toBe("https://me.github.io/blog");
+  expect(readValue("blog", "https://me.github.io/admin/").value).toBe("https://me.github.io");
+  expect(readValue("blog", "https://blog.example.com/posts/a/").value).toBe("https://blog.example.com");
+  expect(accountOf({ blog: "https://minsu.github.io/blog" })).toBe("minsu");
+});
+
 test("다른 값을 넣으면 받지 않는다", () => {
   expect(readValue("clientId", "Iv23abcdEFGH1234wxyz")).toEqual({ value: "Iv23abcdEFGH1234wxyz" });
   expect(readValue("clientId", "123456")).toMatchObject({ value: "", problem: expect.stringContaining("App ID") });

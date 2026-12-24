@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
 import "./scripts/read-deployment"; // 아래의 설정 파일들이 이 값을 읽으므로 먼저 불러온다
 import { isConnected } from "./src/config/admin";
+import { basePath } from "./src/config/base-path";
 import { site } from "./src/config/site";
 import { isTemplateSite } from "./src/config/template";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  basePath,
   env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_REPOSITORY: process.env.NEXT_PUBLIC_REPOSITORY,
     // 글 관리를 체험하는 곳 (src/lib/admin/demo.ts)

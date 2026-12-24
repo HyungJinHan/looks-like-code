@@ -13,7 +13,7 @@
 
 ## 시작하기
 
-1. 이 페이지 위쪽의 **Use this template → Create a new repository**를 누릅니다. 내 도메인을 쓰지 않으면 이름을 `내아이디.github.io`로 짓습니다.
+1. 이 페이지 위쪽의 **Use this template → Create a new repository**를 누릅니다. 이름을 `내아이디.github.io`로 지으면 그대로 주소가 되고, `blog`처럼 지으면 `내아이디.github.io/blog`가 됩니다.
 2. 새 저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다.
 3. **Actions → Build and Deploy → Run workflow**를 누릅니다. 몇 분 뒤 블로그가 열립니다.
 4. [blog.config.json](blog.config.json)에서 제목과 소개를 바꾸고 커밋합니다.
