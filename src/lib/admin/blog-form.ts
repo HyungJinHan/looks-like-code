@@ -42,8 +42,11 @@ function readVerification(text: string) {
 
 export const toForm = ({ comments, ...settings }: BlogSettings): BlogForm => ({ ...settings, hasOwnShare: settings.shareImage !== "", hasComments: comments !== null, commentCode: comments ? toCode(comments) : "" });
 
+/** 광고가 없으면 광고 차단 안내도 켤 수 없다 */
+export const hasAds = ({ adsenseClient }: Pick<BlogForm, "adsenseClient">) => adsenseClient.trim() !== "";
+
 /** 파일에 적을 값. 잘못 적은 것은 findMistakes 가 먼저 막는다 */
-export function toSettings({ hasOwnShare, shareImage, icon, hasComments, commentCode, title, description, languages, viewCounter, adsenseClient, googleVerification }: BlogForm): BlogSettings {
+export function toSettings({ hasOwnShare, shareImage, icon, hasComments, commentCode, title, description, languages, viewCounter, adsenseClient, adBlockNotice, googleVerification }: BlogForm): BlogSettings {
   const read = hasComments ? readComments(commentCode) : null;
   return {
     title: title.trim(),
@@ -54,6 +57,7 @@ export function toSettings({ hasOwnShare, shareImage, icon, hasComments, comment
     comments: read && "comments" in read ? read.comments : null,
     viewCounter,
     adsenseClient: adsenseClient.trim(),
+    adBlockNotice: hasAds({ adsenseClient }) && Boolean(adBlockNotice),
     googleVerification: readVerification(googleVerification) ?? "",
   };
 }
@@ -84,8 +88,8 @@ export function findMistakes({ title, description, hasOwnShare, shareImage, hasC
   return Object.fromEntries(Object.entries(mistakes).filter(([, problem]) => problem));
 }
 
-/** 꺼 둔 댓글의 코드와 쓰지 않는 그림은 다시 켤 때 쓰려고 남겨 둔 것이라 견주지 않는다 */
-const toKey = (form: BlogForm) => JSON.stringify({ ...form, commentCode: form.hasComments && form.commentCode, shareImage: form.hasOwnShare && form.shareImage });
+/** 꺼 둔 댓글의 코드, 광고 없이 켜 둔 안내, 쓰지 않는 그림은 다시 켤 때 쓰려고 남겨 둔 것이라 견주지 않는다 */
+const toKey = (form: BlogForm) => JSON.stringify({ ...form, commentCode: form.hasComments && form.commentCode, adBlockNotice: hasAds(form) && Boolean(form.adBlockNotice), shareImage: form.hasOwnShare && form.shareImage });
 export const isSameForm = (a: BlogForm, b: BlogForm) => toKey(a) === toKey(b);
 
 export const readForm = async (token: string, sha: string) => toForm(parseSettings(await readFile(token, fileShaOf(sha))));
@@ -95,7 +99,7 @@ export type SettingRow = { name: string; before: string; after: string };
 /** 달라진 설정만, 화면에서 부르는 말로 */
 export function compareSettings(before: BlogSettings, after: BlogSettings): SettingRow[] {
   const isMoved = before.comments !== null && after.comments !== null;
-  const describe = ({ title, description, shareImage, icon, languages, comments, viewCounter, adsenseClient, googleVerification }: BlogSettings) => {
+  const describe = ({ title, description, shareImage, icon, languages, comments, viewCounter, adsenseClient, adBlockNotice, googleVerification }: BlogSettings) => {
     const onOff = (isOn: boolean) => (isOn ? t("켜짐") : t("꺼짐"));
     return [
       [t("블로그 제목"), title],
@@ -107,6 +111,7 @@ export function compareSettings(before: BlogSettings, after: BlogSettings): Sett
       [t("댓글"), comments && isMoved ? `${comments.repo} · ${comments.category} (${comments.categoryId})` : onOff(comments !== null)],
       [t("조회수"), onOff(viewCounter)],
       [t("구글 애드센스 번호"), adsenseClient || t("없음")],
+      [t("광고 차단 안내"), onOff(adBlockNotice)],
       [t("구글 검색 확인"), googleVerification || t("없음")],
     ];
   };
@@ -124,6 +129,7 @@ export function describeSettings(before: BlogSettings, after: BlogSettings) {
     [t("댓글"), before.comments, after.comments],
     [t("조회수"), before.viewCounter, after.viewCounter],
     [t("광고"), before.adsenseClient, after.adsenseClient],
+    [t("광고 차단 안내"), before.adBlockNotice, after.adBlockNotice],
     [t("구글 검색 확인"), before.googleVerification, after.googleVerification],
     // 켜고 끄는 것이 아니라 바꾸기만 하는 것
     [t("블로그 제목"), before.title, after.title],

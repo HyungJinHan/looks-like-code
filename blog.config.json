@@ -33,6 +33,7 @@
     "comments": null,
     "viewCounter": false,
     "adsenseClient": "",
+    "adBlockNotice": false,
     "googleVerification": ""
   },
   "admin": {

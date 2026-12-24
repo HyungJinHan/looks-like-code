@@ -72,6 +72,8 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 구글 애드센스의 승인을 받은 뒤 **구글 애드센스 번호**에 `ca-pub-`으로 시작하는 번호를 적습니다. `ads.txt`는 저절로 만들어집니다. 다만 `내아이디.github.io/blog`처럼 뒤에 이름이 붙는 주소에서는 애드센스가 이 파일을 찾지 못합니다. 광고가 나올 자리는 애드센스의 **자동 광고**가 정합니다. 글 관리 화면에는 광고가 나오지 않습니다.
 
+번호 아래의 **광고 차단 안내**를 켜면, 광고를 막아 둔 방문자에게 이 블로그만 허용해 달라고 구석에서 한 번 부탁합니다. 글은 가리지 않고, 닫으면 일주일 동안 나오지 않습니다. 회사 네트워크처럼 다른 까닭으로 광고가 막힌 방문자에게도 나올 수 있습니다.
+
 ### 파일로 켜기
 
 글 관리를 연결하지 않았다면 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
@@ -86,6 +88,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
   },
   "viewCounter": true,
   "adsenseClient": "ca-pub-0000000000000000",
+  "adBlockNotice": true,
   "googleVerification": "확인 값"
 },
 ```

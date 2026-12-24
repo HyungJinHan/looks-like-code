@@ -13,6 +13,9 @@
   --animate-cursor: blink 1.1s steps(1) infinite;
   --animate-token: token 1.8s ease-in-out infinite;
   --animate-hop: hop 0.3s ease-in-out infinite;
+  --animate-pant: pant 1.8s steps(1) infinite;
+  --animate-leap: leap 0.5s steps(1) infinite;
+  --animate-dash: dash 0.5s steps(1) infinite;
   --animate-pop-in: pop 0.15s ease;
   --animate-pop-out: pop 0.12s ease reverse forwards;
 
@@ -67,6 +70,25 @@
   @keyframes hop {
     50% {
       translate: 0 -3px;
+    }
+  }
+
+  /* 지친 거북이의 숨, 앞서 뛰는 토끼, 다시 달리는 거북이 */
+  @keyframes pant {
+    50% {
+      translate: 0 3px;
+    }
+  }
+
+  @keyframes leap {
+    50% {
+      translate: 0 -9px;
+    }
+  }
+
+  @keyframes dash {
+    50% {
+      translate: 6px 0;
     }
   }
 
