@@ -29,6 +29,12 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.3",
+    date: "2026-12-25",
+    title: "비공개 글과 언어 설정에서 배포가 멈추던 문제 고치기",
+    sections: [{ kind: "fix", items: [{ text: "카테고리를 비운 비공개 글이 있으면 블로그를 만들지 못하던 문제" }, { text: "화면의 언어를 하나만 쓰면 배포 전 검사에서 멈추던 문제" }] }],
+  },
+  {
     version: "1.3.2",
     date: "2026-12-25",
     title: "새 버전 알림 다듬기",
