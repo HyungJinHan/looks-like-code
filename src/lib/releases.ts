@@ -29,6 +29,12 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.1",
+    date: "2026-12-25",
+    title: "업데이트에서 안 쓰는 사진 빼기",
+    sections: [{ kind: "fix", items: [{ text: "안내 글을 지운 블로그에도 업데이트할 때 안내 글의 사진이 들어오던 문제" }] }],
+  },
+  {
     version: "1.2.0",
     date: "2026-12-24",
     title: "고정한 글과 예시 글 정리",

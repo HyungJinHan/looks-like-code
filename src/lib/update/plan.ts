@@ -16,9 +16,11 @@ export type Side = "base" | "mine" | "theirs";
 export type ReadBlob = (side: Side, sha: string) => Promise<Blob>;
 
 const OWN = [CONFIG_FILE, ABOUT_FILE, "README.md"];
+/** 글과 글에 쓰는 사진. 새 버전의 안내 글을 넣지 않으므로 그 사진도 넣지 않는다 */
+const POSTS = ["_posts/", "assets/img/posts/"];
 /** 주인이 쓴 것은 건드리지 않는다. 화면에 새로 필요해진 그림만 더한다 */
 const isOwn = (path: string, { base, mine }: Shas) =>
-  path.startsWith("_posts/") || OWN.includes(path) || (path.startsWith("assets/") && (base !== undefined || mine !== undefined));
+  POSTS.some((folder) => path.startsWith(folder)) || OWN.includes(path) || (path.startsWith("assets/") && (base !== undefined || mine !== undefined));
 
 export const isWorkflow = ({ path, kind }: UpdateFile) => kind !== "keep" && path.startsWith(".github/workflows/");
 
