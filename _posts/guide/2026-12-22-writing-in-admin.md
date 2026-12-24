@@ -4,6 +4,9 @@ description: "브라우저에서 글을 쓰고, 올리고, 고치고, 지우기�
 date: 2026-12-22 11:00:00 +0900
 categories: [사용법, 글쓰기]
 tags: [글 관리, 업로드]
+image:
+  path: /assets/img/posts/writing-in-admin/cover.png
+  alt: ""
 ---
 
 블로그 주소 뒤에 `/admin/`을 붙여 엽니다. 아직 연결하지 않았다면 [글 관리 연결하기]({{site.url}}/posts/connecting-admin/)를 먼저 합니다. PC와 휴대폰에서 모두 쓸 수 있습니다.

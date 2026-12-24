@@ -4,6 +4,9 @@ description: "브라우저에서 글을 쓰고 올릴 수 있게 로그인 서�
 date: 2026-12-23 11:30:00 +0900
 categories: [사용법, 시작하기]
 tags: [글 관리, 설정]
+image:
+  path: /assets/img/posts/connecting-admin/cover.png
+  alt: ""
 ---
 
 글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 쓸 수 있습니다.

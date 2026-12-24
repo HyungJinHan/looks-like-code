@@ -1,5 +1,6 @@
 import { Labeled } from "@/components/ui/labeled";
 import { T } from "@/components/ui/t";
+import { withBaseInHtml } from "@/config/base-path";
 import { renderPlain } from "@/lib/markdown";
 import { PARTS, type splitExample } from "@/lib/posts/example";
 import { readingMinutes } from "@/lib/posts/reading-time";
@@ -24,7 +25,7 @@ export function PostExample({ figure, post }: PostExampleProps) {
         </p>
         <div className="post-example-page">
           <PostHeader post={{ ...post, updatedAt: null }} minutes={readingMinutes(renderPlain(post.markdown))} isExample />
-          <div className="post-content" dangerouslySetInnerHTML={{ __html: numberBody(renderPlain(post.markdown)) }} />
+          <div className="post-content" dangerouslySetInnerHTML={{ __html: numberBody(withBaseInHtml(renderPlain(post.markdown))) }} />
           <div className="mt-6 text-sm text-text-dim">
             <PostTags tags={post.tags} isExample />
           </div>

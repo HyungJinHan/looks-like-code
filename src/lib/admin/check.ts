@@ -1,3 +1,4 @@
+import { withBase, withoutBase } from "@/config/base-path";
 import { t } from "@/lib/i18n";
 import { slugify } from "@/lib/posts/slug";
 import { parseFileName } from "@/lib/posts/file-name";
@@ -51,11 +52,13 @@ async function checkAddresses(html: string, pageUrl: string, paths: Set<string>,
       const url = new URL(address, base);
       // 바깥 주소와, 앞에 블로그 주소까지 적은 링크는 블로그를 만들 때도 보지 않는다
       if (url.origin !== location.origin) return [];
-      const path = decode(url.pathname).replace(/\/{2,}/g, "/");
+      // 앞에 블로그 주소까지 적은 링크에는 폴더가 붙어 있고, / 로 시작하는 링크에는 없다
+      const isFull = /^(https?:)?\/\//i.test(address);
+      const path = decode(isFull ? withoutBase(url.pathname) : url.pathname).replace(/\/{2,}/g, "/");
       if (path.startsWith("/assets/")) return paths.has(path) ? [] : [address];
       const post = /^\/posts\/([^/]+)\/?$/.exec(path)?.[1];
       if (post) return slugs.has(post) ? [] : [address];
-      const response = await fetch(url, { method: "HEAD" }).catch(() => null);
+      const response = await fetch(isFull ? url : withBase(url.pathname), { method: "HEAD" }).catch(() => null);
       return response?.status === 404 ? [address] : [];
     }),
   );

@@ -19,9 +19,13 @@ export const Box = ({ tone, title, text, children }: BoxProps) => (
 
 type LinkButtonProps = { href: string; variant?: "primary" | "outline"; children: ReactNode };
 
-export const LinkButton = ({ href, variant, children }: LinkButtonProps) => (
-  <a href={href} target="_blank" rel="noopener" className={cn(buttonStyle(variant), BOX_BUTTON)}>
-    {children}
-    <Icon name="external" size={14} />
-  </a>
-);
+/** 글 관리 안의 화면은 같은 탭에서, 나머지는 새 탭에서 연다 */
+export function LinkButton({ href, variant, children }: LinkButtonProps) {
+  const isInside = href.startsWith("#");
+  return (
+    <a href={href} {...(!isInside && { target: "_blank", rel: "noopener" })} className={cn(buttonStyle(variant), BOX_BUTTON)}>
+      {children}
+      {!isInside && <Icon name="external" size={14} />}
+    </a>
+  );
+}

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { BLOG, changesLabel } from "./admin-shell";
 
 /** 휴대폰의 아래 메뉴 */
-export const MobileNav = ({ screen, changeCount = 0 }: { screen: "list" | "changes" | "about" | "blog"; changeCount?: number }) => {
+export const MobileNav = ({ screen, changeCount = 0 }: { screen: "list" | "changes" | "about" | "blog" | "contact"; changeCount?: number }) => {
   const { t } = useTranslation();
   return (
     <nav aria-label={t("아래 메뉴")} className="fixed inset-x-0 bottom-0 z-20 flex h-nav items-start border-t bg-shell px-safe lg:hidden">

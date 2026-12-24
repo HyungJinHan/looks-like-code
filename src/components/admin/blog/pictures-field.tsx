@@ -4,11 +4,12 @@ import { RadioGroup } from "radix-ui";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { buttonStyle } from "@/components/ui/button";
+import { withBase } from "@/config/base-path";
 import { site } from "@/config/site";
 import { useBlogPicture } from "@/hooks/use-blog-picture";
 import { usePhotos } from "@/hooks/use-photos";
 import type { BlogForm } from "@/lib/admin/blog-form";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 import { cn } from "@/lib/utils";
 import { FileButton } from "../about/file-button";
 import { Note } from "./note";
@@ -26,9 +27,9 @@ export function PicturesField({ form, token, onExpire, onChange }: PicturesField
   const photos = usePhotos();
   const share = useBlogPicture({ kind: "share", token, onExpire, onPicture: (shareImage) => onChange({ shareImage }) });
   const icon = useBlogPicture({ kind: "icon", token, onExpire, onPicture: (icon) => onChange({ icon }) });
-  const toUrl = (path: string) => photos.get(path)?.url ?? toImageUrl(path);
+  const toUrl = (path: string) => photos.get(path)?.url ?? toPhotoSrc(path);
   // 올린 아이콘으로 만든 블로그에는 처음 아이콘의 SVG 가 없다
-  const iconUrl = form.icon ? toUrl(form.icon) : `${site.favicons}/${site.hasOwnIcon ? "favicon-96x96.png" : "favicon.svg"}`;
+  const iconUrl = form.icon ? toUrl(form.icon) : withBase(`${site.favicons}/${site.hasOwnIcon ? "favicon-96x96.png" : "favicon.svg"}`);
   return (
     <>
       <p id={id} className={LABEL}>

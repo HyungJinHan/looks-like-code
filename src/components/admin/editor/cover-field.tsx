@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
 import { usePhotos } from "@/hooks/use-photos";
 import type { PostDocument } from "@/lib/admin/document";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 import { cn } from "@/lib/utils";
 import { FileDrop } from "./file-drop";
 
@@ -22,7 +22,7 @@ export function CoverField({ image, onPick, onRemove }: CoverFieldProps) {
           image ? (
             <>
               <img
-                src={photos.get(image.path)?.url ?? toImageUrl(image.path)}
+                src={photos.get(image.path)?.url ?? toPhotoSrc(image.path)}
                 alt={image.alt}
                 className={cn("h-[130px] w-full rounded-md border bg-white object-contain", isOver > 0 && "border-accent")}
               />

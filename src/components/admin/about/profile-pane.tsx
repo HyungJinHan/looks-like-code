@@ -8,7 +8,7 @@ import { usePhotos } from "@/hooks/use-photos";
 import { useProfilePhoto } from "@/hooks/use-profile-photo";
 import type { AboutDocument } from "@/lib/admin/about";
 import { hasCalendar, switchCalendar } from "@/lib/admin/calendar-text";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 import type { Profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 import { SwitchRow } from "../editor/switch-row";
@@ -70,7 +70,7 @@ function AvatarField({ path, token, onExpire, onChange }: AvatarFieldProps) {
       <div className="mb-4 flex items-center gap-4">
         {path ? (
           <img
-            src={photos.get(path)?.url ?? toImageUrl(path)}
+            src={photos.get(path)?.url ?? toPhotoSrc(path)}
             alt={t("프로필 사진")}
             width={72}
             height={72}

@@ -5,7 +5,7 @@ import { Button, buttonStyle } from "@/components/ui/button";
 import { templateLinks } from "@/config/template";
 import type { useTemplateUpdate } from "@/hooks/use-template-update";
 import { isDemo } from "@/lib/admin/demo";
-import { LIST_PATH } from "@/lib/admin/route";
+import { CONTACT_PATH, LIST_PATH } from "@/lib/admin/route";
 import { particleOf } from "@/lib/template/versions";
 import { cn } from "@/lib/utils";
 import { BLOG } from "../admin-shell";
@@ -17,10 +17,10 @@ export function useActionName(kind: "update" | "revert" = "update") {
   return isDemo ? t("업데이트해 보기") : t("업데이트하기");
 }
 
-type UpdateFormProps = { updater: ReturnType<typeof useTemplateUpdate>; installed: string; onRevert: () => void };
+type UpdateFormProps = { updater: ReturnType<typeof useTemplateUpdate>; onRevert: () => void };
 
 /** 지금 할 수 있는 일 하나와 그 까닭 */
-export function UpdateForm({ updater: { plan, progress, isLatest, isRunning, remaining, apply, reload }, installed, onRevert }: UpdateFormProps) {
+export function UpdateForm({ updater: { plan, progress, isLatest, isRunning, remaining, apply, reload }, onRevert }: UpdateFormProps) {
   const { t } = useTranslation();
   const isRevert = (progress ?? plan)?.kind === "revert";
   const action = useActionName(isRevert ? "revert" : "update");
@@ -57,7 +57,7 @@ export function UpdateForm({ updater: { plan, progress, isLatest, isRunning, rem
   }
   if (progress?.failure) {
     const contact = (
-      <LinkButton href={templateLinks.contact(installed)} variant="outline">
+      <LinkButton href={CONTACT_PATH} variant="outline">
         {t("문의하기")}
       </LinkButton>
     );

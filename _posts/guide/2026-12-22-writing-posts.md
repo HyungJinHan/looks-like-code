@@ -4,6 +4,9 @@ description: "파일 이름과 머리말, 자주 쓰는 문법"
 date: 2026-12-22 12:00:00 +0900
 categories: [사용법, 글쓰기]
 tags: [마크다운, 문법]
+image:
+  path: /assets/img/posts/writing-posts/cover.png
+  alt: ""
 ---
 
 파일로 글을 쓰는 방법입니다. 브라우저에서 쓰는 방법은 [글 관리에서 글 쓰기]({{site.url}}/posts/writing-in-admin/)에, 사진은 [사진과 동영상 넣기]({{site.url}}/posts/photos-and-videos/)에 있습니다.

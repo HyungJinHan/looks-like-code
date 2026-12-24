@@ -7,7 +7,7 @@ import { PLAIN, type ImageStyle } from "@/lib/admin/photos/image-text";
 import { fileName, listPhotos, nextNumber, photoPrefix } from "@/lib/admin/photos/library";
 import { PhotoError, preparePhoto } from "@/lib/admin/photos/prepare";
 import { photoStore } from "@/lib/admin/photos/store";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 import { t } from "@/lib/i18n";
 
 export type PhotoProblem = { id: string; name: string; message: string };
@@ -70,7 +70,7 @@ export function usePickedPhotos({ request, id, slug, token, onExpire }: Options)
   const addPaths = (paths: string[]) => {
     for (const path of paths) {
       const local = photoStore.all().get(path);
-      add({ path, name: fileName(path), src: local?.url ?? toImageUrl(path), detail: local?.detail ?? t("이미 올린 사진"), style: PLAIN });
+      add({ path, name: fileName(path), src: local?.url ?? toPhotoSrc(path), detail: local?.detail ?? t("이미 올린 사진"), style: PLAIN });
     }
   };
 

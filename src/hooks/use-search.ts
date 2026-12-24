@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { withBase } from "@/config/base-path";
 import { defaultLanguage } from "@/lib/i18n";
 import { search, toWords, type SearchItem } from "@/lib/search/match";
 
@@ -11,7 +12,7 @@ const requests = new Map<string, Promise<SearchItem[]>>();
 function loadItems(language: string) {
   const saved = requests.get(language);
   if (saved) return saved;
-  const request = fetch(language === defaultLanguage ? "/search.json" : `/${language}/search.json`)
+  const request = fetch(withBase(language === defaultLanguage ? "/search.json" : `/${language}/search.json`))
     .then((response) => {
       if (!response.ok) throw new Error(`search.json ${response.status}`);
       return response.json() as Promise<SearchItem[]>;

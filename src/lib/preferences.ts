@@ -1,3 +1,4 @@
+import { basePath } from "@/config/base-path";
 import { site } from "@/config/site";
 import { LANGUAGES, type Language } from "@/lib/languages";
 
@@ -40,7 +41,7 @@ meta.content=colors[data.color][data.theme]};
 data.themeChoice=read("${STORAGE.themeChoice}",["dark","light"],"auto");
 data.color=read("${STORAGE.color}",Object.keys(colors),"one");
 data.osChoice=read("${STORAGE.osChoice}",["mac","windows","linux"],"auto");
-const languages=${JSON.stringify(site.languages)},first=location.pathname.split("/")[1];
+const languages=${JSON.stringify(site.languages)},first=location.pathname.slice(${basePath.length}).split("/")[1];
 data.language=read("${STORAGE.language}",languages,languages.includes(first)?first:"${site.languages[0]}");
 root.lang=${JSON.stringify(Object.fromEntries(site.languages.map((language) => [language, LANGUAGES[language].tag])))}[data.language];
 if(data.language!=="${site.languages[0]}")data.translating="";

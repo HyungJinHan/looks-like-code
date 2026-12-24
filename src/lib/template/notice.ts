@@ -1,3 +1,4 @@
+import { storageName } from "@/config/base-path";
 import { compareVersions, isFeature, type VersionInfo } from "./versions";
 
 /** 이 브라우저가 기억하는 것 */
@@ -21,7 +22,7 @@ export type Notice = {
   to: VersionInfo;
 };
 
-const KEY = "template-news";
+const KEY = storageName("template-news");
 const DAY = 24 * 60 * 60_000;
 
 export function readMemory(): Memory {

@@ -4,6 +4,9 @@ description: "이름과 링크, 소개 글, 공유 그림과 파비콘을 내 �
 date: 2026-12-23 11:50:00 +0900
 categories: [사용법, 시작하기]
 tags: [프로필, 설정]
+image:
+  path: /assets/img/posts/profile-and-images/cover.png
+  alt: ""
 ---
 
 [글 관리를 연결]({{site.url}}/posts/connecting-admin/)했다면 **정보**와 **블로그 설정** 메뉴에서 화면을 보며 고칩니다. 연결하지 않았다면 아래 파일을 엽니다. 파일은 GitHub에서 연필 버튼을 눌러 고치고 **Commit changes**를 누르면 저장됩니다.

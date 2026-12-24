@@ -1,3 +1,4 @@
+import { withBase } from "@/config/base-path";
 import { createDemoRepository } from "./demo-repository";
 import type { RepoFile } from "./github";
 
@@ -6,7 +7,7 @@ export type SiteFile = RepoFile & { text?: string };
 
 let files: Promise<SiteFile[]> | undefined;
 async function load(): Promise<SiteFile[]> {
-  const response = await fetch("/admin/demo.json");
+  const response = await fetch(withBase("/admin/demo.json"));
   if (!response.ok) throw new Error(`demo.json ${response.status}`);
   return response.json();
 }
@@ -17,7 +18,7 @@ async function read(sha: string) {
   const file = (await list()).find((item) => item.sha === sha);
   if (!file) return;
   if (file.text !== undefined) return new TextEncoder().encode(file.text);
-  const response = await fetch(encodeURI(`/${file.path}`));
+  const response = await fetch(withBase(encodeURI(`/${file.path}`)));
   return response.ok ? new Uint8Array(await response.arrayBuffer()) : undefined;
 }
 

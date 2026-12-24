@@ -12,13 +12,22 @@ const toOrigin = (text: string) => {
   return URL.canParse(url) && new URL(url).hostname.includes(".") ? `https://${new URL(url).host}` : "";
 };
 
+/** 아이디.github.io 뒤의 이름은 저장소다. 블로그 안의 화면을 열고 복사한 주소면 뺀다 */
+const SCREENS = /^(?:admin|posts|about|archives|categories|tags|page\d+|ko|en|ja)$/;
+function toBlog(text: string) {
+  const origin = toOrigin(text);
+  if (!/\.github\.io$/i.test(origin)) return origin;
+  const [folder] = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`).pathname.split("/").filter(Boolean);
+  return folder && !SCREENS.test(folder) ? `${origin}/${folder}` : origin;
+}
+
 /** 붙여 넣은 글자를 다듬는다. 그 칸의 값이 아니면 알릴 말을 준다 */
 export function readValue(field: MemoField, pasted: string): { value: string; problem?: string } {
   const text = pasted.trim();
   if (!text) return { value: "" };
   if (SECRET.test(text)) return { value: "", problem: "비밀 값으로 보입니다. 여기에 넣지 말고 Cloudflare에 바로 붙여 넣으세요." };
   if (field === "blog" || field === "server") {
-    const value = toOrigin(text);
+    const value = field === "blog" ? toBlog(text) : toOrigin(text);
     return value ? { value } : { value: "", problem: "https:// 로 시작하는 주소를 넣어 주세요." };
   }
   if (field === "clientId") return /^\d+$/.test(text) ? { value: "", problem: "App ID입니다. Iv로 시작하는 Client ID를 넣어 주세요." } : { value: text };
@@ -35,7 +44,7 @@ export function readAddress(search: string): Memo {
 }
 
 /** 계정을 모르면 내아이디.github.io 에서 읽는다 */
-export const accountOf = ({ account, blog = "" }: Memo) => account || /^https:\/\/([\w-]+)\.github\.io$/i.exec(blog)?.[1];
+export const accountOf = ({ account, blog = "" }: Memo) => account || /^https:\/\/([\w-]+)\.github\.io(?:\/|$)/i.exec(blog)?.[1];
 export const accountUrl = (account: string) => `https://api.github.com/users/${account}`;
 
 export function loadMemo(): Memo {
