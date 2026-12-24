@@ -28,13 +28,14 @@ const SHORTEST = 10 * 60_000;
 
 type TemplateNewsProps = {
   installed: VersionInfo;
+  token?: string;
   /** 지금 알려도 되는지. 글을 쓰는 중에는 알리지 않고 목록으로 돌아올 때까지 미룬다 */
   canNotify: boolean;
   children: ReactNode;
 };
 
 /** 글 관리를 열 때마다 템플릿의 새 버전을 확인하고, 버전마다 한 번만 알린다. 확인하지 못하면 아무것도 보이지 않는다 */
-export function TemplateNews({ installed, canNotify, children }: TemplateNewsProps) {
+export function TemplateNews({ installed, token, canNotify, children }: TemplateNewsProps) {
   const [memory, setMemory] = useState<Memory>(readMemory);
   const [toast, setToast] = useState<Notice | null>(null);
   const [dialog, setDialog] = useState<News | null>(null);
@@ -89,6 +90,7 @@ export function TemplateNews({ installed, canNotify, children }: TemplateNewsPro
       {dialog && canNotify && (
         <NewsDialog
           news={dialog}
+          token={token}
           onMute={() => {
             save({ muted: dialog.to.version });
             setDialog(null);

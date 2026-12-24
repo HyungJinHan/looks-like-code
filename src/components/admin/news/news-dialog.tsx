@@ -14,12 +14,14 @@ import { fetchReleases } from "@/lib/template/fetch";
 import type { Notice } from "@/lib/template/notice";
 import { releasesBetween, particleOf, type VersionInfo } from "@/lib/template/versions";
 import { UPDATE_PATH } from "@/lib/admin/route";
+import { createRemote } from "@/lib/update/remote";
+import { canRevert } from "@/lib/update/revert";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
 
 /** news 는 도움말 메뉴에서 열었을 때 */
 export type News = Pick<Notice, "kind" | "from" | "to"> | { kind: "news"; from?: undefined; to: VersionInfo };
 
-type NewsDialogProps = { news: News; onMute: () => void; onClose: () => void };
+type NewsDialogProps = { news: News; token?: string; onMute: () => void; onClose: () => void };
 
 /** 아직 가져오지 않은 버전의 내용은 설명 사이트에서 받고, 쓰고 있는 버전까지는 이 블로그에 있는 것을 보인다 */
 function useReleases({ kind, from = "0.0.0", to }: News) {
@@ -36,9 +38,22 @@ function useReleases({ kind, from = "0.0.0", to }: News) {
   return releases.length > 0 ? releases : "failed";
 }
 
-export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
+/** 바꾼 지 며칠이 지났으면 되돌리기를 보이지 않는다. 확인하지 못했을 때도 마찬가지다 */
+function useCanGoBack({ kind, to: { version } }: News, token?: string) {
+  const [canGoBack, setCanGoBack] = useState(false);
+  useEffect(() => {
+    if (kind !== "updated" || !token) return;
+    createRemote(() => token)
+      .applied()
+      .then((applied) => setCanGoBack(applied?.to === version && canRevert(applied)), () => {});
+  }, [kind, version, token]);
+  return canGoBack;
+}
+
+export function NewsDialog({ news, token, onMute, onClose }: NewsDialogProps) {
   const { t } = useTranslation();
   const isNewer = news.kind === "available";
+  const canGoBack = useCanGoBack(news, token);
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
@@ -74,7 +89,7 @@ export function NewsDialog({ news, onMute, onClose }: NewsDialogProps) {
                 </>
               ) : (
                 <>
-                  {news.kind === "updated" && (
+                  {canGoBack && (
                     <a href={UPDATE_PATH} onClick={onClose} className={buttonStyle("outline")}>
                       {t("되돌리기")}
                     </a>

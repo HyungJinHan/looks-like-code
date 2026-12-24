@@ -7,6 +7,7 @@ import type { useTemplateUpdate } from "@/hooks/use-template-update";
 import { isDemo } from "@/lib/admin/demo";
 import { CONTACT_PATH, LIST_PATH } from "@/lib/admin/route";
 import { particleOf } from "@/lib/template/versions";
+import { REVERT_DAYS } from "@/lib/update/revert";
 import { cn } from "@/lib/utils";
 import { BLOG } from "../admin-shell";
 import { Box, BOX_BUTTON as BUTTON, LinkButton } from "../result-box";
@@ -49,7 +50,7 @@ export function UpdateForm({ updater: { plan, progress, isLatest, isRunning, rem
         </button>
       </Box>
     ) : (
-      <Box tone="done" title={t("{{version}}{{particle}} 바꿨습니다", version)} text={t("이상한 곳이 있으면 업데이트하기 전으로 돌아갈 수 있습니다. 그 뒤에 쓴 글은 그대로 남습니다.")}>
+      <Box tone="done" title={t("{{version}}{{particle}} 바꿨습니다", version)} text={t("{{count}}일 안에 이전 버전으로 되돌릴 수 있습니다. 그 뒤에 쓴 글은 그대로 남습니다.", { count: REVERT_DAYS })}>
         <LinkButton href={BLOG.href}>{t("블로그 보기")}</LinkButton>
         {revertButton("outline")}
       </Box>

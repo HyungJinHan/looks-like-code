@@ -7,7 +7,7 @@ import { fetchLatest } from "../template/fetch";
 
 export type Source = "mine" | "template";
 /** 마지막 업데이트. parent 로 돌아가면 업데이트하기 전이 된다 */
-export type Applied = { commit: string; parent: string; from: string; to: string };
+export type Applied = { commit: string; parent: string; from: string; to: string; /** 업데이트한 때 */ date: string };
 /** 배포 설정 파일을 바꿀 수 있는지. 없으면 어디에서 허용하는지 */
 export type Permission = { isAllowed: true } | { isAllowed: false; allowUrl: string; approveUrl: string };
 
@@ -50,7 +50,7 @@ export function createRemote(token: () => string): Remote {
     applied: async () => {
       const last = await lastCommit(token(), "package.json");
       const mark = last && readMark(last.commit.message);
-      return mark && last.parents.length ? { commit: last.sha, parent: last.parents[0].sha, ...mark } : null;
+      return mark && last.parents.length ? { commit: last.sha, parent: last.parents[0].sha, date: last.commit.committer.date, ...mark } : null;
     },
     permission: async () => {
       const app = await findInstallation(token()).catch((error) => {

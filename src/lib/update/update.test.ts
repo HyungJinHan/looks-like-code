@@ -4,6 +4,7 @@ import { isClash, join, merge } from "./merge";
 import { matchLines } from "./match";
 import { clashKeys, makePlan, pickKey, resolve, type ReadBlob, type Side } from "./plan";
 import { markUpdate, readMark } from "./remote";
+import { canRevert } from "./revert";
 import { createSample } from "./sample";
 
 const lines = (text: string) => text.split(" ").join("\n");
@@ -67,6 +68,13 @@ test("이미 옮겨 둔 것은 다시 바꾸지 않는다", async () => {
 test("무엇을 업데이트했는지 커밋에 적고 읽는다", () => {
   expect(readMark(markUpdate("제목", "1.0.0", "1.10.2"))).toEqual({ from: "1.0.0", to: "1.10.2" });
   expect(readMark("Template-Update 이야기")).toBeNull();
+});
+
+test("업데이트한 날부터 7일째 되는 날까지만 되돌린다", () => {
+  const date = new Date(2026, 11, 24, 15).toISOString();
+  expect(canRevert({ date }, new Date(2026, 11, 24, 15))).toBe(true);
+  expect(canRevert({ date }, new Date(2026, 11, 31, 23, 59))).toBe(true);
+  expect(canRevert({ date }, new Date(2027, 0, 1))).toBe(false);
 });
 
 test("업데이트한 뒤에 고친 것은 되돌려도 남는다", async () => {

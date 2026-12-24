@@ -43,7 +43,7 @@ Once connected, the post manager tells you when a new version is out. Press **Up
 
 - **Your things stay as they are**: it does not touch your posts, photos, profile or blog settings.
 - **Code you edited is merged**: it asks which one to keep only when both sides changed the same line.
-- **Undo it if you do not like it**: your blog goes back to how it was before the update. Posts you wrote after that stay.
+- **Undo it within 7 days**: your blog goes back to how it was before the update. Posts you wrote after that stay.
 
 [Update to a new version]({{site.url}}/posts/updating/)
 

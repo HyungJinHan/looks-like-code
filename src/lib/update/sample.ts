@@ -73,7 +73,7 @@ export function createSample(name: string | undefined, installed: string): Remot
       head = `main-${commits.size}`;
       commits.set(head, tree);
       const mark = readMark(message);
-      applied = mark && { commit: head, parent, ...mark };
+      applied = mark && { commit: head, parent, date: new Date().toISOString(), ...mark };
       return head;
     },
     follow: async (_, onStep, signal) => {

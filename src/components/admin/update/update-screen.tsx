@@ -16,6 +16,7 @@ import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
 import { MobileNav } from "../mobile-nav";
+import { useRevertQuestion } from "./template-section";
 import { fileName, UpdateFiles } from "./update-files";
 import { UpdateFileView } from "./update-file";
 import { UpdateForm, useActionName } from "./update-form";
@@ -43,13 +44,7 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
   const versions = progress ?? plan;
   const isLoading = !versions && !isLatest && !failure;
 
-  const askRevert = () =>
-    setConfirm({
-      title: t("업데이트하기 전으로 되돌릴까요?"),
-      description: t("새 버전에서 바뀐 파일만 되돌립니다. 그 뒤에 쓴 글과 고친 내용은 그대로 둡니다."),
-      action: t("되돌리기"),
-      run: revert,
-    });
+  const question = useRevertQuestion(revert);
   const steps = !isLatest && !failure && (
     <div aria-live="polite">
       <StepList at={progress} />
@@ -88,7 +83,7 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
                 <p className="mt-2 mb-3 text-sm leading-relaxed lg:text-[13px]">{t("글과 사진, 내 정보는 바뀌지 않습니다.")}</p>
               </>
             )}
-            <UpdateForm updater={updater} onRevert={askRevert} />
+            <UpdateForm updater={updater} onRevert={() => setConfirm(question)} />
           </div>
           {steps && !isChoosing && <div className="order-2 px-4 pt-[18px] pb-2 lg:hidden">{steps}</div>}
           {plan && (

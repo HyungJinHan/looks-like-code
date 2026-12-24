@@ -110,7 +110,7 @@ export const listDeploys = async (token: string): Promise<DeployRun[]> =>
 export const listJobs = async (token: string, run: number): Promise<{ name: string; status: string }[]> =>
   (await read(token, `/actions/runs/${run}/jobs`)).jobs;
 
-export type LastCommit = { sha: string; commit: { message: string }; parents: { sha: string }[] };
+export type LastCommit = { sha: string; commit: { message: string; committer: { date: string } }; parents: { sha: string }[] };
 
 /** main 에서 그 파일을 마지막으로 바꾼 커밋 */
 export const lastCommit = async (token: string, path: string): Promise<LastCommit | undefined> =>
