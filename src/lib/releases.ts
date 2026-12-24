@@ -29,6 +29,12 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.1.1",
+    date: "2026-12-24",
+    title: "새 버전 바로 알기",
+    sections: [{ kind: "fix", items: [{ text: "새 버전이 나와도 길게는 하루 뒤에야 숫자 배지가 붙던 문제" }] }],
+  },
+  {
     version: "1.1.0",
     date: "2026-12-24",
     title: "광고 차단 안내",

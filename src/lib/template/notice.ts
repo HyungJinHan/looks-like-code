@@ -10,7 +10,6 @@ export type Memory = {
   /** 알리지 말라고 한 새 버전 */
   muted?: string;
   latest?: VersionInfo;
-  checkedAt?: number;
 };
 
 export type Notice = {
@@ -23,7 +22,6 @@ export type Notice = {
 };
 
 const KEY = storageName("template-news");
-const DAY = 24 * 60 * 60_000;
 
 export function readMemory(): Memory {
   try {
@@ -40,8 +38,6 @@ export function remember(changes: Memory) {
     // 저장할 수 없는 브라우저에서는 다음에 다시 알린다
   }
 }
-
-export const isCheckNeeded = ({ checkedAt = 0 }: Memory, now: number) => now - checkedAt >= DAY || checkedAt > now;
 
 const shapeOf = (from: string, to: string): Notice["shape"] => (isFeature(from, to) ? "dialog" : "toast");
 
