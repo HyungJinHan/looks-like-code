@@ -43,10 +43,10 @@ description: "リポジトリを作り、インターネットに公開し、タ
 | :-- | :-- |
 | 名前、職業、リンク、メール | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
 | プロフィール画面の文章 | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
-| ロゴ、プロフィール写真 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
+| プロフィール写真 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
 | 共有画像、ファビコン | 記事の管理の**ブログの設定** |
 
-詳しくは[プロフィール画面とロゴを変える]({{site.url}}/posts/profile-and-images/)にあります。
+詳しくは[プロフィール画面と写真を変える]({{site.url}}/posts/profile-and-images/)にあります。
 
 ## 4. 記事の管理を接続する
 

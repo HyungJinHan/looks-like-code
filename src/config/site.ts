@@ -33,7 +33,6 @@ export const site = {
   /** 글쓴이 이름에 거는 주소. GitHub 가 없으면 맨 앞의 링크 */
   authorUrl: (links.find(({ icon }) => icon === "github") ?? links.at(0))?.url,
 
-  logo: "/assets/img/logo.png",
   avatar: profile.avatar,
   favicons: "/assets/img/favicons",
   /** 올린 아이콘으로 favicons 를 만들었다. 이때는 SVG 가 없다 */

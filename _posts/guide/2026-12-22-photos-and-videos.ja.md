@@ -33,10 +33,10 @@ _写真の下に表示する文_
 写真のすぐ後ろに書きます。
 
 ```markdown
-![説明](/assets/img/logo.png){: width="30%"}
+![説明](/assets/img/profile.png){: width="30%"}
 ```
 
-![looks-like-code のロゴ](/assets/img/logo.png){: width="30%"}
+![人の形をした初期のプロフィール画像](/assets/img/profile.png){: width="30%"}
 
 | 書くもの | 見え方 |
 | :-- | :-- |

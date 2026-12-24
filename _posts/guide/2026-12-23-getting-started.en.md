@@ -46,7 +46,7 @@ Change other things here.
 | Logo, profile photo | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
 | Share image, favicon | **Blog settings** in the post manager |
 
-See [Change the About page and logo]({{site.url}}/posts/profile-and-images/) for details.
+See [Change the About page and photos]({{site.url}}/posts/profile-and-images/) for details.
 
 ## 4. Connect the post manager
 

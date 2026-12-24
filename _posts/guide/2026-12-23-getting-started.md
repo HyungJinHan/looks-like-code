@@ -47,10 +47,10 @@ pin: true
 | :-- | :-- |
 | 이름, 직업, 링크, 이메일 | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
 | 정보 화면의 글 | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
-| 로고, 프로필 사진 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
+| 프로필 사진 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
 | 공유 그림, 파비콘 | 글 관리의 **블로그 설정** |
 
-자세한 것은 [정보 화면과 로고 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
+자세한 것은 [정보 화면과 사진 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
 
 ## 4. 글 관리 연결하기
 

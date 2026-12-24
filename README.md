@@ -48,7 +48,7 @@ http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 | [login.json](src/config/login.json) | 글 관리를 연결할 때 적는 두 값 |
 | [site.ts](src/config/site.ts) | 글의 라이선스, 카테고리와 태그의 번역 |
 | [src/locales](src/locales) | 메뉴와 버튼의 영어, 일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
-| [assets/img](assets/img) | 로고, 프로필 사진 |
+| [assets/img](assets/img) | 프로필 사진 |
 | [src/static](src/static) | 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |
 | [_posts](_posts) | 글. 들어 있는 글은 예시이니 모두 지워도 됩니다. `글.en.md`와 `글.ja.md`는 그 글의 번역입니다 |
 | [login-worker/worker.js](login-worker/worker.js) | 글 관리의 로그인 서버. Cloudflare에 붙여 넣는 코드입니다 |

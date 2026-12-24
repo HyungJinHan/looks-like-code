@@ -35,7 +35,7 @@ const read: ReadBlob = async (_, sha) => new Blob([sha]);
 const plan = (trees: Record<Side, Texts>) => makePlan({ base: toTree(trees.base), mine: toTree(trees.mine), theirs: toTree(trees.theirs) }, read);
 
 test("글과 사진, 내 정보는 건드리지 않고 새로 필요한 그림만 더한다", async () => {
-  const own = ["_posts/a.md", "src/config/profile.json", "src/config/about.md", "src/config/blog.json", "src/config/login.json", "README.md", "assets/img/logo.png"];
+  const own = ["_posts/a.md", "src/config/profile.json", "src/config/about.md", "src/config/blog.json", "src/config/login.json", "README.md", "assets/img/profile.png"];
   const make = (text: string) => Object.fromEntries(own.map((path) => [path, text]));
   const files = await plan({ base: make("1"), mine: { ...make("1"), "assets/img/mine.png": "내 사진" }, theirs: { ...make("2"), "_posts/b.md": "2", "assets/img/new.png": "2", "assets/img/mine.png": "2" } });
   expect(files.map(({ path }) => path)).toEqual(["assets/img/new.png"]);
