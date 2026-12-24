@@ -30,7 +30,7 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 export const RELEASES: Release[] = [
   {
     version: "1.0.0",
-    date: "2026-12-23",
+    date: "2026-12-24",
     title: "첫 버전",
     intro: "코드 편집기를 닮은 블로그 템플릿이에요.",
     sections: [
