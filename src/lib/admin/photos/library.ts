@@ -3,7 +3,7 @@ import { t } from "@/lib/i18n";
 import { ABOUT_ID } from "../drafts";
 import { listFiles } from "../github";
 
-/** assets/img 바로 아래의 파일과 favicons 폴더는 블로그의 로고와 아이콘이다 */
+/** assets/img 바로 아래의 파일과 favicons 폴더는 블로그의 기본 그림과 아이콘이다 */
 const PHOTO = /^assets\/img\/(?!favicons)[^/]+\/.+\.(png|jpe?g|webp|gif|svg)$/i;
 
 /** 저장소에 있는 사진의 주소 전부 */

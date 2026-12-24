@@ -1,7 +1,7 @@
 // 글 관리에서 올린 아이콘 하나로 브라우저 탭 · 검색 결과 · 휴대폰 홈 화면에 쓰는 크기를 모두 만든다. 올리지 않았으면 assets/img/favicons 를 그대로 쓴다.
 import { rmSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
-import blog from "../src/config/blog.json";
+import { images } from "../blog.config.json";
 import { toIco } from "../src/lib/ico";
 
 const FOLDER = "public/assets/img/favicons";
@@ -15,12 +15,12 @@ const FILES = [
 const ICO_SIZES = [16, 32, 48];
 
 const draw = (size: number, isFilled = false) => {
-  const icon = sharp(`.${blog.icon}`).resize(size, size, { fit: "cover" });
+  const icon = sharp(`.${images.icon}`).resize(size, size, { fit: "cover" });
   return (isFilled ? icon.flatten({ background: "#fff" }) : icon).png().toBuffer();
 };
 
 async function main() {
-  if (!blog.icon) return;
+  if (!images.icon) return;
   await Promise.all(FILES.map(async ({ name, size, isFilled }) => writeFileSync(`${FOLDER}/${name}`, await draw(size, isFilled))));
   writeFileSync(`${FOLDER}/favicon.ico`, toIco(await Promise.all(ICO_SIZES.map(async (size) => ({ size, png: await draw(size) })))));
   rmSync(`${FOLDER}/favicon.svg`, { force: true });

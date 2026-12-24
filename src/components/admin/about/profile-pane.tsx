@@ -15,6 +15,7 @@ import { SwitchRow } from "../editor/switch-row";
 import { TextField } from "../editor/text-field";
 import { FileButton } from "./file-button";
 import { LinksField } from "./links-field";
+import { PhotoFitDialog } from "./photo-fit-dialog";
 
 type ProfilePaneProps = { document: AboutDocument; token: string; onChange: (change: Partial<Profile>) => void; onBody: (body: string) => void; onExpire: () => void };
 
@@ -63,7 +64,7 @@ type AvatarFieldProps = { path: string; token: string; onExpire: () => void; onC
 function AvatarField({ path, token, onExpire, onChange }: AvatarFieldProps) {
   const { t } = useTranslation();
   const photos = usePhotos();
-  const { isPreparing, problem, pick } = useProfilePhoto({ token, onExpire, onPhoto: onChange });
+  const { isPreparing, problem, chosen, pick, submit, close } = useProfilePhoto({ token, onExpire, onPhoto: onChange });
   return (
     <>
       <div className="mb-4 flex items-center gap-4">
@@ -95,6 +96,7 @@ function AvatarField({ path, token, onExpire, onChange }: AvatarFieldProps) {
           {!path && <p className="mt-2 text-[13px] leading-relaxed text-text-dim">{t("정보 화면과 공유 그림에서 사진 자리가 없어집니다.")}</p>}
         </div>
       </div>
+      <PhotoFitDialog photo={chosen} onSubmit={submit} onClose={close} />
       {problem && (
         <p role="alert" className="mb-3.5 text-[13px] leading-normal text-hash">
           {problem}

@@ -1,5 +1,5 @@
 ---
-title: "プロフィール画面とロゴを変える"
+title: "プロフィール画面と写真を変える"
 description: "名前とリンク、紹介文、共有画像とファビコンを自分のものに"
 ---
 
@@ -7,28 +7,30 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 
 ## 名前とリンク
 
-[profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } を直します。プロフィール画面、記事を書いた人の名前、検索結果、ターミナルで使われます。
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } の `profile` と `images` を直します。プロフィール画面、記事を書いた人の名前、検索結果、ターミナルで使われます。
 
 ```json
-{
-  "avatar": "/assets/img/profile.png",
+"profile": {
   "name": "自分の名前",
   "job": "フロントエンド開発者",
   "tagline": "一言紹介",
-  "links": [{ "name": "", "url": "https://github.com/自分のID" }],
   "email": "me@example.com",
-  "contactTitle": "連絡先"
-}
+  "contactTitle": "連絡先",
+  "links": [{ "name": "", "url": "https://github.com/自分のID" }]
+},
+"images": {
+  "profile": "/assets/img/profile.png",
 ```
-{: file="src/config/profile.json" }
+{: file="blog.config.json" }
 
 - `links` は書いた順にボタンになります。名前を空にすると、GitHub や LinkedIn のようにサイト名とアイコンが自動で表示されます。
-- `avatar` を空にすると、プロフィール画面と共有画像から写真の場所がなくなり、プロフィールメニューには人のアイコンが表示されます。記事の管理では**写真を外す**を押します。
+- 記事の管理の**プロフィール**で写真を選ぶと、**プロフィール写真の位置合わせ**が開きます。写真をドラッグして動かし、スライダーで大きさを合わせます。動くGIFはそのまま使います。
+- `images.profile` を空にすると、最初の画面とプロフィール画面、共有画像から写真の場所がなくなり、プロフィールメニューには人のアイコンが表示されます。記事の管理では**写真を外す**を押します。
 - `email` を空にすると、メールのボタンは表示されません。書くと誰でも見られます。
 
 ## 紹介文
 
-[about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } にマークダウンで書きます。記事で使う構文はすべて使えます。さらに 2 つの機能があります。
+[about.md]({{site.repo}}/blob/main/about.md){: target="_blank" } にマークダウンで書きます。記事で使う構文はすべて使えます。さらに 2 つの機能があります。
 
 **執筆の記録**は、いつ記事を書いたかを表すカレンダーです。好きな場所に次の 1 行を入れます。必要なければ削除します。
 
@@ -52,21 +54,22 @@ description: "名前とリンク、紹介文、共有画像とファビコンを
 
 記事の管理の**ブログの設定**で、自分の画像に変えられます。共有画像は中央を 1200×630 に切り抜き、ファビコンは正方形の画像 1 枚から必要なサイズをすべて作ります。メッセンジャーや検索結果での見え方も、すぐ下に表示されます。
 
-記事の管理を接続していない場合は、画像を `assets/img/blog/` フォルダーに入れて、[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } にアドレスを書きます。空(`""`)にすると、最初のものを使います。
+記事の管理を接続していない場合は、画像を `assets/img/blog/` フォルダーに入れて、[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } にアドレスを書きます。空(`""`)にすると、最初のものを使います。
 
 ```json
-"shareImage": "/assets/img/blog/share-1.jpg",
-"icon": "/assets/img/blog/icon-1.png",
+"images": {
+  "icon": "/assets/img/blog/icon-1.png",
+  "share": "/assets/img/blog/share-1.jpg"
+},
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
-## ロゴとプロフィール写真
+## プロフィール写真
 
 自分の画像のファイル名を次と同じにして、[assets/img フォルダーへのアップロード]({{site.repo}}/upload/main/assets/img){: target="_blank" }を開きます。画像をドラッグ&ドロップして **Commit changes** を押すと、元の画像と入れ替わります。サイズも合わせるのがおすすめです。
 
 | ファイル | サイズ | 使われる場所 |
 | :-- | :-- | :-- |
-| `logo.png` | 500×500 | 最初の画面のロゴ |
-| `profile.png` | 400×400 | プロフィール写真 |
+| `profile.png` | 400×400 | 最初の画面、プロフィールメニュー、プロフィール画面、共有画像。最初の画面とメニューでは円の形なので、四隅が切れます |
 
 変えたのに古い画像が見えるときは、ブラウザーやメッセンジャーが前のものを覚えています。時間がたつと変わります。

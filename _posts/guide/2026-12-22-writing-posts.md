@@ -91,7 +91,7 @@ description: "File names, front matter and common syntax"
 
 카테고리, 태그, 날짜는 원본을 따릅니다. 대표 이미지도 적지 않으면 원본의 것을 씁니다. 영어 글의 주소는 `/en/posts/writing-posts/`입니다. 글 관리에서 원본을 지우거나 주소를 바꾸면 번역도 함께 바뀝니다. 번역을 쓰고 고치는 것은 파일로 합니다.
 
-카테고리와 태그 이름은 [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }의 `names`에 한 번만 적으면 모든 글에서 바뀝니다.
+카테고리와 태그 이름은 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }의 `names`에 한 번만 적으면 모든 글에서 바뀝니다.
 
 ## 고정하거나 감추기
 

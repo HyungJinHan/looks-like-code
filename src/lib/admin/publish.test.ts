@@ -13,7 +13,10 @@ import type { LocalPhoto } from "./photos/store";
 import { assertFresh, ConflictError, makePlan } from "./plan";
 import { replacePost, type ManagedPost } from "./posts";
 import { writeSource } from "./source";
-import { ABOUT_FILE, PROFILE_FILE, writeProfile, type Profile } from "@/lib/profile";
+import { ABOUT_FILE, CONFIG_FILE } from "@/config/schema";
+import { SAMPLE_SOURCE } from "@/config/sample";
+import { parseProfile } from "@/lib/profile";
+import { configSha } from "./config-sha";
 import type { AboutDocument } from "./about";
 
 const SOURCE = `---
@@ -222,20 +225,14 @@ test("다른 글로 가는 링크를 찾는다", () => {
   expect(findPostLinks("[a]({{site.url}}/posts/graph) [b]: https://x.io/posts/%ED%8A%B8%EB%A6%AC/#a ![](/assets/img/posts/tree/1.png)")).toEqual(["graph", "트리"]);
 });
 
-const PROFILE: Profile = {
-  avatar: "/assets/img/profile.png",
-  name: "이름",
-  job: "직업",
-  tagline: "한 줄",
-  links: [{ name: "블로그", url: "https://example.com" }],
-  email: "",
-  contactTitle: "연락처",
-};
+const PROFILE = parseProfile(SAMPLE_SOURCE);
+const ABOUT_SHA = `${await configSha("about", SAMPLE_SOURCE, "old")} text`;
+const ABOUT_FILES = [{ path: CONFIG_FILE, sha: "old" }, { path: ABOUT_FILE, sha: "text" }];
 const ABOUT = { ...PROFILE, body: "## 소개\n\n글\n" };
 const planAbout = (document: AboutDocument, files: RepoFile[] = [], ...photos: LocalPhoto[]) => {
-  vi.stubGlobal("fetch", async (url: string) => new Response(url.endsWith("/old") ? writeProfile(PROFILE) : ABOUT.body));
-  const [change] = toAboutChange({ id: "about", sha: "old text", savedAt: 1, document }, "old text");
-  return makePlan(change, { files, posts: [], photos: makePhotos(...photos) }, "t").then((plan) => ({ change, plan }));
+  vi.stubGlobal("fetch", async (url: string) => new Response(url.endsWith("/old") ? SAMPLE_SOURCE : ABOUT.body));
+  const [change] = toAboutChange({ id: "about", sha: ABOUT_SHA, savedAt: 1, document }, ABOUT_SHA);
+  return makePlan(change, { files: [...ABOUT_FILES, ...files], posts: [], photos: makePhotos(...photos) }, "t").then((plan) => ({ change, plan }));
 };
 
 test("정보 화면은 고친 파일과 쓰는 사진만 올라간다", async () => {
@@ -243,12 +240,11 @@ test("정보 화면은 고친 파일과 쓰는 사진만 올라간다", async ()
   const { change, plan } = await planAbout({ ...ABOUT, avatar, name: " 새 이름 ", links: [...ABOUT.links, { name: " ", url: "" }], body: `${ABOUT.body}\n\n` }, [], photo(avatar, "1"), photo(unused, "2"));
   const [{ before, after }] = plan.texts;
   expect(after).toBe(before.replace("이름", "새 이름").replace("/assets/img/profile.png", avatar));
-  expect(plan.files.map(({ path }) => path)).toEqual([PROFILE_FILE, avatar.slice(1)]);
+  expect(plan.files.map(({ path }) => path)).toEqual([CONFIG_FILE, avatar.slice(1)]);
   expect(defaultMessage(change)).toBe("docs: 정보 화면 수정");
-  const files = [{ path: PROFILE_FILE, sha: "old" }, { path: ABOUT_FILE, sha: "text" }];
-  expect(() => assertFresh(change, plan, files)).not.toThrow();
+  expect(() => assertFresh(change, plan, ABOUT_FILES)).not.toThrow();
   // 고치지 않은 파일이 바뀌었어도 다시 확인한다
-  expect(() => assertFresh(change, plan, [files[0], { path: ABOUT_FILE, sha: "new" }])).toThrow(ConflictError);
+  expect(() => assertFresh(change, { ...plan, current: ABOUT_SHA.replace("text", "new") }, ABOUT_FILES)).toThrow(ConflictError);
 });
 
 test("정보 화면의 사진 이름이 저장소에 이미 있으면 다른 이름으로 올린다", async () => {
@@ -259,9 +255,11 @@ test("정보 화면의 사진 이름이 저장소에 이미 있으면 다른 이
 });
 
 test("그 사이 저장소의 정보가 바뀌었으면 알아본다", () => {
-  const draft = { id: "about", sha: "old text", savedAt: 1, document: ABOUT };
-  expect(toAboutChange(draft, "old new")[0].isStale).toBe(true);
-  expect(toAboutChange(undefined, "old new")).toEqual([]);
+  const draft = { id: "about", sha: "old:me text", savedAt: 1, document: ABOUT };
+  expect(toAboutChange(draft, "old:me new")[0].isStale).toBe(true);
+  // 설정 파일이 바뀌었어도 정보에 드는 것이 그대로면 바뀐 것이 아니다
+  expect(toAboutChange(draft, "new:me text")[0].isStale).toBe(false);
+  expect(toAboutChange(undefined, "old:me new")).toEqual([]);
 });
 
 test("비워도 되는 항목은 공개하는 글에서만 알려 준다", () => {

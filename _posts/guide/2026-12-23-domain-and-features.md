@@ -71,20 +71,22 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 ### 파일로 켜기
 
-글 관리를 연결하지 않았다면 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
+글 관리를 연결하지 않았다면 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }을 직접 고치고 커밋합니다. 아래는 모두 켠 모습입니다. 쓰지 않는 것은 처음 값(`null`, `false`, `""`) 그대로 둡니다.
 
 ```json
-"comments": {
-  "repo": "내아이디/내아이디.github.io",
-  "repoId": "R_...",
-  "category": "Announcements",
-  "categoryId": "DIC_..."
+"features": {
+  "comments": {
+    "repo": "내아이디/내아이디.github.io",
+    "repoId": "R_...",
+    "category": "Announcements",
+    "categoryId": "DIC_..."
+  },
+  "viewCounter": true,
+  "adsenseClient": "ca-pub-0000000000000000",
+  "googleVerification": "확인 값"
 },
-"viewCounter": true,
-"adsenseClient": "ca-pub-0000000000000000",
-"googleVerification": "확인 값"
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 댓글의 네 값은 giscus 코드의 `data-repo`, `data-repo-id`, `data-category`, `data-category-id`입니다.
 

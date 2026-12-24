@@ -12,6 +12,7 @@ import { site } from "@/config/site";
 import { isDemo } from "@/lib/admin/demo";
 import { ABOUT_PATH, BLOG_PATH, changesPath, LIST_PATH } from "@/lib/admin/route";
 import { t } from "@/lib/i18n";
+import { CountBadge } from "@/components/ui/count-badge";
 import { cn } from "@/lib/utils";
 import { AccountMenu, type Account } from "./account-menu";
 import { DemoBadge } from "./demo-badge";
@@ -61,14 +62,7 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
               editPath && <SideLink icon="files" label={t("글 쓰기")} href={editPath} />
             )}
             <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes" || screen === "update"}>
-              {changeCount > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none text-white"
-                >
-                  {changeCount}
-                </span>
-              )}
+              {changeCount > 0 && <CountBadge count={changeCount} />}
             </SideLink>
             <SideLink icon="info" label={t("정보")} href={ABOUT_PATH} isCurrent={screen === "about"} />
             <SideLink icon="sliders" label={t("블로그 설정")} href={BLOG_PATH} isCurrent={screen === "blog"} />

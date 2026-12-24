@@ -1,11 +1,13 @@
 import { parseFileName } from "@/lib/posts/file-name";
 import { toKstIso } from "@/lib/posts/date";
 import { isTranslationOf } from "@/lib/posts/translation";
-import { BLOG_FILE, writeSettings } from "@/lib/blog-settings";
+import { ABOUT_FILE, CONFIG_FILE } from "@/config/schema";
+import { writeSettings } from "@/lib/blog-settings";
 import { writeProfile } from "@/lib/profile";
-import { toAboutFiles, type AboutDocument } from "./about";
+import { findAboutSha, type AboutDocument } from "./about";
 import { toSettings, type BlogForm } from "./blog-form";
-import { filePath, savedFiles, type Change } from "./changes";
+import { filePath, isSetting, savedFiles, type Change } from "./changes";
+import { configSha, isSameContent } from "./config-sha";
 import { toDocument, type PostDocument } from "./document";
 import { contentSha, readFile, type FileChange, type RepoFile } from "./github";
 import { ABOUT_PREFIX, ICON_PREFIX, nextNumber, photoPrefix, SHARE_PREFIX } from "./photos/library";
@@ -31,11 +33,13 @@ export type Plan = {
   blog?: BlogForm;
   photos: UsedPhoto[];
   files: FileChange[];
+  /** 저장소에 지금 있는 정보나 블로그 설정의 지문 */
+  current?: string;
   /** 글과 함께 지우거나 옮기는 번역 파일 */
   translations?: RepoFile[];
 };
 
-export type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto> };
+export type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto>; /** 함께 올리는 앞의 것이 바꾼 설정 파일. 아직 GitHub 에는 없다 */ config?: string };
 
 type Placing = { uses: (path: string) => boolean; prefix: string; /** 주소를 정하기 전에 넣은 사진 */ isTemporary?: (path: string) => boolean };
 
@@ -87,27 +91,40 @@ const tidyAbout = (about: AboutDocument): AboutDocument => ({
   body: `${about.body.replace(/^\n+/, "").trimEnd()}\n`,
 });
 
-async function planAbout({ draft, sha }: Extract<Change, { kind: "about" }>, repository: Repository, token: string): Promise<Plan> {
+/** 정보와 블로그 설정이 나눠 쓰는 파일. 고치기 시작했을 때가 아니라 지금 있는 것에 내 항목만 바꿔 넣는다 */
+async function readConfig({ files, config }: Repository, token: string) {
+  const file = files.find(({ path }) => path === CONFIG_FILE);
+  if (!file) throw new ConflictError();
+  return { sha: file.sha, source: config ?? (await readFile(token, file.sha)) };
+}
+
+async function planAbout({ draft }: Extract<Change, { kind: "about" }>, repository: Repository, token: string): Promise<Plan> {
   const { avatar, body, ...profile } = tidyAbout(draft.document);
   const photos = await placePhotos({ uses: (path) => path === avatar || body.includes(path), prefix: ABOUT_PREFIX }, repository);
   const about = { ...profile, avatar: rename(avatar, photos), body: rename(body, photos) };
   const { body: text, ...rest } = about;
-  const after = [writeProfile(rest), text];
-  const texts = await Promise.all(toAboutFiles(sha).map(async (file, index) => ({ path: file.path, before: await readFile(token, file.sha), after: after[index] })));
+  const { source } = await readConfig(repository, token);
+  const current = await findAboutSha(repository.files, source);
+  const file = repository.files.find(({ path }) => path === ABOUT_FILE);
+  if (!file) throw new ConflictError();
+  const texts = [
+    { path: CONFIG_FILE, before: source, after: writeProfile(source, rest) },
+    { path: ABOUT_FILE, before: await readFile(token, file.sha), after: text },
+  ];
   const changed = texts.filter(({ before, after }) => before !== after);
-  return { texts, about, photos, files: [...changed.map(({ path, after }) => ({ path, content: after })), ...toFiles(photos)] };
+  return { texts, about, current, photos, files: [...changed.map(({ path, after }) => ({ path, content: after })), ...toFiles(photos)] };
 }
 
-async function planBlog({ draft, sha }: Extract<Change, { kind: "blog" }>, repository: Repository, token: string): Promise<Plan> {
-  const before = await readFile(token, sha);
+async function planBlog({ draft }: Extract<Change, { kind: "blog" }>, repository: Repository, token: string): Promise<Plan> {
+  const { sha, source: before } = await readConfig(repository, token);
   const { shareImage, icon, ...settings } = toSettings(draft.document);
   const [share, icons] = await Promise.all([
     placePhotos({ uses: (path) => path === shareImage, prefix: SHARE_PREFIX }, repository),
     placePhotos({ uses: (path) => path === icon, prefix: ICON_PREFIX }, repository),
   ]);
-  const after = writeSettings({ ...settings, shareImage: rename(shareImage, share), icon: rename(icon, icons) });
+  const after = writeSettings(before, { ...settings, shareImage: rename(shareImage, share), icon: rename(icon, icons) });
   const photos = [...share, ...icons];
-  return { texts: [{ path: BLOG_FILE, before, after }], blog: draft.document, photos, files: [{ path: BLOG_FILE, content: after }, ...toFiles(photos)] };
+  return { texts: [{ path: CONFIG_FILE, before, after }], blog: draft.document, current: await configSha("blog", before, sha), photos, files: [{ path: CONFIG_FILE, content: after }, ...toFiles(photos)] };
 }
 
 const toFiles = (photos: UsedPhoto[]): FileChange[] => photos.map(({ photo, path }) => ({ path: path.slice(1), content: photo.blob }));
@@ -160,12 +177,12 @@ export async function makePlan(change: Change, repository: Repository, token: st
 }
 
 /** 올리기 직전의 저장소에서도 그대로 올려도 되는지 확인한다 */
-export function assertFresh(change: Change, { files: planned, post, translations = [] }: Plan, files: RepoFile[]) {
+export function assertFresh(change: Change, { files: planned, post, current, translations = [] }: Plan, files: RepoFile[]) {
   const saved = new Map(files.map(({ path, sha }) => [path, sha]));
   const originals = [...savedFiles(change), ...translations];
   const isOriginal = (path: string) => originals.some((file) => file.path === path);
   const isFree = (path: string) => !saved.has(path) || isOriginal(path);
-  const isSame = originals.every(({ path, sha }) => saved.get(path) === sha);
+  const isSame = isSetting(change) ? isSameContent(change.sha, current) : originals.every(({ path, sha }) => saved.get(path) === sha);
   const slug = post && !isOriginal(post.file) && parseFileName(post.file)!.slug.toLowerCase();
   const hasTwin = slug && files.some(({ path }) => path.startsWith("_posts/") && !isOriginal(path) && parseFileName(path)?.slug.toLowerCase() === slug);
   if (!isSame || hasTwin || !planned.every(({ path }) => isFree(path))) throw new ConflictError();

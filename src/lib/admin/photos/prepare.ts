@@ -1,4 +1,5 @@
 import { t } from "@/lib/i18n";
+import { CENTER, type Fit } from "./fit";
 
 /** 올릴 수 있게 다듬은 사진 */
 export type PreparedPhoto = { blob: Blob; extension: string; width: number; height: number; detail: string };
@@ -89,12 +90,24 @@ export async function preparePhoto(file: File, maxWidth = MAX_WIDTH): Promise<Pr
   }
 }
 
-/** 정해진 크기를 꽉 채우도록 가운데를 남기고 자른다 */
-export async function cropPhoto(file: File, shape: Drawing): Promise<PreparedPhoto> {
+/** 쓸 수 있는 사진인지 보고 크기를 알려 준다 */
+export async function measurePhoto(file: File) {
+  const { image } = await openPhoto(file);
+  const { width, height } = image;
+  image.close();
+  return { width, height };
+}
+
+/** 정사각형 틀에 놓인 모습 그대로 자른다. 사진이 닿지 않은 곳은 비워 둔다 */
+export const fitPhoto = (file: File, size: number, fit: Fit) =>
+  cropPhoto(file, { type: file.type, width: size, height: size }, fit);
+
+/** 정해진 크기를 꽉 채우도록 자른다. 자리를 정하지 않으면 가운데를 남긴다 */
+export async function cropPhoto(file: File, shape: Drawing, { zoom, x, y } = CENTER): Promise<PreparedPhoto> {
   const { image } = await openPhoto(file);
   try {
     const { type, width, height } = shape;
-    const scale = Math.max(width / image.width, height / image.height);
+    const scale = Math.max(width / image.width, height / image.height) * zoom;
     const [drawnWidth, drawnHeight] = [image.width * scale, image.height * scale];
     const blob = await redraw(shape, (pen) => {
       // JPG 에는 투명한 곳이 없어 검게 나온다
@@ -102,7 +115,7 @@ export async function cropPhoto(file: File, shape: Drawing): Promise<PreparedPho
         pen.fillStyle = "#fff";
         pen.fillRect(0, 0, width, height);
       }
-      pen.drawImage(image, (width - drawnWidth) / 2, (height - drawnHeight) / 2, drawnWidth, drawnHeight);
+      pen.drawImage(image, (width - drawnWidth) / 2 + x * width, (height - drawnHeight) / 2 + y * height, drawnWidth, drawnHeight);
     });
     return { blob, extension: EXTENSIONS[blob.type], width, height, detail: `${formatSize(file.size)} → ${formatSize(blob.size)} · ${width}×${height}` };
   } finally {

@@ -68,20 +68,22 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 
 ### ファイルでオンにする
 
-記事の管理を接続していない場合は、[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
+記事の管理を接続していない場合は、[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
 
 ```json
-"comments": {
-  "repo": "自分のID/自分のID.github.io",
-  "repoId": "R_...",
-  "category": "Announcements",
-  "categoryId": "DIC_..."
+"features": {
+  "comments": {
+    "repo": "自分のID/自分のID.github.io",
+    "repoId": "R_...",
+    "category": "Announcements",
+    "categoryId": "DIC_..."
+  },
+  "viewCounter": true,
+  "adsenseClient": "ca-pub-0000000000000000",
+  "googleVerification": "確認の値"
 },
-"viewCounter": true,
-"adsenseClient": "ca-pub-0000000000000000",
-"googleVerification": "確認の値"
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 コメントの 4 つの値は、giscus のコードの `data-repo`、`data-repo-id`、`data-category`、`data-category-id` です。
 

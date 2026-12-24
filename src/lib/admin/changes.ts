@@ -1,7 +1,9 @@
-import { BLOG_FILE, parseSettings } from "@/lib/blog-settings";
+import { CONFIG_FILE } from "@/config/schema";
+import { parseSettings } from "@/lib/blog-settings";
 import { t } from "@/lib/i18n";
 import { toAboutFiles } from "./about";
 import { describeSettings } from "./blog-form";
+import { fileShaOf, isSameContent } from "./config-sha";
 import { titleOf } from "./document";
 import { isNew, ABOUT_ID, BLOG_ID, SAMPLES_ID, type Draft, type AboutDraft, type BlogDraft, type Removal } from "./drafts";
 import type { RepoFile } from "./github";
@@ -32,7 +34,7 @@ export const isRemovalKind = (kind: Change["kind"]) => kind === "delete" || kind
 /** 바뀌기 전의 파일. 새 글에는 없다 */
 export function savedFiles(change: Change): RepoFile[] {
   if (change.kind === "about") return toAboutFiles(change.sha);
-  if (change.kind === "blog") return [{ path: BLOG_FILE, sha: change.sha }];
+  if (change.kind === "blog") return [{ path: CONFIG_FILE, sha: fileShaOf(change.sha) }];
   if (change.kind === "samples") return change.posts.map(({ file, sha }) => ({ path: file, sha }));
   return change.post ? [{ path: change.post.file, sha: change.post.sha }] : [];
 }
@@ -69,11 +71,11 @@ export const removedFiles = (change: Change) => (change.kind === "delete" || cha
 
 /** 정보 화면을 고친 것 */
 export const toAboutChange = (draft: AboutDraft | undefined, sha: string | undefined): Change[] =>
-  draft && sha ? [{ kind: "about", id: ABOUT_ID, title: t("정보 화면"), draft, sha, isStale: draft.sha !== sha }] : [];
+  draft && sha ? [{ kind: "about", id: ABOUT_ID, title: t("정보 화면"), draft, sha, isStale: !isSameContent(draft.sha, sha) }] : [];
 
 /** 블로그 설정을 고친 것 */
 export const toBlogChange = (draft: BlogDraft | undefined, sha: string | undefined): Change[] =>
-  draft && sha ? [{ kind: "blog", id: BLOG_ID, title: t("블로그 설정"), draft, sha, isStale: draft.sha !== sha }] : [];
+  draft && sha ? [{ kind: "blog", id: BLOG_ID, title: t("블로그 설정"), draft, sha, isStale: !isSameContent(draft.sha, sha) }] : [];
 
 /** 올려도 블로그에는 나오지 않는 글 */
 export const isPrivate = (change: Change) => (change.kind === "new" || change.kind === "edit") && !change.draft.document.published;

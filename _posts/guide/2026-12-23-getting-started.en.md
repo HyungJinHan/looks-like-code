@@ -29,24 +29,32 @@ You may see one failed run from right after you created the repository. It ran b
 
 ## 3. Change the title and description
 
-Open [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } and press the pencil button at the top right. Change the title and description and press **Commit changes** to save. The blog changes a few minutes later. You can edit any other file the same way.
+Open [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } and press the pencil button at the top right. Change the title and description at the top and press **Commit changes** to save. The blog changes a few minutes later. You can edit any other file the same way.
 
 ```json
-"title": "My blog",
-"description": "Shown in search results",
+"site": {
+  "title": "My blog",
+  "description": "Shown in search results",
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
-Change other things here.
+If a comma or quotation mark is missing, the blog does not change. The failed run on [the progress page]({{site.repo}}/actions){: target="_blank" } names the item to fix.
 
-| What to change | File |
+All of the blog's settings are in this file.
+
+| What to change | Item |
 | :-- | :-- |
-| Name, job title, links, email | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
-| Text on the About page | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
-| Logo, profile photo | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
-| Share image, favicon | **Blog settings** in the post manager |
+| Title, description, languages, posts per page | `site` |
+| Name, job title, one-line introduction, links, email | `profile` |
+| Profile photo, favicon, share image | `images` |
+| Comments, view counts, ads, Google verification | `features` |
+| Post manager connection | `admin` |
+| License for your posts | `license` |
+| Translations of categories and tags | `names` |
 
-See [Change the About page and logo]({{site.url}}/posts/profile-and-images/) for details.
+Write the text on the About page in [about.md]({{site.repo}}/blob/main/about.md){: target="_blank" }. Once you connect the post manager, you can also edit `site`, `profile`, `images` and `features` on screen. Either way, the same file changes.
+
+See [Change the About page and photos]({{site.url}}/posts/profile-and-images/) for details.
 
 ## 4. Connect the post manager
 
@@ -66,17 +74,18 @@ Menus and buttons are available in Korean, English and Japanese. Posts change on
 ```json
 "languages": ["en", "ko", "ja"],
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 If you keep only one, the language menu disappears.
 
-Category and tag names change only if you list them under `names` in [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }.
+Category and tag names change only if you list them under `names` in [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }.
 
-```ts
-글쓰기: { en: "Writing", ja: "書き方" },
+```json
+"names": {
+  "글쓰기": { "en": "Writing", "ja": "書き方" },
 ```
-{: file="src/config/site.ts" }
+{: file="blog.config.json" }
 
 ## Optional features
 
-Comments, view counts and ads are off. Turn them on in **Blog settings** in the post manager or in [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }. Features that are off never call outside sites. [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/) explains how to turn them on and connect your own domain.
+Comments, view counts and ads are off. Turn them on in **Blog settings** in the post manager or in [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }. Features that are off never call outside sites. [Add a domain, comments and ads]({{site.url}}/posts/domain-and-features/) explains how to turn them on and connect your own domain.

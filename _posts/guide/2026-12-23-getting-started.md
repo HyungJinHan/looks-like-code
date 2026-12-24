@@ -33,24 +33,32 @@ pin: true
 
 ## 3. 제목과 소개 바꾸기
 
-[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. 제목과 소개를 고치고 **Commit changes**를 누르면 저장되고, 몇 분 뒤 블로그가 바뀝니다. 앞으로 파일을 고칠 때도 똑같이 하면 됩니다.
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. 맨 위의 제목과 소개를 고치고 **Commit changes**를 누르면 저장되고, 몇 분 뒤 블로그가 바뀝니다. 앞으로 파일을 고칠 때도 똑같이 하면 됩니다.
 
 ```json
-"title": "내 블로그",
-"description": "검색 결과에 나오는 소개",
+"site": {
+  "title": "내 블로그",
+  "description": "검색 결과에 나오는 소개",
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
-다른 것은 여기에서 바꿉니다.
+쉼표나 따옴표를 빠뜨리면 블로그가 바뀌지 않습니다. [진행 상황]({{site.repo}}/actions){: target="_blank" }의 실패한 기록에 고칠 항목이 나옵니다.
 
-| 바꿀 것 | 파일 |
+블로그의 설정은 모두 이 파일에 있습니다.
+
+| 바꿀 것 | 항목 |
 | :-- | :-- |
-| 이름, 직업, 링크, 이메일 | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
-| 정보 화면의 글 | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
-| 로고, 프로필 사진 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
-| 공유 그림, 파비콘 | 글 관리의 **블로그 설정** |
+| 제목, 소개, 언어, 한 쪽에 보일 글의 수 | `site` |
+| 이름, 직업, 한 줄 소개, 링크, 이메일 | `profile` |
+| 프로필 사진, 파비콘, 공유 그림 | `images` |
+| 댓글, 조회수, 광고, 구글 검색 확인 | `features` |
+| 글 관리 연결 | `admin` |
+| 글의 라이선스 | `license` |
+| 카테고리와 태그의 번역 | `names` |
 
-자세한 것은 [정보 화면과 로고 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
+정보 화면의 글은 [about.md]({{site.repo}}/blob/main/about.md){: target="_blank" }에 씁니다. 글 관리를 연결하면 `site`, `profile`, `images`, `features`는 화면에서도 고칠 수 있습니다. 어디에서 고쳐도 같은 파일이 바뀝니다.
+
+자세한 것은 [정보 화면과 사진 바꾸기]({{site.url}}/posts/profile-and-images/)에 있습니다.
 
 ## 4. 글 관리 연결하기
 
@@ -70,17 +78,18 @@ pin: true
 ```json
 "languages": ["ko", "en", "ja"],
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 하나만 남기면 언어를 고르는 메뉴가 사라집니다.
 
-카테고리와 태그 이름은 [site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" }의 `names`에 적은 것만 바뀝니다.
+카테고리와 태그 이름은 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }의 `names`에 적은 것만 바뀝니다.
 
-```ts
-글쓰기: { en: "Writing", ja: "書き方" },
+```json
+"names": {
+  "글쓰기": { "en": "Writing", "ja": "書き方" },
 ```
-{: file="src/config/site.ts" }
+{: file="blog.config.json" }
 
 ## 골라 쓰는 기능
 
-댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.
+댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.

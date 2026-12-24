@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
-const PORT = 4871;
+const PORT = 4872; // npm run dev 와 다른 번호를 써서 함께 켜도 섞이지 않는다
 const ROOT = resolve("out");
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -47,7 +47,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.on("error", (error) => {
-  console.error(error.code === "EADDRINUSE" ? `포트 ${PORT}을 다른 프로그램이 쓰고 있습니다. 켜 둔 npm run dev 를 끄고 다시 실행하세요.` : error.message);
+  console.error(error.code === "EADDRINUSE" ? `포트 ${PORT}를 다른 프로그램이 쓰고 있습니다. 먼저 켜 둔 npm run preview 를 끄고 다시 실행하세요.` : error.message);
   process.exit(1);
 });
 server.listen(PORT, "localhost", () => console.log(`\n  http://localhost:${PORT} 에서 봅니다. 끝내려면 Ctrl+C\n`));

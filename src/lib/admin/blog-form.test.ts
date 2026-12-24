@@ -1,11 +1,14 @@
-import { readFileSync } from "node:fs";
 import { expect, test, vi } from "vitest";
-import { BLOG_FILE, parseSettings, writeSettings, type BlogSettings } from "@/lib/blog-settings";
+import { CONFIG_FILE } from "@/config/schema";
+import { SAMPLE_SOURCE } from "@/config/sample";
+import { parseSettings, writeSettings, type BlogSettings } from "@/lib/blog-settings";
 import { compareSettings, describeSettings, findMistakes, isSameForm, readComments, toForm, toSettings } from "./blog-form";
 import { defaultMessage, toBlogChange } from "./changes";
+import { configSha } from "./config-sha";
 import { assertFresh, ConflictError, makePlan } from "./plan";
 
 const SETTINGS: BlogSettings = { title: "내 블로그", description: "소개", shareImage: "", icon: "", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", googleVerification: "" };
+const SOURCE = writeSettings(SAMPLE_SOURCE, SETTINGS);
 const COMMENTS = { repo: "my-id/my-id.github.io", repoId: "R_1", category: "Q&A", categoryId: "DIC_1" };
 const SHARE = "/assets/img/blog/share-1.jpg";
 const ICON = "/assets/img/blog/icon-1.png";
@@ -20,11 +23,11 @@ const CODE = `<script src="https://giscus.app/client.js"
         async>
 </script>`;
 const form = toForm(SETTINGS);
+const sha = await configSha("blog", SOURCE, "old");
 
 test("설정 파일을 읽어 그대로 다시 쓴다", () => {
-  const source = readFileSync(BLOG_FILE, "utf8");
-  expect(writeSettings(parseSettings(source))).toBe(source);
-  expect(() => parseSettings('{"title":"a"}')).toThrow(BLOG_FILE);
+  expect(writeSettings(SAMPLE_SOURCE, parseSettings(SAMPLE_SOURCE))).toBe(SAMPLE_SOURCE);
+  expect(() => parseSettings('{"title":"a"}')).toThrow(CONFIG_FILE);
   const settings = { ...SETTINGS, comments: COMMENTS, shareImage: "/assets/img/blog/share-1.jpg", icon: "/assets/img/blog/icon-1.png" };
   expect(toSettings(toForm(settings))).toEqual(settings);
 });
@@ -78,14 +81,14 @@ test("무엇이 바뀌는지 표와 커밋 메시지로 적는다", () => {
 });
 
 test("설정 파일 하나만 올리고, 그 사이 바뀌었으면 멈춘다", async () => {
-  vi.stubGlobal("fetch", async () => new Response(writeSettings(SETTINGS)));
-  const [change] = toBlogChange({ id: "blog", sha: "old", savedAt: 1, document: { ...form, viewCounter: true } }, "old");
-  const plan = await makePlan(change, { files: [], posts: [], photos: new Map() }, "t");
+  vi.stubGlobal("fetch", async () => new Response(SOURCE));
+  const [change] = toBlogChange({ id: "blog", sha, savedAt: 1, document: { ...form, viewCounter: true } }, sha);
+  const plan = await makePlan(change, { files: [{ path: CONFIG_FILE, sha: "old" }], posts: [], photos: new Map() }, "t");
   vi.unstubAllGlobals();
-  expect(plan.files).toEqual([{ path: BLOG_FILE, content: writeSettings({ ...SETTINGS, viewCounter: true }) }]);
+  expect(plan.files).toEqual([{ path: CONFIG_FILE, content: writeSettings(SOURCE, { ...SETTINGS, viewCounter: true }) }]);
   expect(defaultMessage(change, plan.texts)).toBe("feat: 조회수 켜기");
-  expect(() => assertFresh(change, plan, [{ path: BLOG_FILE, sha: "old" }])).not.toThrow();
-  expect(() => assertFresh(change, plan, [{ path: BLOG_FILE, sha: "new" }])).toThrow(ConflictError);
+  expect(() => assertFresh(change, plan, [{ path: CONFIG_FILE, sha: "old" }])).not.toThrow();
+  expect(() => assertFresh(change, { ...plan, current: "new:new" }, [{ path: CONFIG_FILE, sha: "new" }])).toThrow(ConflictError);
 });
 
 test("공유 그림은 올린 것을 쓸 때만 적고, 고르지 않았으면 막는다", () => {
@@ -103,18 +106,13 @@ test("공유 그림은 올린 것을 쓸 때만 적고, 고르지 않았으면 �
   expect(describeSettings(SETTINGS, after)).toBe("feat: 공유 그림, 파비콘 바꾸기");
 });
 
-test("예전 설정 파일에 없던 항목은 처음 값으로 읽는다", () => {
-  const { shareImage, icon, ...old } = SETTINGS;
-  expect(parseSettings(JSON.stringify(old))).toEqual({ ...old, shareImage, icon });
-});
-
 test("쓰는 그림만 함께 올리고, 이름이 겹치면 설정도 새 이름으로 적는다", async () => {
   const toPhoto = (path: string) => [path, { path, draft: "blog", blob: new Blob([path]), detail: "", savedAt: 1, url: "" }] as const;
   const photos = new Map([toPhoto(SHARE), toPhoto(ICON), toPhoto("/assets/img/blog/icon-9.png")]);
-  vi.stubGlobal("fetch", async () => new Response(writeSettings(SETTINGS)));
-  const [change] = toBlogChange({ id: "blog", sha: "old", savedAt: 1, document: { ...form, hasOwnShare: true, shareImage: SHARE, icon: ICON } }, "old");
-  const plan = await makePlan(change, { files: [{ path: ICON.slice(1), sha: "taken" }], posts: [], photos }, "t");
+  vi.stubGlobal("fetch", async () => new Response(SOURCE));
+  const [change] = toBlogChange({ id: "blog", sha, savedAt: 1, document: { ...form, hasOwnShare: true, shareImage: SHARE, icon: ICON } }, sha);
+  const plan = await makePlan(change, { files: [{ path: CONFIG_FILE, sha: "old" }, { path: ICON.slice(1), sha: "taken" }], posts: [], photos }, "t");
   vi.unstubAllGlobals();
-  expect(plan.files.map(({ path }) => path)).toEqual([BLOG_FILE, "assets/img/blog/share-1.jpg", "assets/img/blog/icon-10.png"]);
+  expect(plan.files.map(({ path }) => path)).toEqual([CONFIG_FILE, "assets/img/blog/share-1.jpg", "assets/img/blog/icon-10.png"]);
   expect(parseSettings(plan.texts[0].after)).toMatchObject({ shareImage: SHARE, icon: "/assets/img/blog/icon-10.png" });
 });

@@ -36,10 +36,10 @@ _사진 아래에 보일 글_
 사진 뒤에 붙여 적습니다.
 
 ```markdown
-![설명](/assets/img/logo.png){: width="30%"}
+![설명](/assets/img/profile.png){: width="30%"}
 ```
 
-![looks-like-code의 로고](/assets/img/logo.png){: width="30%"}
+![사람 모양의 기본 프로필 그림](/assets/img/profile.png){: width="30%"}
 
 | 적는 것 | 모양 |
 | :-- | :-- |
