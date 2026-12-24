@@ -6,7 +6,7 @@ import { ShareCardPicture } from "@/components/share-card";
 import { site } from "@/config/site";
 import { useAboutDraft } from "@/hooks/use-drafts";
 import { usePhotos } from "@/hooks/use-photos";
-import { toImageUrl } from "@/lib/admin/preview";
+import { toPhotoSrc } from "@/lib/admin/preview";
 
 const FONTS = { sans: "var(--font-sans)", mono: "var(--font-mono)" };
 const { host } = new URL(site.url);
@@ -29,7 +29,7 @@ export function SharePreview({ title, description, iconUrl, shareUrl }: SharePre
             ) : (
               // 1200 으로 그린 그림을 자리의 폭에 맞춰 줄인다. tan(atan2()) 는 길이끼리 나누는 방법이다
               <div className="w-[1200px] origin-top-left scale-[tan(atan2(100cqw,1200px))]">
-                <ShareCardPicture {...{ title, name, job, tagline, host }} avatar={avatar && (photos.get(avatar)?.url ?? toImageUrl(avatar))} fonts={FONTS} />
+                <ShareCardPicture {...{ title, name, job, tagline, host }} avatar={avatar && (photos.get(avatar)?.url ?? toPhotoSrc(avatar))} fonts={FONTS} />
               </div>
             )}
           </div>

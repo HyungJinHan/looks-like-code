@@ -1,3 +1,4 @@
+import { withBase } from "@/config/base-path";
 import { getImageSources } from "@/lib/markdown/image";
 import { toTexts, type Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
@@ -71,7 +72,7 @@ function PostRow({ post, number, isFirst }: { post: Post; number: number; isFirs
       </div>
       {image && (
         <img
-          src={image.path}
+          src={withBase(image.path)}
           {...getImageSources(image.path, IMAGE_SIZES)}
           alt=""
           width={120}

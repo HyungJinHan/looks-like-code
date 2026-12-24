@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
+import { withBaseInHtml } from "@/config/base-path";
 import { site } from "@/config/site";
 import { animateHeadings } from "@/lib/emoji";
 import { defaultLanguage } from "@/lib/i18n";
@@ -33,7 +34,7 @@ function renderImage({ src: original = "", ...attrs }: Attrs) {
   })} />`;
 }
 
-const POST_LINK = /href="(https?:\/\/[^/"]+)?(\/posts\/([^"/?#]+))/g;
+const POST_LINK = /href="(https?:\/\/[^"]+?)?(\/posts\/([^"/?#]+))/g;
 
 /** 옮긴 글에서 다른 글로 거는 링크는 그 글도 옮겨져 있으면 옮긴 글로 잇는다 */
 const linkTranslations = (html: string, language: Language) =>
@@ -46,7 +47,7 @@ export const renderPost = cache((slug: string, language: Language = defaultLangu
   const { markdown, math, mermaid } = getPost(slug, language)!;
   const html = renderMarkdown(markdown, { image: renderImage, diagram: mermaid ? renderDiagram : undefined });
   const linked = language === defaultLanguage ? html : linkTranslations(html, language);
-  return math ? renderMath(linked) : linked;
+  return withBaseInHtml(math ? renderMath(linked) : linked);
 });
 
 /** RSS 처럼 화면 밖에서 읽는 곳에 줄 꾸밈없는 HTML */
@@ -54,6 +55,8 @@ export const renderPlain = (markdown: string) => renderKramdown(markdown);
 
 /** 정보 화면의 본문. 글과 같은 문법에 글 기록을 더했다 */
 export const renderAbout = (markdown: string) =>
-  animateHeadings(
-    renderMath(renderMarkdown(expandLiquid(markdown, { name: ABOUT_FILE, isAbout: true }), { image: renderImage, diagram: renderDiagram })),
+  withBaseInHtml(
+    animateHeadings(
+      renderMath(renderMarkdown(expandLiquid(markdown, { name: ABOUT_FILE, isAbout: true }), { image: renderImage, diagram: renderDiagram })),
+    ),
   );

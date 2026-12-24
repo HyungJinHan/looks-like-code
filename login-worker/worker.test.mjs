@@ -30,6 +30,15 @@ test('callback 은 코드만 블로그로 넘긴다', async () => {
   assert.equal(r.status, 302);
   assert.equal(r.headers.get('Location'), BLOG + '/admin/?code=c&state=s');
 });
+test('블로그 주소 뒤에 폴더가 있어도 된다', async () => {
+  const e = { ...env, BLOG: BLOG + '/blog' };
+  const back = await call('/callback?code=c&state=s', { method: 'GET', origin: null, e });
+  assert.equal(back.headers.get('Location'), BLOG + '/blog/admin/?code=c&state=s');
+  const r = await call('/token', { body: { code: 'c', verifier: 'v' }, e });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), BLOG);
+  assert.equal((await call('/token', { origin: 'https://evil.test', body: { code: 'c', verifier: 'v' }, e })).status, 403);
+});
 test('주인이면 토큰을 준다', async () => {
   const r = await call('/token', { body: { code: 'c', verifier: 'v' } });
   assert.equal(r.status, 200);

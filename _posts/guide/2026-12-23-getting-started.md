@@ -18,10 +18,11 @@ pin: true
 | 쓸 주소 | 저장소 이름 |
 | :-- | :-- |
 | 무료 주소 `https://내아이디.github.io` | `내아이디.github.io` |
+| 무료 주소 `https://내아이디.github.io/blog` | `blog`처럼 마음대로 |
 | 내 도메인 `https://blog.example.com` | 마음대로 |
 
-> 내 도메인 없이 이름을 `blog`처럼 지으면 블로그를 만들지 못하고 멈춥니다.
-{: .prompt-warning }
+> 하나만 만든다면 첫 번째를 권합니다. 주소가 짧고, 애드센스의 `ads.txt`처럼 주소 맨 앞에 있어야 하는 파일도 쓸 수 있습니다.
+{: .prompt-tip }
 
 ## 2. 인터넷에 올리기
 

@@ -6,9 +6,12 @@
 // 3. 블로그가 코드와 verifier 를 /token 에 보내면 비밀 값을 더해 토큰으로 바꾼다.
 //
 // Cloudflare 의 Variables 에 넣는 값(공개해도 된다)
-//   BLOG       블로그 주소. 예: https://example.com (뒤에 / 를 붙이지 않는다)
+//   BLOG       블로그 주소. 예: https://example.com 또는 https://아이디.github.io/blog (뒤에 / 를 붙이지 않는다)
 //   CLIENT_ID  GitHub 앱의 Client ID
 //   OWNER_ID   블로그 주인의 GitHub 번호. https://api.github.com/users/아이디 의 id. 이름은 바뀔 수 있어 번호로 확인한다
+
+/** 브라우저는 요청에 주소의 앞부분만 적는다. 블로그 주소 뒤에 폴더가 있으면 떼고 견준다 */
+const originOf = (blog) => (URL.canParse(blog) ? new URL(blog).origin : '');
 
 const replyTo = (blog) => (status, body) =>
   new Response(body === null ? null : JSON.stringify(body), {
@@ -17,7 +20,7 @@ const replyTo = (blog) => (status, body) =>
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-      'Access-Control-Allow-Origin': blog,
+      'Access-Control-Allow-Origin': originOf(blog),
       'Access-Control-Allow-Methods': 'POST',
       'Access-Control-Allow-Headers': 'Content-Type',
       Vary: 'Origin',
@@ -28,7 +31,7 @@ const isText = (value, max = 512) =>
   typeof value === 'string' && value.length > 0 && value.length <= max;
 
 function backToBlog(env, url) {
-  const to = new URL('/admin/', env.BLOG);
+  const to = new URL(env.BLOG.replace(/\/+$/, '') + '/admin/');
   for (const key of ['code', 'state', 'error']) {
     const value = url.searchParams.get(key);
     if (value) to.searchParams.set(key, value);
@@ -110,7 +113,7 @@ async function handle(request, env) {
   }
 
   // 여기부터는 블로그에서 온 요청만 받는다
-  if (!env.BLOG || request.headers.get('Origin') !== env.BLOG) return reply(403, { error: 'forbidden' });
+  if (!env.BLOG || request.headers.get('Origin') !== originOf(env.BLOG)) return reply(403, { error: 'forbidden' });
   if (request.method === 'OPTIONS') return reply(204, null);
   if (request.method !== 'POST') return reply(405, { error: 'method_not_allowed' });
   if (!isReady(env)) return reply(500, { error: 'settings_missing' });

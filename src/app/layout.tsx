@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { withBase } from "@/config/base-path";
 import { HtmlDocument } from "./html-document";
 import { features, site } from "@/config/site";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
@@ -12,11 +13,11 @@ export const metadata: Metadata = {
   verification: { google: features.googleVerification || undefined },
   icons: {
     icon: [
-      ...(site.hasOwnIcon ? [] : [{ url: `${site.favicons}/favicon.svg`, type: "image/svg+xml" }]),
-      { url: `${site.favicons}/favicon-96x96.png`, sizes: "96x96", type: "image/png" },
+      ...(site.hasOwnIcon ? [] : [{ url: withBase(`${site.favicons}/favicon.svg`), type: "image/svg+xml" }]),
+      { url: withBase(`${site.favicons}/favicon-96x96.png`), sizes: "96x96", type: "image/png" },
     ],
-    shortcut: `${site.favicons}/favicon.ico`,
-    apple: { url: `${site.favicons}/apple-touch-icon.png`, sizes: "180x180" },
+    shortcut: withBase(`${site.favicons}/favicon.ico`),
+    apple: { url: withBase(`${site.favicons}/apple-touch-icon.png`), sizes: "180x180" },
   },
 };
 

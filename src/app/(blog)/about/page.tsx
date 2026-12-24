@@ -7,6 +7,7 @@ import { ProfileContact, ProfileHeader } from "@/components/section/profile";
 import { Name } from "@/components/post/name";
 import { ChipLink } from "@/components/post/tag-link";
 import { T } from "@/components/ui/t";
+import { withBase } from "@/config/base-path";
 import { getAbout } from "@/lib/about";
 import { t } from "@/lib/i18n";
 import { hasMath } from "@/lib/markdown/math";
@@ -62,7 +63,7 @@ export default function AboutPage() {
       }
     >
       <ProfileHeader profile={profile} postCount={posts.length} />
-      {hasMath(html) && <link rel="stylesheet" href="/katex/katex.min.css" precedence="default" />}
+      {hasMath(html) && <link rel="stylesheet" href={withBase("/katex/katex.min.css")} precedence="default" />}
       <AboutContent html={html} calendar={<PostCalendar {...getCalendar()} />} />
     </EditorPage>
   );

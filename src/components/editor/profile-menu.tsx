@@ -6,13 +6,14 @@ import { Avatar } from "@/components/ui/avatar";
 import { Menu } from "@/components/ui/menu";
 import { MenuProfile } from "@/components/ui/menu-profile";
 import { SiteIcon } from "@/components/ui/site-icon";
+import { withBase } from "@/config/base-path";
 import { site } from "@/config/site";
 import { accountName } from "@/lib/sites";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   ...site.links.map(({ name, url, icon }) => ({ icon: <SiteIcon icon={icon} size={18} />, name, detail: accountName(url), href: url })),
-  { icon: <Icon name="rss" />, name: "RSS", detail: "feed.xml", href: "/feed.xml" },
+  { icon: <Icon name="rss" />, name: "RSS", detail: "feed.xml", href: withBase("/feed.xml") },
 ];
 
 type ProfileMenuProps = { side: "right" | "bottom"; className: string; imageClass: string };

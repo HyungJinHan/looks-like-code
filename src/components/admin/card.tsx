@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { withBase } from "@/config/base-path";
 import { cn } from "@/lib/utils";
 
 /** 로그인하기 전에 나오는 화면들의 틀 */
@@ -21,8 +22,7 @@ export const Detail = ({ children }: { children: ReactNode }) => (
 export const BackToBlog = () => {
   const { t } = useTranslation();
   return (
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a href="/" className="mt-1.5 flex h-11 items-center justify-center text-sm text-link">
+    <a href={withBase("/")} className="mt-1.5 flex h-11 items-center justify-center text-sm text-link">
       {t("블로그로 돌아가기")}
     </a>
   );

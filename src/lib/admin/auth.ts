@@ -1,4 +1,5 @@
 import { admin } from "@/config/admin";
+import { storageName } from "@/config/base-path";
 import { t } from "@/lib/i18n";
 import { isDemo } from "./demo";
 
@@ -17,8 +18,8 @@ export class ConnectionError extends Error {}
 
 type Pending = { state: string; verifier: string; keep: boolean; /** 돌아와서 이어 볼 화면 */ hash: string };
 
-const PENDING = "admin-login";
-const SESSION = "admin-session";
+const PENDING = storageName("admin-login");
+const SESSION = storageName("admin-session");
 /** 쓰는 도중에 끝나지 않게 이만큼 남으면 미리 새로 받는다 */
 const RENEW_BEFORE = 10 * 60 * 1000;
 

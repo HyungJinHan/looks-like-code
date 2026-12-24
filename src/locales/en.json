@@ -961,7 +961,7 @@
   "설정 파일 하나": "One settings file",
   "글 관리를 쓰지 않아도 blog.config.json 하나에서 제목, 정보, 그림, 댓글, 번역까지 모두 바꿔요. 잘못 적으면 어느 항목인지 알려 줘요.": "Even without the post manager, you can change the title, profile, images, comments and translations in blog.config.json alone. If something is wrong, it tells you which item.",
   "블로그 주소": "Blog address",
-  "블로그 주소와 저장소 이름은 GitHub에서 저절로 읽어요. 파일에 적지 않아도 돼요.": "The blog reads its address and repository name from GitHub. You do not have to write them in a file.",
+  "블로그 주소는 GitHub에서 저절로 읽어요. 저장소 이름은 마음대로 지어도 되고, 내아이디.github.io/blog 같은 주소에서도 열려요.": "The blog's address is read from GitHub. You can name the repository anything, and the blog also opens at addresses such as your-id.github.io/blog.",
   "새 창에서 열기": "Open in a new window",
   "비워 두면 주소가 그대로 보입니다": "Leave empty to show the address itself",
   "켜면 읽던 글을 그대로 두고 새 창을 엽니다": "Keeps the post open and opens a new window",

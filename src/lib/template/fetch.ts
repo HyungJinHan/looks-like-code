@@ -1,9 +1,10 @@
 import type { Release } from "@/lib/releases";
+import { basePath } from "@/config/base-path";
 import { isTemplateSite, template } from "@/config/template";
 import type { VersionInfo } from "./versions";
 
 /** 설명 사이트 자신은 자기 것을 본다 */
-const SOURCE = isTemplateSite ? "" : template.site;
+const SOURCE = isTemplateSite ? basePath : template.site;
 
 async function read(path: string): Promise<unknown> {
   const response = await fetch(SOURCE + path, { cache: "no-store", credentials: "omit" });

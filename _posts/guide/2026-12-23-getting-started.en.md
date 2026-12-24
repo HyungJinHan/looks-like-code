@@ -14,10 +14,11 @@ In [the template repository](https://github.com/HyungJinHan/looks-like-code){: t
 | Address you want | Repository name |
 | :-- | :-- |
 | The free address `https://your-id.github.io` | `your-id.github.io` |
+| The free address `https://your-id.github.io/blog` | Anything you like, such as `blog` |
 | Your own domain `https://blog.example.com` | Anything you like |
 
-> Without your own domain, a name such as `blog` stops the blog from being built.
-{: .prompt-warning }
+> If you are making just one blog, choose the first. The address is short, and files that must sit at the very start of the address, such as `ads.txt` for AdSense, work too.
+{: .prompt-tip }
 
 ## 2. Put it on the internet
 

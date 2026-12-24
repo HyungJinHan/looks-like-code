@@ -7,7 +7,7 @@ Do only what you need. The blog works fine without any of this.
 
 ## Connect your domain
 
-Do this only if you bought a domain. Otherwise, just use `https://your-id.github.io`.
+Do this only if you bought a domain. Otherwise, just use the free address GitHub gives you.
 
 ### 1. On the domain side
 
@@ -64,7 +64,7 @@ When this is on, every post shows its view count. [myhits](https://myhits.vercel
 
 ### Ads
 
-After Google AdSense approves you, enter the number that starts with `ca-pub-` in **Google AdSense ID**. `ads.txt` is made for you. **Auto ads** in AdSense decides where ads appear. The post manager never shows ads.
+After Google AdSense approves you, enter the number that starts with `ca-pub-` in **Google AdSense ID**. `ads.txt` is made for you. At an address with a name after it, such as `your-id.github.io/blog`, AdSense cannot find this file. **Auto ads** in AdSense decides where ads appear. The post manager never shows ads.
 
 ### Turn them on with a file
 

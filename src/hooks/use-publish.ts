@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBase } from "@/config/base-path";
 import { openProgress } from "@/hooks/use-progress-panel";
 import { ConnectionError } from "@/lib/admin/auth";
 import { applyContent, planAll, type Planned } from "@/lib/admin/batch";
@@ -38,7 +39,7 @@ function explain(error: unknown) {
 /** 블로그에 나온 주소. 비공개로 올렸거나 지웠으면 없다. 바로 앞에서 본 글이 브라우저에 남아 있어도 새 글이 보이게 한다 */
 function urlOf({ change, post }: Planned, commit: string) {
   const url = change.kind === "about" ? "/about/" : post?.status === "published" ? post.url : undefined;
-  return url && `${url}?v=${commit.slice(0, 7)}`;
+  return url && `${withBase(url)}?v=${commit.slice(0, 7)}`;
 }
 
 /** 다른 화면으로 옮겨도 이어지도록 글 관리 화면 전체에 하나만 둔다 */
