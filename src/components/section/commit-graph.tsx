@@ -19,16 +19,17 @@ export function CommitGraph({ posts }: { posts: Post[] }) {
     rows.map((row, index) => ({ ...row, year: row.type === "year" ? row.year : row.post.year, index })),
     ({ year }) => year,
   );
+  // PC 의 60px 은 갈래가 적어도 제목 줄의 «그래프»가 한 줄에 들어가는 너비
   return (
     <div
       style={{ "--lanes": lanes } as CSSProperties}
-      className="[--graph:calc(var(--lanes)*var(--lane)+8px)] [--lane:13px] [--row:52px] lg:[--graph:calc(var(--lanes)*var(--lane)+14px)] lg:[--lane:16px] lg:[--row:30px]"
+      className="[--graph:calc(var(--lanes)*var(--lane)+8px)] [--lane:13px] [--row:52px] lg:[--graph:max(calc(var(--lanes)*var(--lane)+14px),60px)] lg:[--lane:16px] lg:[--row:30px]"
     >
       <div
         aria-hidden="true"
         className="hidden h-7 items-center gap-2.5 border-b bg-shell pr-2.5 text-xs font-bold lg:flex"
       >
-        <span className="w-[calc(var(--graph)-10px)] pl-2.5"><T k="그래프" /></span>
+        <span className="w-[calc(var(--graph)-10px)] shrink-0 pl-2.5 whitespace-nowrap"><T k="그래프" /></span>
         <span className="flex-1"><T k="제목" /></span>
         <span className="w-[130px]"><T k="카테고리" /></span>
         <span className="w-[74px] text-right"><T k="날짜" /></span>
