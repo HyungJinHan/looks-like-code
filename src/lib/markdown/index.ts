@@ -8,7 +8,7 @@ import type { Language } from "@/lib/languages";
 import { getPost } from "@/lib/posts";
 import { decodeSlug } from "@/lib/posts/paths";
 import { translatedPath } from "@/lib/posts/translation";
-import { ABOUT_FILE } from "@/lib/profile";
+import { ABOUT_FILE } from "@/config/schema";
 import { renderDiagram } from "./diagram";
 import { getImageSize, getImageSources, toImageUrl } from "./image";
 import { attributes, renderKramdown } from "./kramdown/render";

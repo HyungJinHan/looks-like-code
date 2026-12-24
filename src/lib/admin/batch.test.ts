@@ -1,9 +1,14 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { writeSettings, type BlogSettings } from "@/lib/blog-settings";
+import { CONFIG_FILE } from "@/config/schema";
+import { SAMPLE_SOURCE } from "@/config/sample";
+import { parseProfile } from "@/lib/profile";
+import { parseSettings, type BlogSettings } from "@/lib/blog-settings";
 import { applyContent, planAll } from "./batch";
 import { toForm } from "./blog-form";
-import { groupMessage, toBlogChange, toChanges, type Change } from "./changes";
+import { groupMessage, toAboutChange, toBlogChange, toChanges, type Change } from "./changes";
+import { configSha, fileShaOf } from "./config-sha";
 import { BLANK, toDocument } from "./document";
+import { contentSha } from "./github";
 import { ConflictError } from "./plan";
 import type { ManagedPost } from "./posts";
 import { findRevertible, join, type Upload } from "./uploads";
@@ -14,24 +19,58 @@ const SETTINGS: BlogSettings = {
   title: "블로그", description: "소개", shareImage: "", icon: "", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", googleVerification: "",
 };
 const post: ManagedPost = { file: FILE, sha: "old", title: "트리", categories: ["CS"], date: "2024.07.22", url: "/posts/tree/", status: "published", done: true, links: [] };
-const files = [{ path: FILE, sha: "old" }, { path: "src/config/blog.json", sha: "set" }];
+const files = [{ path: FILE, sha: "old" }, { path: CONFIG_FILE, sha: "set" }];
 const repository = { files, posts: [post], photos: new Map() };
 const written = (id: string, slug: string, body = "본문\n") => ({ id, savedAt: 1, document: { ...BLANK, title: slug, slug, description: "d", categories: ["CS"], published: true, body } });
-const blog = toBlogChange({ id: "blog", sha: "set", savedAt: 1, document: toForm({ ...SETTINGS, title: "새 이름" }) }, "set")[0];
-const serve = () => vi.stubGlobal("fetch", async (url: string) => new Response(url.endsWith("/set") ? writeSettings(SETTINGS) : SOURCE));
+const SET = await configSha("blog", SAMPLE_SOURCE, "set");
+const blog = toBlogChange({ id: "blog", sha: SET, savedAt: 1, document: toForm({ ...SETTINGS, title: "새 이름" }) }, SET)[0];
+const serve = () => vi.stubGlobal("fetch", async (url: string) => new Response(url.endsWith("/set") ? SAMPLE_SOURCE : url.endsWith("/text") ? "본문\n" : SOURCE));
 afterEach(() => vi.unstubAllGlobals());
 
 test("글과 설정을 한 번에 올린다", async () => {
   serve();
   const edit = toChanges([post], [{ id: FILE, sha: "old", savedAt: 1, document: { ...toDocument(SOURCE, "tree"), title: "나무" } }], [])[0];
   const { planned, files: after } = await planAll([edit, blog], repository, "t", { isFinal: true });
-  expect(planned.flatMap(({ plan }) => plan.files.map(({ path }) => path))).toEqual([FILE, "src/config/blog.json"]);
+  expect(planned.flatMap(({ plan }) => plan.files.map(({ path }) => path))).toEqual([FILE, CONFIG_FILE]);
   expect(after.map(({ path }) => path)).toEqual(files.map(({ path }) => path));
-  const content = applyContent({ posts: [post], blogSha: "set", aboutSha: "about", samples: [] }, planned);
+  const content = applyContent({ posts: [post], blogSha: SET, aboutSha: "about", samples: [] }, planned);
   expect(content.posts!.map(({ title }) => title)).toEqual(["나무"]);
   expect(content.blogSha).toBe(planned[1].sha);
   expect(content).not.toHaveProperty("aboutSha");
-  await expect(planAll([edit, blog], { ...repository, files: [files[0], { ...files[1], sha: "new" }] }, "t", { isFinal: true })).rejects.toThrow(ConflictError);
+  await expect(planAll([edit, blog], { ...repository, files: [{ ...files[0], sha: "new" }, files[1]] }, "t", { isFinal: true })).rejects.toThrow(ConflictError);
+});
+
+const settingFiles = [...files, { path: "about.md", sha: "text" }];
+const ABOUT = `${await configSha("about", SAMPLE_SOURCE, "set")} text`;
+const about = toAboutChange({ id: "about", sha: ABOUT, savedAt: 1, document: { ...parseProfile(SAMPLE_SOURCE), name: "새 글쓴이", body: "본문\n" } }, ABOUT)[0];
+
+test("정보와 블로그 설정을 함께 올려도 서로 덮지 않는다", async () => {
+  for (const changes of [[about, blog], [blog, about]]) {
+    serve();
+    const { planned, changed, files: after } = await planAll(changes, { ...repository, files: settingFiles }, "t", { isFinal: true });
+    expect(changed.map(({ path }) => path)).toEqual([CONFIG_FILE]);
+    const text = changed[0].content as string;
+    expect([parseProfile(text).name, parseSettings(text).title]).toEqual(["새 글쓴이", "새 이름"]);
+    // 가운데 모습은 GitHub 에 남지 않으므로 둘 다 마지막 파일을 가리킨다
+    expect(planned.map(({ sha }) => fileShaOf(sha))).toEqual([await contentSha(text), await contentSha(text)]);
+    expect(after.find(({ path }) => path === CONFIG_FILE)?.sha).toBe(await contentSha(text));
+  }
+});
+
+test("다른 쪽만 바뀌었으면 이어서 올리고, 내 항목이 바뀌었으면 멈춘다", async () => {
+  const edited = (from: string, to: string) => {
+    vi.stubGlobal("fetch", async (url: string) => new Response(url.endsWith("/text") ? "본문\n" : SAMPLE_SOURCE.replace(from, to)));
+    return [files[0], { path: CONFIG_FILE, sha: "new" }, settingFiles[2]];
+  };
+  const plan = (change: Change, changed: typeof files) => planAll([change], { ...repository, files: changed }, "t", { isFinal: true });
+
+  // 정보에서 이름을 바꾼 뒤에 블로그 설정을 올린다. 글 관리가 다루지 않는 항목도 남는다
+  const { changed } = await plan(blog, edited('"이름"', '"먼저 바꾼 이름"'));
+  expect(parseProfile(changed[0].content as string).name).toBe("먼저 바꾼 이름");
+  const { changed: kept } = await plan(about, edited('"postsPerPage": 10', '"postsPerPage": 20'));
+  expect(kept[0].content).toContain('"postsPerPage": 20');
+  await expect(plan(blog, edited('"소개"', '"그 사이 바뀐 소개"'))).rejects.toThrow(ConflictError);
+  await expect(plan(about, edited('"직업"', '"그 사이 바뀐 직업"'))).rejects.toThrow(ConflictError);
 });
 
 test("함께 지우는 글의 주소를 새 글이 이어 쓴다", async () => {

@@ -1,4 +1,4 @@
-import { parseProfile } from "@/lib/profile";
+import { profileSchema } from "@/lib/profile";
 import type { AboutDocument } from "./about";
 import type { PostDocument } from "./document";
 import type { BlogForm } from "./blog-form";
@@ -34,7 +34,7 @@ export const isNew = (id: string) => id.startsWith(NEW);
 export const draftStore = createStore<Draft>("admin-draft:", (draft) => (draft.document ? draft : null));
 export const aboutStore = createStore<AboutDraft>("admin-about:", (draft) => {
   const { body, ...profile } = draft.document;
-  return typeof body === "string" ? { ...draft, document: { ...parseProfile(JSON.stringify(profile)), body } } : null;
+  return typeof body === "string" ? { ...draft, document: { ...profileSchema.parse(profile), body } } : null;
 });
 export const blogStore = createStore<BlogDraft>("admin-blog:", (draft) => (typeof draft.document?.commentCode === "string" && typeof draft.document.hasOwnShare === "boolean" ? draft : null));
 export const removalStore = createStore<Removal>("admin-removal:", (removal) => (removal.sha ? removal : null));

@@ -1,0 +1,132 @@
+{
+  "$schema": "./src/config/schema.json",
+  "site": {
+    "title": "looks-like-code",
+    "description": "코드 편집기를 닮은 Next.js 블로그 템플릿. 글은 마크다운으로 쓰고 GitHub Pages에 올립니다.",
+    "url": "",
+    "languages": [
+      "ko",
+      "en",
+      "ja"
+    ],
+    "postsPerPage": 10
+  },
+  "profile": {
+    "name": "글쓴이",
+    "job": "개발자",
+    "tagline": "코드처럼 보이지만, 블로그입니다",
+    "email": "",
+    "contactTitle": "연락처",
+    "links": [
+      {
+        "name": "",
+        "url": "https://github.com/HyungJinHan/looks-like-code"
+      }
+    ]
+  },
+  "images": {
+    "profile": "/assets/img/profile.png",
+    "icon": "",
+    "share": ""
+  },
+  "features": {
+    "comments": null,
+    "viewCounter": false,
+    "adsenseClient": "",
+    "googleVerification": ""
+  },
+  "admin": {
+    "loginServer": "",
+    "clientId": ""
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "names": {
+    "사용법": {
+      "en": "Guide",
+      "ja": "使い方"
+    },
+    "시작하기": {
+      "en": "Getting started",
+      "ja": "はじめに"
+    },
+    "글쓰기": {
+      "en": "Writing",
+      "ja": "書き方"
+    },
+    "예시": {
+      "en": "Examples",
+      "ja": "例"
+    },
+    "템플릿": {
+      "en": "template",
+      "ja": "テンプレート"
+    },
+    "글 관리": {
+      "en": "post manager",
+      "ja": "記事の管理"
+    },
+    "업데이트": {
+      "en": "updates",
+      "ja": "アップデート"
+    },
+    "마크다운": {
+      "en": "markdown",
+      "ja": "マークダウン"
+    },
+    "문법": {
+      "en": "syntax",
+      "ja": "文法"
+    },
+    "설정": {
+      "en": "settings",
+      "ja": "設定"
+    },
+    "업로드": {
+      "en": "uploading",
+      "ja": "アップロード"
+    },
+    "프로필": {
+      "en": "profile",
+      "ja": "プロフィール"
+    },
+    "도메인": {
+      "en": "domain",
+      "ja": "ドメイン"
+    },
+    "댓글": {
+      "en": "comments",
+      "ja": "コメント"
+    },
+    "광고": {
+      "en": "ads",
+      "ja": "広告"
+    },
+    "터미널": {
+      "en": "terminal",
+      "ja": "ターミナル"
+    },
+    "단축키": {
+      "en": "shortcuts",
+      "ja": "ショートカット"
+    },
+    "사진": {
+      "en": "photos",
+      "ja": "写真"
+    },
+    "동영상": {
+      "en": "videos",
+      "ja": "動画"
+    },
+    "코드": {
+      "en": "code",
+      "ja": "コード"
+    },
+    "수식": {
+      "en": "math",
+      "ja": "数式"
+    }
+  }
+}

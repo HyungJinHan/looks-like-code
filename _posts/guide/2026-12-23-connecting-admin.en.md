@@ -95,15 +95,15 @@ When all four are in, press **Deploy** and open the sign-in server address from 
 
 ## 4. Add the values to your blog
 
-Open [login.json]({{site.repo}}/blob/main/src/config/login.json){: target="_blank" } and press the pencil button at the top right. Delete everything, then copy the box below and paste it in. Both values are safe to make public.
+Open [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } and press the pencil button at the top right. Find `admin` and enter the sign-in server address and the Client ID between the quotation marks. Both values are safe to make public.
 
 ```json
-{
+"admin": {
   "loginServer": "https://blog-login.your-account.workers.dev",
   "clientId": "the Client ID from step 2"
-}
+},
 ```
-{: file="src/config/login.json" }
+{: file="blog.config.json" }
 
 Press **Commit changes** to save, and the blog is built again. It is done when [the progress page]({{site.repo}}/actions){: target="_blank" } turns green.
 
@@ -129,4 +129,4 @@ If you change the app's permissions later, GitHub asks you to approve them again
 
 - **You changed the blog's address**: Change `BLOG` in Cloudflare to the new address too.
 - **You update to a new version**: The app needs the **Workflows** permission as well, but only for versions that change the deployment files. The post manager tells you when it does.
-- **You want to stop using it**: Empty `loginServer` and `clientId` in `login.json`, then delete the GitHub App and the Cloudflare server. The blog and your posts stay as they are.
+- **You want to stop using it**: Empty `loginServer` and `clientId` in `blog.config.json`, then delete the GitHub App and the Cloudflare server. The blog and your posts stay as they are.

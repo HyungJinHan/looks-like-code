@@ -12,8 +12,8 @@ const BUILD_TIME = 2500;
 
 const css = (accent: string, isNew: boolean) =>
   [":root {", `  --accent: ${accent};`, "  --radius: 4px;", ...(isNew ? ["  --selection: #3e4452;"] : []), "}", "", ...(isNew ? ['[data-color="nord"] {', "  --bg: #2e3440;", "  --accent: #88c0d0;", "}", ""] : [])].join("\n");
-const siteFile = (title: string, perPage: string, isNew: boolean) =>
-  ["export const site = {", `  title: "${title}",`, '  description: "",', "  features: {", "    comments: false,", "  },", `  postsPerPage: ${perPage},`, ...(isNew ? ['  color: "one",'] : []), "};", ""].join("\n");
+const listFile = (title: string, count: string, isNew: boolean) =>
+  ["export const latestPosts = {", `  title: "${title}",`, '  link: "/list/",', "  show: {", "    date: true,", "  },", `  count: ${count},`, ...(isNew ? ['  color: "one",'] : []), "};", ""].join("\n");
 
 const PLAIN = ["app/layout.tsx", "app/globals-print.css", "components/editor/activity-bar.tsx", "components/editor/settings-menu.tsx", "components/editor/settings-sheet.tsx", "components/ui/menu.tsx", "hooks/use-root-data.ts", "lib/preferences.ts", "lib/themes.ts"];
 const plain = (path: string, isNew: boolean) => {
@@ -25,13 +25,13 @@ function makeTrees(kind: Case | undefined, from: string, to: string) {
   const make = (isNew: boolean): Tree => ({
     "package.json": `{\n  "name": "looks-like-code",\n  "version": "${isNew ? to : from}"\n}\n`,
     "src/app/globals.css": css("#526fff", isNew),
-    "src/config/site.ts": siteFile("looks-like-code", isNew && kind === "pick" ? "{ list: 10, home: 5 }" : "10", isNew),
+    "src/components/home/latest-posts.ts": listFile("Latest posts", isNew && kind === "pick" ? "{ list: 10, home: 5 }" : "10", isNew),
     ...Object.fromEntries(PLAIN.map((path) => [`src/${path}`, plain(path, isNew)])),
     ...(isNew && { "src/styles/nord.css": '[data-color="nord"] {\n  --bg: #2e3440;\n}\n' }),
     ...(kind === "permission" && { ".github/workflows/pages-deploy.yml": `name: Deploy\non: push\njobs:\n  deploy:\n    runs-on: ubuntu-${isNew ? "26.04" : "latest"}\n` }),
   });
   const base = make(false);
-  return { base, theirs: make(true), mine: { ...base, "src/app/globals.css": css("#7c5cff", false), "src/config/site.ts": siteFile("My blog", kind === "pick" ? "20" : "10", false) } as Tree };
+  return { base, theirs: make(true), mine: { ...base, "src/app/globals.css": css("#7c5cff", false), "src/components/home/latest-posts.ts": listFile("My posts", kind === "pick" ? "20" : "10", false) } as Tree };
 }
 
 const wait = (time: number, signal: AbortSignal) =>

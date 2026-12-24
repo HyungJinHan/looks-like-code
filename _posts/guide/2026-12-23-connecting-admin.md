@@ -98,15 +98,15 @@ https://api.github.com/users/내아이디
 
 ## 4. 블로그에 적기
 
-[login.json]({{site.repo}}/blob/main/src/config/login.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. 내용을 모두 지우고 아래 상자의 것을 복사해 붙여 넣습니다. 둘 다 공개해도 되는 값입니다.
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }을 열고 오른쪽 위의 연필 버튼을 누릅니다. `admin`을 찾아 따옴표 안에 로그인 서버 주소와 Client ID를 적습니다. 둘 다 공개해도 되는 값입니다.
 
 ```json
-{
+"admin": {
   "loginServer": "https://blog-login.내계정.workers.dev",
   "clientId": "2단계의 Client ID"
-}
+},
 ```
-{: file="src/config/login.json" }
+{: file="blog.config.json" }
 
 **Commit changes**를 누르면 저장되고 블로그가 새로 만들어집니다. [진행 상황]({{site.repo}}/actions){: target="_blank" }이 초록색이 되면 끝난 것입니다.
 
@@ -132,4 +132,4 @@ https://api.github.com/users/내아이디
 
 - **블로그 주소를 바꿨을 때**: Cloudflare의 `BLOG`도 새 주소로 바꿉니다.
 - **새 버전으로 업데이트할 때**: 배포 설정 파일이 바뀌는 버전에서만 앱에 **Workflows** 권한이 더 필요합니다. 그때 글 관리가 알려 줍니다.
-- **그만 쓰고 싶을 때**: `login.json`의 `loginServer`와 `clientId`를 비우고, GitHub 앱과 Cloudflare 서버를 지웁니다. 블로그와 글은 그대로입니다.
+- **그만 쓰고 싶을 때**: `blog.config.json`의 `loginServer`와 `clientId`를 비우고, GitHub 앱과 Cloudflare 서버를 지웁니다. 블로그와 글은 그대로입니다.

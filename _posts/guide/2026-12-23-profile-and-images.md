@@ -10,29 +10,30 @@ tags: [프로필, 설정]
 
 ## 이름과 링크
 
-[profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" }을 고칩니다. 정보 화면, 글쓴이 이름, 검색 결과, 터미널에 함께 쓰입니다.
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }의 `profile`과 `images`를 고칩니다. 정보 화면, 글쓴이 이름, 검색 결과, 터미널에 함께 쓰입니다.
 
 ```json
-{
-  "avatar": "/assets/img/profile.png",
+"profile": {
   "name": "내 이름",
   "job": "프런트엔드 개발자",
   "tagline": "한 줄 소개",
-  "links": [{ "name": "", "url": "https://github.com/내아이디" }],
   "email": "me@example.com",
-  "contactTitle": "연락처"
-}
+  "contactTitle": "연락처",
+  "links": [{ "name": "", "url": "https://github.com/내아이디" }]
+},
+"images": {
+  "profile": "/assets/img/profile.png",
 ```
-{: file="src/config/profile.json" }
+{: file="blog.config.json" }
 
 - `links`는 적은 순서대로 버튼이 됩니다. 이름을 비우면 GitHub, LinkedIn처럼 사이트 이름과 아이콘이 알아서 나옵니다.
 - 글 관리의 **정보**에서 사진을 고르면 **프로필 사진 맞추기** 창이 열립니다. 사진을 끌어서 옮기고 막대로 크기를 맞춥니다. 움직이는 GIF는 창 없이 그대로 씁니다.
-- `avatar`를 비우면 첫 화면과 정보 화면, 공유 그림에서 사진 자리가 없어지고, 프로필 메뉴에는 사람 아이콘이 나옵니다. 글 관리에서는 **사진 빼기**를 누릅니다.
+- `images.profile`를 비우면 첫 화면과 정보 화면, 공유 그림에서 사진 자리가 없어지고, 프로필 메뉴에는 사람 아이콘이 나옵니다. 글 관리에서는 **사진 빼기**를 누릅니다.
 - `email`을 비우면 이메일 버튼이 나오지 않습니다. 적으면 누구나 볼 수 있습니다.
 
 ## 소개 글
 
-[about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" }에 마크다운으로 씁니다. 글에서 쓰는 문법을 모두 쓸 수 있고, 두 가지가 더 있습니다.
+[about.md]({{site.repo}}/blob/main/about.md){: target="_blank" }에 마크다운으로 씁니다. 글에서 쓰는 문법을 모두 쓸 수 있고, 두 가지가 더 있습니다.
 
 **글 기록**은 언제 글을 썼는지 보여 주는 달력입니다. 원하는 자리에 아래 한 줄을 넣고, 필요 없으면 지웁니다.
 
@@ -56,13 +57,15 @@ tags: [프로필, 설정]
 
 글 관리의 **블로그 설정**에서 내 그림으로 바꿀 수 있습니다. 공유 그림은 가운데를 1200×630 크기로 자르고, 파비콘은 정사각형 그림 하나로 필요한 크기를 모두 만듭니다. 메신저와 검색 결과에서 보이는 모습도 바로 아래에 나옵니다.
 
-글 관리를 연결하지 않았다면 그림을 `assets/img/blog/` 폴더에 넣고 [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }에 주소를 적습니다. 비워 두면(`""`) 처음 것을 씁니다.
+글 관리를 연결하지 않았다면 그림을 `assets/img/blog/` 폴더에 넣고 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }에 주소를 적습니다. 비워 두면(`""`) 처음 것을 씁니다.
 
 ```json
-"shareImage": "/assets/img/blog/share-1.jpg",
-"icon": "/assets/img/blog/icon-1.png",
+"images": {
+  "icon": "/assets/img/blog/icon-1.png",
+  "share": "/assets/img/blog/share-1.jpg"
+},
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 ## 프로필 사진
 

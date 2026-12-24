@@ -19,7 +19,7 @@ const STEPS = [
   { name: "GitHub 앱 만들기", detail: "내 블로그 저장소에만 글을 올릴 수 있게 허락하고, 앱의 값을 서버에 넣습니다." },
   {
     name: "설정 파일에 적기",
-    detail: "<code>src/config/login.json</code>에 로그인 서버 주소와 Client ID를 적습니다.",
+    detail: "<code>blog.config.json</code>의 <code>admin</code>에 로그인 서버 주소와 Client ID를 적습니다.",
   },
 ];
 

@@ -88,7 +88,7 @@ description: "ファイル名と先頭の設定、よく使う構文"
 
 カテゴリー、タグ、日付は元の記事と同じです。カバー画像も、書かなければ元の記事のものを使います。日本語の記事のアドレスは `/ja/posts/writing-posts/` です。記事の管理で元の記事を削除したりアドレスを変えたりすると、翻訳も一緒に変わります。翻訳を書いたり直したりするのはファイルで行います。
 
-カテゴリーとタグの名前は、[site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" } の `names` に一度書くだけで、すべての記事で変わります。
+カテゴリーとタグの名前は、[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } の `names` に一度書くだけで、すべての記事で変わります。
 
 ## 固定する、隠す
 

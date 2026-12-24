@@ -29,22 +29,30 @@ description: "リポジトリを作り、インターネットに公開し、タ
 
 ## 3. タイトルと紹介を変える
 
-[blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } を開いて、右上の鉛筆ボタンを押します。タイトルと紹介を直して **Commit changes** を押すと保存され、数分後にブログが変わります。ほかのファイルを直すときも同じです。
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } を開いて、右上の鉛筆ボタンを押します。いちばん上のタイトルと紹介を直して **Commit changes** を押すと保存され、数分後にブログが変わります。ほかのファイルを直すときも同じです。
 
 ```json
-"title": "私のブログ",
-"description": "検索結果に表示される紹介",
+"site": {
+  "title": "私のブログ",
+  "description": "検索結果に表示される紹介",
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
-ほかのものは次の場所で変えます。
+カンマや引用符が抜けると、ブログは変わりません。[進み具合]({{site.repo}}/actions){: target="_blank" }の失敗した記録に、直す項目が表示されます。
 
-| 変えるもの | ファイル |
+ブログの設定は、すべてこのファイルにあります。
+
+| 変えるもの | 項目 |
 | :-- | :-- |
-| 名前、職業、リンク、メール | [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" } |
-| プロフィール画面の文章 | [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" } |
-| プロフィール写真 | [assets/img]({{site.repo}}/tree/main/assets/img){: target="_blank" } |
-| 共有画像、ファビコン | 記事の管理の**ブログの設定** |
+| タイトル、紹介、言語、1 ページに表示する記事の数 | `site` |
+| 名前、職業、一言紹介、リンク、メール | `profile` |
+| プロフィール写真、ファビコン、共有画像 | `images` |
+| コメント、閲覧数、広告、Google の検索の確認 | `features` |
+| 記事の管理の接続 | `admin` |
+| 記事のライセンス | `license` |
+| カテゴリーとタグの翻訳 | `names` |
+
+プロフィール画面の文章は [about.md]({{site.repo}}/blob/main/about.md){: target="_blank" } に書きます。記事の管理を接続すると、`site`、`profile`、`images`、`features` は画面でも直せます。どちらで直しても、同じファイルが変わります。
 
 詳しくは[プロフィール画面と写真を変える]({{site.url}}/posts/profile-and-images/)にあります。
 
@@ -66,17 +74,18 @@ description: "リポジトリを作り、インターネットに公開し、タ
 ```json
 "languages": ["ja", "ko", "en"],
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 1 つだけ残すと、言語を選ぶメニューは消えます。
 
-カテゴリーとタグの名前は、[site.ts]({{site.repo}}/blob/main/src/config/site.ts){: target="_blank" } の `names` に書いたものだけが変わります。
+カテゴリーとタグの名前は、[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } の `names` に書いたものだけが変わります。
 
-```ts
-글쓰기: { en: "Writing", ja: "書き方" },
+```json
+"names": {
+  "글쓰기": { "en": "Writing", "ja": "書き方" },
 ```
-{: file="src/config/site.ts" }
+{: file="blog.config.json" }
 
 ## 必要なときに使う機能
 
-コメント、閲覧数、広告はオフになっています。記事の管理の**ブログの設定**か [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } でオンにします。オフの機能は外部サイトを呼び出しません。オンにする方法と自分のドメインをつなぐ方法は、[ドメイン、コメント、広告を付ける]({{site.url}}/posts/domain-and-features/)にあります。
+コメント、閲覧数、広告はオフになっています。記事の管理の**ブログの設定**か [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } でオンにします。オフの機能は外部サイトを呼び出しません。オンにする方法と自分のドメインをつなぐ方法は、[ドメイン、コメント、広告を付ける]({{site.url}}/posts/domain-and-features/)にあります。

@@ -16,7 +16,7 @@
 1. 이 페이지 위쪽의 **Use this template → Create a new repository**를 누릅니다. 내 도메인을 쓰지 않으면 이름을 `내아이디.github.io`로 짓습니다.
 2. 새 저장소의 **Settings → Pages → Source**에서 **GitHub Actions**를 고릅니다.
 3. **Actions → Build and Deploy → Run workflow**를 누릅니다. 몇 분 뒤 블로그가 열립니다.
-4. [blog.json](src/config/blog.json)에서 제목과 소개를 바꾸고 커밋합니다.
+4. [blog.config.json](blog.config.json)에서 제목과 소개를 바꾸고 커밋합니다.
 
 자세한 순서는 설명 사이트에 있습니다.
 
@@ -41,12 +41,25 @@ http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지
 
 ## 바꾸는 곳
 
+블로그의 설정은 모두 맨 위 폴더의 [blog.config.json](blog.config.json) 하나에 있습니다. VS Code에서 열면 항목마다 설명이 나오고, 잘못 적으면 배포가 멈추고 어느 항목인지 알려 줍니다.
+
+| 항목 | 내용 | 글 관리에서 바꾸는 곳 |
+| :-- | :-- | :-- |
+| `site` | 제목, 소개, 주소, 화면의 언어, 한 쪽에 보일 글의 수 | 블로그 설정(제목, 소개, 언어) |
+| `profile` | 이름, 직업, 한 줄 소개, 이메일, 링크 | 정보 |
+| `images` | 프로필 사진, 파비콘, 공유 그림 | 정보, 블로그 설정 |
+| `features` | 댓글, 조회수, 광고, 구글 검색 확인 | 블로그 설정 |
+| `admin` | 글 관리를 연결할 때 적는 두 값. 비밀 값은 적지 않습니다 | |
+| `license` | 글의 라이선스 | |
+| `names` | 카테고리와 태그의 번역 | |
+
+`site.url`은 보통 비워 둡니다. GitHub Pages에 연결한 주소를 저절로 씁니다.
+
+나머지는 여기에 있습니다.
+
 | 위치 | 내용 |
 | :-- | :-- |
-| [blog.json](src/config/blog.json) | 제목, 소개, 공유 그림, 파비콘, 화면의 언어, 댓글, 조회수, 광고. 글 관리의 **블로그 설정**에서도 바꿉니다 |
-| [profile.json](src/config/profile.json), [about.md](src/config/about.md) | 이름, 링크, 정보 화면의 글. 글 관리의 **정보**에서도 바꿉니다 |
-| [login.json](src/config/login.json) | 글 관리를 연결할 때 적는 두 값 |
-| [site.ts](src/config/site.ts) | 글의 라이선스, 카테고리와 태그의 번역 |
+| [about.md](about.md) | 정보 화면의 글. 글 관리의 **정보**에서도 바꿉니다 |
 | [src/locales](src/locales) | 메뉴와 버튼의 영어, 일본어 문구. 한국어 문구가 그대로 열쇠입니다 |
 | [assets/img](assets/img) | 프로필 사진 |
 | [src/static](src/static) | 검색 엔진 확인 파일처럼 주소 맨 앞에 그대로 올릴 파일 |

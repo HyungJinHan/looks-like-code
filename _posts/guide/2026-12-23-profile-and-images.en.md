@@ -7,29 +7,30 @@ If you [connected the post manager]({{site.url}}/posts/connecting-admin/), edit 
 
 ## Name and links
 
-Edit [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_blank" }. It is used on the About page, for the author name, in search results and in the terminal.
+Edit `profile` and `images` in [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }. It is used on the About page, for the author name, in search results and in the terminal.
 
 ```json
-{
-  "avatar": "/assets/img/profile.png",
+"profile": {
   "name": "My name",
   "job": "Front-end developer",
   "tagline": "One-line introduction",
-  "links": [{ "name": "", "url": "https://github.com/your-id" }],
   "email": "me@example.com",
-  "contactTitle": "Contact"
-}
+  "contactTitle": "Contact",
+  "links": [{ "name": "", "url": "https://github.com/your-id" }]
+},
+"images": {
+  "profile": "/assets/img/profile.png",
 ```
-{: file="src/config/profile.json" }
+{: file="blog.config.json" }
 
 - `links` become buttons in the order you write them. Leave the name empty and the site name and icon, such as GitHub or LinkedIn, are filled in for you.
 - When you choose a photo under **About** in the post manager, the **Position your profile photo** window opens. Drag the photo to move it, and use the slider to change its size. Animated GIFs are used as they are.
-- Leave `avatar` empty to show the home page, About page and share image without a photo. The profile menu shows a person icon instead. In the post manager, press **Remove photo**.
+- Leave `images.profile` empty to show the home page, About page and share image without a photo. The profile menu shows a person icon instead. In the post manager, press **Remove photo**.
 - Leave `email` empty to hide the email button. If you fill it in, anyone can see it.
 
 ## Introduction
 
-Write it in Markdown in [about.md]({{site.repo}}/blob/main/src/config/about.md){: target="_blank" }. Everything that works in posts works here, plus two more things.
+Write it in Markdown in [about.md]({{site.repo}}/blob/main/about.md){: target="_blank" }. Everything that works in posts works here, plus two more things.
 
 **Writing activity** is a calendar of when you wrote posts. Put this line where you want it, or delete it if you do not need it.
 
@@ -53,13 +54,15 @@ The **share image** appears when you send your blog's address in a messenger. At
 
 You can use your own images from **Blog settings** in the post manager. The center of the share image is cropped to 1200×630, and every favicon size is made from one square image. A preview just below shows how they look in messengers and search results.
 
-If you did not connect the post manager, put the images in the `assets/img/blog/` folder and write their addresses in [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" }. Leave a value empty (`""`) to use the default.
+If you did not connect the post manager, put the images in the `assets/img/blog/` folder and write their addresses in [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }. Leave a value empty (`""`) to use the default.
 
 ```json
-"shareImage": "/assets/img/blog/share-1.jpg",
-"icon": "/assets/img/blog/icon-1.png",
+"images": {
+  "icon": "/assets/img/blog/icon-1.png",
+  "share": "/assets/img/blog/share-1.jpg"
+},
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 ## Profile photo
 
