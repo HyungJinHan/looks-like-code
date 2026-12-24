@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdNotice } from "@/components/ad-notice/ad-notice";
 import { SearchPanel } from "@/components/search/search-panel";
 import { LoadingArea } from "@/components/state/loading-area";
 import { OfflineToast } from "@/components/state/offline-toast";
@@ -6,6 +7,7 @@ import { UpdateToast } from "@/components/state/update-toast";
 import { TerminalDock } from "@/components/terminal/terminal-dock";
 import { absoluteUrl, features, site } from "@/config/site";
 import { getOwner } from "@/lib/about";
+import { adScript } from "@/lib/ad-notice";
 import { getPosts } from "@/lib/posts";
 import { getExplorer, getRecentUpdates } from "@/lib/posts/explorer";
 import { getPopularTags } from "@/lib/posts/related";
@@ -27,7 +29,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
       {features.adsenseClient && (
         <script
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${features.adsenseClient}`}
+          src={adScript(features.adsenseClient)}
           crossOrigin="anonymous"
         />
       )}
@@ -44,6 +46,7 @@ export function BlogShell({ children }: { children: ReactNode }) {
       <SearchPanel />
       <OfflineToast />
       <UpdateToast />
+      <AdNotice client={features.adBlockNotice ? features.adsenseClient : ""} />
       <Drawer recent={recent} version={RELEASES[0].version} />
     </ShellProvider>
   );

@@ -7,7 +7,7 @@ import { defaultMessage, toBlogChange } from "./changes";
 import { configSha } from "./config-sha";
 import { assertFresh, ConflictError, makePlan } from "./plan";
 
-const SETTINGS: BlogSettings = { title: "내 블로그", description: "소개", shareImage: "", icon: "", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", googleVerification: "" };
+const SETTINGS: BlogSettings = { title: "내 블로그", description: "소개", shareImage: "", icon: "", languages: ["ko"], comments: null, viewCounter: false, adsenseClient: "", adBlockNotice: false, googleVerification: "" };
 const SOURCE = writeSettings(SAMPLE_SOURCE, SETTINGS);
 const COMMENTS = { repo: "my-id/my-id.github.io", repoId: "R_1", category: "Q&A", categoryId: "DIC_1" };
 const SHARE = "/assets/img/blog/share-1.jpg";
@@ -54,6 +54,19 @@ test("애드센스 번호와 검색 확인 태그를 확인한다", () => {
     expect(findMistakes({ ...form, googleVerification: wrong })).toHaveProperty("googleVerification");
   }
   expect(Object.keys(findMistakes({ ...form, title: " ", description: "" }))).toEqual(["title", "description"]);
+});
+
+test("광고 차단 안내는 애드센스 번호가 있을 때만 켜진다", () => {
+  const on = { ...form, adBlockNotice: true };
+  expect(toSettings(on).adBlockNotice).toBe(false);
+  expect(isSameForm(form, on)).toBe(true);
+  const ads = { ...on, adsenseClient: "ca-pub-1234567890123456" };
+  expect(toSettings(ads).adBlockNotice).toBe(true);
+  expect(describeSettings(SETTINGS, toSettings(ads))).toBe("feat: 광고, 광고 차단 안내 켜기");
+  // 이 항목이 없던 1.0.0 의 설정 파일
+  const old = SOURCE.replace(/^ *"adBlockNotice".*\n/m, "");
+  expect(old).not.toBe(SOURCE);
+  expect(parseSettings(old)).toEqual(SETTINGS);
 });
 
 test("꺼 둔 댓글의 코드만 남아 있으면 바뀐 것이 아니다", () => {

@@ -66,6 +66,8 @@ Cloudflare では、**Proxy status** を **DNS only**(灰色の雲)にします�
 
 Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pub-` で始まる番号を書きます。`ads.txt` は自動で作られます。ただし `自分のID.github.io/blog` のように後ろに名前が付くアドレスでは、AdSense はこのファイルを見つけられません。広告が表示される場所は、AdSense の**自動広告**が決めます。記事の管理の画面には広告は表示されません。
 
+番号の下の**広告ブロックのお知らせ**をオンにすると、広告をブロックしている訪問者に、このブログだけ許可してほしいと画面の隅で一度だけお願いします。記事は隠さず、閉じると 1 週間は表示されません。会社のネットワークなど、ほかの理由で広告がブロックされている訪問者にも表示されることがあります。
+
 ### ファイルでオンにする
 
 記事の管理を接続していない場合は、[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } を直接直してコミットします。次はすべてオンにした例です。使わないものは、最初の値(`null`、`false`、`""`)のままにします。
@@ -80,6 +82,7 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
   },
   "viewCounter": true,
   "adsenseClient": "ca-pub-0000000000000000",
+  "adBlockNotice": true,
   "googleVerification": "確認の値"
 },
 ```
