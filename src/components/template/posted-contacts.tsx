@@ -38,10 +38,12 @@ function State({ kind, isClosed, comments }: PostedContact) {
 }
 
 /** 최근에 올라온 문의. 받지 못했거나 하나도 없으면 보이지 않는다 */
-export function RecentContacts() {
+export function RecentContacts({ listHref = "/contact/list/" }: { listHref?: string }) {
   const { t } = useTranslation();
   const contacts = usePosted();
   if (!contacts?.length) return null;
+  // Link 는 # 만 바뀐 것을 알리지 않아 글 관리의 화면이 바뀌지 않는다
+  const ListLink = listHref.startsWith("#") ? "a" : Link;
   return (
     <section>
       <h2 className="mb-3 text-[15px] font-bold text-heading lg:text-[13px]">{t("최근 문의")}</h2>
@@ -51,11 +53,37 @@ export function RecentContacts() {
           <State {...contact} />
         </a>
       ))}
-      <Link href="/contact/list/" className={cn(MORE, "mt-2 border-t lg:h-9 lg:text-[13px]")}>
+      <ListLink href={listHref} className={cn(MORE, "mt-2 border-t lg:h-9 lg:text-[13px]")}>
         {t("전체 문의 보기")}
         <Icon name="chevron" size={14} />
-      </Link>
+      </ListLink>
     </section>
+  );
+}
+
+/** 문의 목록의 제목과 설명 */
+export function ContactListTitle() {
+  const { t } = useTranslation();
+  return (
+    <>
+      <h1 className="mb-1.5 text-[26px] leading-[1.3] font-medium text-heading lg:text-[28px]">{t("문의 목록")}</h1>
+      <p className="mb-6 text-[15px] text-text-dim lg:mb-7">{t("올라온 문의입니다. 누르면 GitHub에서 답을 볼 수 있습니다.")}</p>
+    </>
+  );
+}
+
+/** 찾는 문의가 없을 때 새로 묻는 곳 */
+export function AskLink({ href = "/contact/" }: { href?: string }) {
+  const { t } = useTranslation();
+  const ContactLink = href.startsWith("#") ? "a" : Link;
+  return (
+    <>
+      <h2 className="mb-3 text-[15px] font-bold text-heading lg:text-[13px]">{t("찾는 문의가 없나요?")}</h2>
+      <ContactLink href={href} className="inline-flex items-center gap-[7px] py-2 text-[15px] text-link hover:underline lg:py-0 lg:text-[13px]">
+        <Icon name="talk" size={15} />
+        {t("문의하기")}
+      </ContactLink>
+    </>
   );
 }
 

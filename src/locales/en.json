@@ -301,7 +301,6 @@
   "잘 안 되는 것, 있으면 좋겠는 것, 궁금한 것을 적어 주세요.": "Tell us what is not working, what you would like to see, or what you are curious about.",
   "GitHub 계정이 없어도 됩니다.": "You do not need a GitHub account.",
   "종류": "Type",
-  "글 관리에서 열면 저절로 채워집니다": "Filled in when opened from the post manager",
   "쓰고 있는 버전": "Version you use",
   "문의는 GitHub에 <b>공개로</b> 올라갑니다. 이메일이나 비밀번호는 적지 마세요.": "Your message is posted <b>publicly</b> on GitHub. Do not include emails or passwords.",
   "올리는 중": "Posting",
@@ -1081,5 +1080,6 @@
   "아직 올라온 문의가 없습니다.": "No messages yet.",
   "이전 문의는 GitHub에서 보기": "See older messages on GitHub",
   "GitHub에서 문의 보기": "See messages on GitHub",
-  "설명 사이트에서 궁금한 것을 물어보고, 올라온 문의와 답을 볼 수 있어요. GitHub 계정이 없어도 돼요.": "Ask a question on the guide site, and see what others asked and the answers. You do not need a GitHub account."
+  "글 관리나 설명 사이트에서 궁금한 것을 물어보고, 올라온 문의와 답을 볼 수 있어요. 설명 사이트에서는 GitHub 계정이 없어도 돼요.": "Ask a question from the post manager or the guide site, and see what others asked and the answers. On the guide site you do not need a GitHub account.",
+  "문의하기로": "Back to contact"
 }

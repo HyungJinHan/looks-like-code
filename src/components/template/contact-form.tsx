@@ -1,7 +1,7 @@
 "use client";
 
 import { RadioGroup } from "radix-ui";
-import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { GitHubIcon, Icon } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
@@ -26,38 +26,32 @@ const ERRORS: Record<Problem, string> = {
   failed: "올리지 못했습니다. 적은 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.",
 };
 
-const noChange = () => () => {};
+type ContactFormProps = {
+  /** 고를 수 있는 버전 */
+  versions?: string[];
+  /** 글 관리에서 쓰고 있는 버전. 로그인 정보를 다루는 화면이라 사람인지 확인하는 바깥 스크립트를 부르지 않고 GitHub 계정으로만 올린다 */
+  installed?: string;
+};
 
-/** 글 관리에서 열면 쓰고 있는 버전이 주소에 붙어 온다 */
-function useVersionInUrl() {
-  const version = useSyncExternalStore(
-    noChange,
-    () => new URLSearchParams(location.search).get("version"),
-    () => null,
-  );
-  return version && /^\d+\.\d+\.\d+$/.test(version) ? version : null;
-}
-
-export function ContactForm({ versions }: { versions: string[] }) {
+export function ContactForm(props: ContactFormProps) {
   const [sentUrl, setSentUrl] = useState<string>();
   return (
     <div className="max-w-[640px] break-keep">
-      {sentUrl ? <Sent url={sentUrl} onAgain={() => setSentUrl(undefined)} /> : <Form versions={versions} onSent={setSentUrl} />}
+      {sentUrl ? <Sent url={sentUrl} onAgain={() => setSentUrl(undefined)} /> : <Form {...props} onSent={setSentUrl} />}
     </div>
   );
 }
 
-function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) => void }) {
+function Form({ versions = [], installed, onSent }: ContactFormProps & { onSent: (url: string) => void }) {
   const { t } = useTranslation();
   const [kind, setKind] = useState<Kind>("bug");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [picked, setPicked] = useState<string>();
   const [status, setStatus] = useState<"idle" | "sending" | Problem>("idle");
-  const versionInUrl = useVersionInUrl();
-  const { box, getToken, renew } = useTurnstile(hasServer && !isLocal ? template.turnstileKey : "");
-  const version = picked ?? versionInUrl ?? versions[0];
-  const options = versionInUrl && !versions.includes(versionInUrl) ? [versionInUrl, ...versions] : versions;
+  const isGitHubOnly = installed !== undefined || !hasServer;
+  const { box, getToken, renew } = useTurnstile(!isGitHubOnly && !isLocal ? template.turnstileKey : "");
+  const version = installed ?? picked ?? versions[0];
   const isReady = title.trim() !== "" && body.trim() !== "";
 
   const contact = { kind, title: title.trim(), body: body.trim(), version };
@@ -70,7 +64,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!isReady || status === "sending") return;
-    if (!hasServer) return openGitHub();
+    if (isGitHubOnly) return openGitHub();
     if (isLocal) return setStatus("local");
     setStatus("sending");
     const token = await getToken();
@@ -84,7 +78,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
     <form onSubmit={submit}>
       <h1 className="mb-1.5 text-[26px] leading-[1.3] font-medium text-heading lg:text-[28px]">{t("문의하기")}</h1>
       <p className="mb-6 text-[15px] text-text-dim">
-        {t("잘 안 되는 것, 있으면 좋겠는 것, 궁금한 것을 적어 주세요.")} {hasServer && t("GitHub 계정이 없어도 됩니다.")}
+        {t("잘 안 되는 것, 있으면 좋겠는 것, 궁금한 것을 적어 주세요.")} {!isGitHubOnly && t("GitHub 계정이 없어도 됩니다.")}
       </p>
       <div className="space-y-5">
         <div>
@@ -129,17 +123,24 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
             className={cn(FIELD, "min-h-[150px] py-2.5 leading-relaxed lg:min-h-[170px]")}
           />
         </label>
-        <label className="block">
-          <Label note={t("글 관리에서 열면 저절로 채워집니다")}>{t("쓰고 있는 버전")}</Label>
-          <span className="relative block lg:w-[220px]">
-            <select value={version} onChange={(event) => setPicked(event.target.value)} className={cn(FIELD, "h-[46px] appearance-none pr-9 font-mono lg:h-9")}>
-              {options.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-            <Icon name="chevron" size={16} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rotate-90 text-text-dim" />
-          </span>
-        </label>
+        {installed ? (
+          <div>
+            <Label>{t("쓰고 있는 버전")}</Label>
+            <span className="font-mono text-base text-text lg:text-sm">{installed}</span>
+          </div>
+        ) : (
+          <label className="block">
+            <Label>{t("쓰고 있는 버전")}</Label>
+            <span className="relative block lg:w-[220px]">
+              <select value={version} onChange={(event) => setPicked(event.target.value)} className={cn(FIELD, "h-[46px] appearance-none pr-9 font-mono lg:h-9")}>
+                {versions.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+              <Icon name="chevron" size={16} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rotate-90 text-text-dim" />
+            </span>
+          </label>
+        )}
       </div>
       <p className="mt-[22px] mb-3.5 flex gap-[9px] text-[15px] leading-relaxed lg:text-sm">
         <Icon name="eye" size={16} className="mt-1 shrink-0 text-syntax-number" />
@@ -154,17 +155,17 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
         </p>
       )}
       <div className="flex gap-2 max-lg:flex-col">
-        {hasServer && (
+        {!isGitHubOnly && (
           <button type="submit" disabled={!isReady || status === "sending"} className={cn(buttonStyle(), "lg:h-9 lg:px-[22px]")}>
             {status === "sending" && <Icon name="sync" size={15} className="animate-spin" />}
             {status === "sending" ? t("올리는 중") : t("문의 올리기")}
           </button>
         )}
         <button
-          type={hasServer ? "button" : "submit"}
-          onClick={hasServer ? openGitHub : undefined}
+          type={isGitHubOnly ? "submit" : "button"}
+          onClick={isGitHubOnly ? undefined : openGitHub}
           disabled={!isReady || status === "sending"}
-          className={cn(buttonStyle(hasServer ? "outline" : "primary"), "lg:h-9")}
+          className={cn(buttonStyle(isGitHubOnly ? "primary" : "outline"), "lg:h-9")}
         >
           <GitHubIcon size={16} />{t("내 GitHub 계정으로 올리기")}
         </button>
@@ -176,12 +177,7 @@ function Form({ versions, onSent }: { versions: string[]; onSent: (url: string) 
   );
 }
 
-const Label = ({ note, children }: { note?: string; children: ReactNode }) => (
-  <span className="mb-[7px] flex items-baseline gap-2 text-[15px] font-medium text-text-strong lg:text-sm">
-    {children}
-    {note && <span className="text-[13px] font-normal text-text-dim">{note}</span>}
-  </span>
-);
+const Label = ({ children }: { children: ReactNode }) => <span className="mb-[7px] block text-[15px] font-medium text-text-strong lg:text-sm">{children}</span>;
 
 function Sent({ url, onAgain }: { url: string; onAgain: () => void }) {
   const { t } = useTranslation();

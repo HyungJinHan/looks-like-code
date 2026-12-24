@@ -8,6 +8,7 @@ import { SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
 import { Icon, type IconName } from "@/components/icons";
 import { CountBadge } from "@/components/ui/count-badge";
 import { templateLinks } from "@/config/template";
+import { CONTACT_PATH } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
 import { useTemplateNews } from "./template-news";
@@ -47,7 +48,7 @@ export function HelpSheet({ className }: { className: string }) {
 
 function HelpItems({ Close }: { Close: typeof Popover.Close | typeof Dialog.Close }) {
   const { t } = useTranslation();
-  const { installed, newer, openNews, openNewer } = useTemplateNews();
+  const { newer, openNews, openNewer } = useTemplateNews();
   return (
     <>
       <Close onClick={openNews} className={MENU_ITEM}>
@@ -56,9 +57,11 @@ function HelpItems({ Close }: { Close: typeof Popover.Close | typeof Dialog.Clos
       <HelpLink icon="info" href={templateLinks.home}>
         {t("사용 안내")}
       </HelpLink>
-      <HelpLink icon="talk" href={templateLinks.contact(installed)}>
-        {t("문의하기")}
-      </HelpLink>
+      <Close asChild>
+        <a href={CONTACT_PATH} className={MENU_ITEM}>
+          <Icon name="talk" />{t("문의하기")}
+        </a>
+      </Close>
       {newer && (
         <div className="mx-2.5 mt-1.5 flex min-h-[56px] items-center justify-between border-t pt-1.5 text-base lg:min-h-10 lg:text-[13px]">
           {t("새 버전이 나왔습니다")}

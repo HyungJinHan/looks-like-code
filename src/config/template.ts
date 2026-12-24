@@ -30,5 +30,4 @@ export const templateLinks = {
   updating: `${templateBase}/posts/updating/`,
   /** 내 블로그 주소와 계정을 함께 보내, 설명 글이 예시 대신 내 값을 보이게 한다 */
   connecting: `${templateBase}/posts/connecting-admin/${deployment.url && !isTemplateSite ? `?${new URLSearchParams({ blog: deployment.url, account: deployment.repo.split("/")[0] })}` : ""}`,
-  contact: (version: string) => `${templateBase}/contact/?version=${version}`,
 };

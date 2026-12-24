@@ -24,7 +24,7 @@ export const BLOG = { href: withBase("/"), target: "_blank", rel: "noopener" };
 
 type AdminShellProps = {
   account: Account;
-  screen: "list" | "edit" | "changes" | "update" | "about" | "blog";
+  screen: "list" | "edit" | "changes" | "update" | "about" | "blog" | "contact";
   /** 아직 올리지 않은 것의 수 */
   changeCount?: number;
   /** 목록에서 글 쓰기 메뉴를 누르면 갈 곳 */
