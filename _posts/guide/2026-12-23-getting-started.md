@@ -90,6 +90,6 @@ pin: true
 ```
 {: file="blog.config.json" }
 
-## 골라 쓰는 기능
+## 선택 사항
 
 댓글, 조회수, 광고는 꺼져 있습니다. 글 관리의 **블로그 설정**이나 [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" }에서 켭니다. 꺼 둔 기능은 바깥 사이트를 부르지 않습니다. 켜는 방법과 내 도메인을 연결하는 방법은 [도메인, 댓글, 광고 붙이기]({{site.url}}/posts/domain-and-features/)에 있습니다.
