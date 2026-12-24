@@ -38,7 +38,7 @@ export function GuidePane({ syntax, calendar, onInsert }: GuidePaneProps) {
           <Trans i18nKey="본문에서 <key>/</key> 를 눌러도 바로 넣을 수 있습니다." components={{ key: <Key /> }} />
         </p>
       </div>
-      <div className="thin-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-8 lg:px-6">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-8 lg:px-6">
         {items.length === 0 && <p className="py-8 text-center text-sm text-text-dim">{t("찾는 문법이 없습니다.")}</p>}
         {items.map((item, index) => (
           <div key={item.name}>

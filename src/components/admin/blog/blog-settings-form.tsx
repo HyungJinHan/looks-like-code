@@ -204,7 +204,7 @@ function CommentsField({ code, onChange }: { code: string; onChange: (code: stri
         value={code}
         placeholder={'<script src="https://giscus.app/client.js" …'}
         onChange={(event) => onChange(event.target.value)}
-        className={cn(FIELD, "thin-scroll block h-[168px] resize-none px-3 py-2.5 font-mono leading-[1.7] lg:text-[13px]", problem && "border-hash")}
+        className={cn(FIELD, "block h-[168px] resize-none px-3 py-2.5 font-mono leading-[1.7] lg:text-[13px]", problem && "border-hash")}
       />
       {"comments" in read ? (
         <p id={`${id}-note`} role="status" className="mt-2 flex gap-[7px] text-sm leading-relaxed lg:text-[13px]">

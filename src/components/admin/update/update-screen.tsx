@@ -75,7 +75,7 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
         <DemoBar />
       </div>
       <main className="flex flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex-row lg:p-0">
-        <div className="max-lg:contents lg:thin-scroll lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
+        <div className="max-lg:contents lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("업데이트")}</div>
           <div className="px-4 pt-4 break-keep lg:px-3.5 lg:pt-0">
             {versions && (
@@ -121,7 +121,7 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
           <section
             ref={detail}
             aria-label={t("달라진 부분")}
-            className="thin-scroll flex min-h-0 flex-1 scroll-mt-24 scroll-mb-nav flex-col py-3.5 max-lg:mt-2 lg:overflow-y-auto"
+            className="flex min-h-0 flex-1 scroll-mt-24 scroll-mb-nav flex-col py-3.5 max-lg:mt-2 lg:overflow-y-auto"
           >
             {failure ? (
               <LoadFailed title={t("업데이트를 준비하지 못했습니다")} message={failure} onRetry={reload} />

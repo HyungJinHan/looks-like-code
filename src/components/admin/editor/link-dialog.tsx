@@ -43,7 +43,7 @@ function LinkForm({ request, onSubmit, onClose }: LinkFormProps) {
       }}
       className="flex min-h-0 flex-1 flex-col"
     >
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-2.5 lg:px-5 lg:pt-1 lg:pb-3">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-3.5 pb-2.5 lg:px-5 lg:pt-1 lg:pb-3">
         <TextField label={t("이름")} placeholder={t("비워 두면 주소가 그대로 보입니다")} autoFocus={!name && !url} value={name} onValue={setName} />
         <TextField label={t("주소")} placeholder="https://" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus={Boolean(name || url)} value={url} onValue={setUrl} />
         <SwitchRow label={t("새 창에서 열기")} help={help} checked={isNewWindow} onChange={setChosen} />

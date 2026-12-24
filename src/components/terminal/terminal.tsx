@@ -59,7 +59,7 @@ export default function Terminal({ owner, isOpen, onClose, onNeedHeight }: Termi
         </button>
       </div>
       {/* 거꾸로 쌓아서 새로 나온 글이 늘 보인다 */}
-      <div onClick={focusInput} className="thin-scroll flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overscroll-contain px-5">
+      <div onClick={focusInput} className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overscroll-contain px-5">
         <div className="shrink-0 grow pt-2 pb-3 font-mono text-sm leading-6">
           {GameView ? <GameView onQuit={() => setGame(null)} /> : <ShellView session={session} />}
         </div>

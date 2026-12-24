@@ -116,7 +116,7 @@ export default function ConnectMemo() {
             <span className="border-b-2 border-accent leading-8">{t("메모")}</span>
             <Icon name="chevron" size={15} className={cn("text-text-dim transition-transform", isOpen ? "rotate-90" : "-rotate-90")} />
           </button>
-          {isOpen && <div className="thin-scroll max-h-[calc(100dvh-var(--spacing-title)-var(--spacing-dock)-120px)] overflow-y-auto border-t px-3 pt-1 pb-2">{rows}</div>}
+          {isOpen && <div className="max-h-[calc(100dvh-var(--spacing-title)-var(--spacing-dock)-120px)] overflow-y-auto border-t px-3 pt-1 pb-2">{rows}</div>}
         </section>
       ) : (
         <>

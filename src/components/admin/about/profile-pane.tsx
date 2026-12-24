@@ -21,7 +21,7 @@ type ProfilePaneProps = { document: AboutDocument; token: string; onChange: (cha
 export function ProfilePane({ document: { body, ...profile }, token, onChange, onBody, onExpire }: ProfilePaneProps) {
   const { t } = useTranslation();
   return (
-    <div className="thin-scroll h-full overflow-x-hidden overflow-y-auto px-4 pt-[18px] pb-8 break-keep lg:px-7 lg:pt-5 lg:pb-10">
+    <div className="h-full overflow-x-hidden overflow-y-auto px-4 pt-[18px] pb-8 break-keep lg:px-7 lg:pt-5 lg:pb-10">
       <Note>{t("글쓴이 이름과 프로필 메뉴, 검색 결과에도 쓰여서 칸으로 나누어 적습니다.")}</Note>
       <AvatarField path={profile.avatar} token={token} onExpire={onExpire} onChange={(avatar) => onChange({ avatar })} />
       <Pair>
