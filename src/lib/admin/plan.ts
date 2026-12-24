@@ -1,5 +1,6 @@
 import { parseFileName } from "@/lib/posts/file-name";
 import { toKstIso } from "@/lib/posts/date";
+import { findSamplePhotos } from "@/lib/template/samples";
 import { isTranslationOf } from "@/lib/posts/translation";
 import { ABOUT_FILE, CONFIG_FILE } from "@/config/schema";
 import { writeSettings } from "@/lib/blog-settings";
@@ -35,8 +36,8 @@ export type Plan = {
   files: FileChange[];
   /** 저장소에 지금 있는 정보나 블로그 설정의 지문 */
   current?: string;
-  /** 글과 함께 지우거나 옮기는 번역 파일 */
-  translations?: RepoFile[];
+  /** 글과 함께 지우거나 옮기는 번역과 예시 사진 */
+  related?: RepoFile[];
 };
 
 export type Repository = { files: RepoFile[]; posts: ManagedPost[]; photos: ReadonlyMap<string, LocalPhoto>; /** 함께 올리는 앞의 것이 바꾼 설정 파일. 아직 GitHub 에는 없다 */ config?: string };
@@ -140,13 +141,13 @@ export async function makePlan(change: Change, repository: Repository, token: st
   if (change.kind === "delete" || change.kind === "samples") {
     const originals = savedFiles(change);
     const translationsOf = (file: string) => repository.files.filter(({ path }) => isTranslationOf(path, file));
-    const translations = originals.flatMap(({ path }) => translationsOf(path));
+    const samplePhotos = originals.flatMap(({ path }) => findSamplePhotos(repository.files, path));
     const removed = originals.flatMap((file) => [file, ...translationsOf(file.path)]);
     return {
       texts: await Promise.all(removed.map(async ({ path, sha }) => ({ path, before: await readFile(token, sha), after: "" }))),
       photos: [],
-      files: removed.map(({ path }) => ({ path, content: null })),
-      translations,
+      files: [...removed, ...samplePhotos].map(({ path }) => ({ path, content: null })),
+      related: [...removed, ...samplePhotos],
     };
   }
   if (change.kind === "about") return planAbout(change, repository, token);
@@ -172,14 +173,14 @@ export async function makePlan(change: Change, repository: Repository, token: st
       ...(await Promise.all(moved)),
       ...toFiles(used),
     ],
-    translations,
+    related: translations,
   };
 }
 
 /** 올리기 직전의 저장소에서도 그대로 올려도 되는지 확인한다 */
-export function assertFresh(change: Change, { files: planned, post, current, translations = [] }: Plan, files: RepoFile[]) {
+export function assertFresh(change: Change, { files: planned, post, current, related = [] }: Plan, files: RepoFile[]) {
   const saved = new Map(files.map(({ path, sha }) => [path, sha]));
-  const originals = [...savedFiles(change), ...translations];
+  const originals = [...savedFiles(change), ...related];
   const isOriginal = (path: string) => originals.some((file) => file.path === path);
   const isFree = (path: string) => !saved.has(path) || isOriginal(path);
   const isSame = isSetting(change) ? isSameContent(change.sha, current) : originals.every(({ path, sha }) => saved.get(path) === sha);

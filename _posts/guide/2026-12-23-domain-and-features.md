@@ -4,6 +4,9 @@ description: "내 도메인을 연결하고 댓글, 조회수, 광고, 검색 �
 date: 2026-12-23 11:40:00 +0900
 categories: [사용법, 시작하기]
 tags: [도메인, 댓글, 광고, 설정]
+image:
+  path: /assets/img/posts/domain-and-features/cover.png
+  alt: ""
 ---
 
 모두 필요한 것만 하면 됩니다. 아무것도 하지 않아도 블로그는 잘 돌아갑니다.

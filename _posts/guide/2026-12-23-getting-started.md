@@ -5,6 +5,9 @@ date: 2026-12-23 12:00:00 +0900
 categories: [사용법, 시작하기]
 tags: [github-pages, 설정]
 pin: true
+image:
+  path: /assets/img/posts/getting-started/cover.png
+  alt: ""
 ---
 
 1~3번만 하면 내 블로그가 열립니다. 내 도메인은 없어도 됩니다. 나머지는 필요할 때 봅니다.

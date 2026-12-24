@@ -4,6 +4,9 @@ description: "탐색기, 검색, 터미널과 단축키"
 date: 2026-12-23 11:20:00 +0900
 categories: [사용법, 시작하기]
 tags: [터미널, 단축키]
+image:
+  path: /assets/img/posts/around-the-screen/cover.png
+  alt: ""
 ---
 
 방문자가 보는 화면입니다. 코드 편집기를 써 본 적이 없어도 블로그로 읽을 수 있습니다.

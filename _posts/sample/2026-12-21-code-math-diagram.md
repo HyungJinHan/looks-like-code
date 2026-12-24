@@ -6,6 +6,9 @@ categories: [예시]
 tags: [코드, 수식, mermaid]
 math: true
 mermaid: true
+image:
+  path: /assets/img/posts/code-math-diagram/cover.png
+  alt: ""
 ---
 
 ## 코드
