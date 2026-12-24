@@ -1,6 +1,6 @@
 ---
 title: "도메인, 댓글, 광고 붙이기"
-description: "내 도메인을 연결하고 댓글, 조회수, 광고, 검색 엔진을 골라 켜는 방법"
+description: "내 도메인을 연결하고 댓글, 조회수, 광고, 검색 엔진을 켜는 방법"
 date: 2026-12-23 11:40:00 +0900
 categories: [사용법, 시작하기]
 tags: [도메인, 댓글, 광고, 설정]
@@ -46,7 +46,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 > 네 줄의 값은 바뀔 수 있으니 [GitHub 안내](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site){: target="_blank" }도 함께 봅니다.
 {: .prompt-info }
 
-## 골라 쓰는 기능 켜기
+## 선택 사항 켜기
 
 글 관리의 **블로그 설정**에서 켜고 끕니다. 고친 것은 **변경 사항**에서 **적용하기**를 눌러야 블로그에 나옵니다.
 
