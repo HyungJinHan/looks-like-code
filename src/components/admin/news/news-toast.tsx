@@ -6,7 +6,6 @@ import { Icon } from "@/components/icons";
 import { template } from "@/config/template";
 import { UPDATE_PATH } from "@/lib/admin/route";
 import type { Notice } from "@/lib/template/notice";
-import { particleOf } from "@/lib/template/versions";
 import { cn } from "@/lib/utils";
 
 const ACTION = "flex h-11 items-center rounded-[3px] px-3.5 text-[15px] transition hover:brightness-110 lg:h-7 lg:px-3 lg:text-[13px]";
@@ -17,20 +16,7 @@ type NewsToastProps = { notice: Notice; onDetail: () => void; onClose: () => voi
 export const NewsToast = ({ notice: { kind, to }, onDetail, onClose }: NewsToastProps) => {
   const { t } = useTranslation();
   return (
-    <Frame
-      onClose={onClose}
-      message={
-        kind === "updated"
-          ? t("템플릿을 {{version}}{{particle}} 바꿨습니다.", { version: to.version, particle: particleOf(to.version, "로") })
-          : t("템플릿 {{version}}{{particle}} 나왔습니다.", { version: to.version, particle: particleOf(to.version, "이") })
-      }
-      summary={[
-        to.added > 0 && t("새로운 것 {{count}}개", { count: to.added }),
-        to.fixed > 0 && t("고친 것 {{count}}개", { count: to.fixed }),
-      ]
-        .filter(Boolean)
-        .join(", ")}
-    >
+    <Frame onClose={onClose} message={kind === "updated" ? t("{{version}} 버전으로 업데이트했습니다.", { version: to.version }) : t("{{version}} 버전이 릴리스되었습니다.", { version: to.version })}>
       {kind === "available" && (
         <a href={UPDATE_PATH} onClick={onClose} className={cn(ACTION, "bg-selected text-text-strong")}>
           {t("업데이트")}
@@ -43,9 +29,9 @@ export const NewsToast = ({ notice: { kind, to }, onDetail, onClose }: NewsToast
   );
 };
 
-type FrameProps = { message: string; summary: string; onClose: () => void; children: ReactNode };
+type FrameProps = { message: string; onClose: () => void; children: ReactNode };
 
-const Frame = ({ message, summary, onClose, children }: FrameProps) => {
+const Frame = ({ message, onClose, children }: FrameProps) => {
   const { t } = useTranslation();
   return (
     <div
@@ -55,7 +41,7 @@ const Frame = ({ message, summary, onClose, children }: FrameProps) => {
       <div className="flex items-start gap-[9px]">
         <Icon name="info" size={17} className="mt-[3px] shrink-0 text-link lg:mt-0.5" />
         <p className="min-w-0 flex-1 text-[15px] leading-relaxed text-text-strong lg:text-[13px]">
-          {message} {summary}
+          {message}
         </p>
         <button
           type="button"

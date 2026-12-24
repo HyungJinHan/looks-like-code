@@ -153,12 +153,16 @@ export function useTemplateUpdate({ isOpen, isStatusOpen, sample, installed, tok
     else remote.current = createRemote(() => latestToken.current);
     return remote.current;
   };
-  const isIdle = progress === null;
   const start = useEffectEvent(async () => {
-    if (!isIdle || isReverting.current) return;
+    if (isReverting.current || (progress && (progress.step !== "done" || progress.failure))) return;
     running.current?.abort();
     const { signal } = (running.current = new AbortController());
-    await connect(sample);
+    if (progress) {
+      // 끝난 일을 보여 주고 있어도, 그 사이 더 새 버전이 나왔으면 그것을 준비한다
+      const latest = await (await connect()).latest().catch(() => progress.to);
+      if (signal.aborted || compareVersions(latest, progress.to) <= 0) return;
+      clear();
+    } else await connect(sample);
     if (!signal.aborted) await load(signal);
   });
   useEffect(() => {

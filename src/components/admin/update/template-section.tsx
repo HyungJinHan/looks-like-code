@@ -58,7 +58,7 @@ function Status({ updater: { status, progress, isRunning }, installed, onRevert 
   if (compareVersions(latest, current) > 0) {
     return (
       <>
-        <p className="text-text-strong">{t("{{version}}{{particle}} 나왔습니다", { version: latest, particle: particleOf(latest, "이") })}</p>
+        <p className="text-text-strong">{t("{{version}} 버전이 릴리스되었습니다.", { version: latest })}</p>
         <a href={UPDATE_PATH} className={cn(buttonStyle(), BOX_BUTTON, "my-2")}>
           {t("업데이트")}
         </a>
