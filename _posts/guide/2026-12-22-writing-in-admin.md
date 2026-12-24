@@ -2,10 +2,11 @@
 title: "글 관리에서 글 쓰기"
 description: "브라우저에서 글을 쓰고, 올리고, 고치고, 지우기까지"
 date: 2026-12-22 11:00:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 글쓰기]
 tags: [글 관리, 업로드]
 image:
-  path: /assets/img/posts/writing-in-admin/cover.png
+  path: /assets/img/posts/writing-in-admin/cover.gif
   alt: ""
 ---
 

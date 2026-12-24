@@ -77,7 +77,7 @@ export const postJsonLd = (post: Post) => ({
   inLanguage: LANGUAGES[post.language].tag,
   datePublished: toKstIso(post.date),
   dateModified: toKstIso(post.updatedAt ?? post.date),
-  author: { "@type": "Person", name: site.author, url: site.authorUrl },
+  author: { "@type": "Person", ...(post.author ? { name: post.author } : { name: site.author, url: site.authorUrl }) },
   mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(post.url) },
   url: absoluteUrl(post.url),
 });

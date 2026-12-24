@@ -4,7 +4,7 @@ import { T } from "@/components/ui/t";
 import { withBase } from "@/config/base-path";
 import { features, site } from "@/config/site";
 import { t } from "@/lib/i18n";
-import { getImageSize, getImageSources } from "@/lib/markdown/image";
+import { getImageSize, getImageSources, getStill } from "@/lib/markdown/image";
 import type { Post } from "@/lib/posts";
 import { formatDate, toKstIso } from "@/lib/posts/date";
 import { categoryPath } from "@/lib/posts/paths";
@@ -19,7 +19,7 @@ const viewBadge = (post: Pick<Post, "url">) =>
   `https://myhits.vercel.app/api/hit/${slugify(site.url)}${encodeURIComponent(slugify(decodeURI(originalPath(post.url))))}?color=blue&label=${encodeURIComponent("\u00a0VIEW\u00a0")}&size=medium`;
 
 type PostHeaderProps = {
-  post: Pick<Post, "url" | "title" | "description" | "categories" | "date" | "updatedAt" | "image">;
+  post: Pick<Post, "url" | "title" | "description" | "categories" | "date" | "updatedAt" | "author" | "image">;
   minutes: number;
   /** 설명 글에 넣는 예시. 없는 글이라 누를 수 없고, 자리마다 번호가 붙는다 */
   isExample?: boolean;
@@ -36,6 +36,7 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
       <Name of={post.categories} />
     </>
   );
+  const still = post.image && getStill(post.image.path);
   const published = formatDate(post.date);
   const updated = post.updatedAt && formatDate(post.updatedAt);
   return (
@@ -66,26 +67,29 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
       </div>
       {post.image && (
         <div {...part("image")}>
-          <img
-            src={withBase(post.image.path)}
-            alt={post.image.alt}
-            {...getImageSize(post.image.path)}
-            {...getImageSources(post.image.path)}
-            fetchPriority={isExample ? undefined : "high"}
-            loading={isExample ? "lazy" : undefined}
-            className="mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-md bg-white lg:max-h-[340px]"
-          />
+          <picture>
+            {still && <source media="(prefers-reduced-motion: reduce)" srcSet={still} />}
+            <img
+              src={withBase(post.image.path)}
+              alt={post.image.alt}
+              {...getImageSize(post.image.path)}
+              {...getImageSources(post.image.path)}
+              fetchPriority={isExample ? undefined : "high"}
+              loading={isExample ? "lazy" : undefined}
+              className="mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-md bg-white lg:max-h-[340px]"
+            />
+          </picture>
         </div>
       )}
       <div className="mt-4 flex justify-between text-sm text-text-dim">
         <span>
           By{" "}
-          {site.authorUrl && !isExample ? (
+          {site.authorUrl && !post.author && !isExample ? (
             <a href={site.authorUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-text hover:underline">
               {site.author}
             </a>
           ) : (
-            <b className="text-text">{site.author}</b>
+            <b className="text-text">{post.author ?? site.author}</b>
           )}
         </span>
         <span>

@@ -60,7 +60,10 @@ export const PrivateNotice = ({ isLeaving, disabled, onMakePublic }: PrivateNoti
 export function LinkNotice({ change, posts, isNamed }: { change: Change; posts: ManagedPost[]; /** 여럿을 올릴 때는 어느 글인지 적는다 */ isNamed: boolean }) {
   const { t } = useTranslation();
   if (isSetting(change)) return null;
-  const leaves = change.kind === "samples" || (change.post?.status === "published" && (change.kind === "delete" || !change.draft.document.published));
+  const leaves =
+    change.kind === "samples" || change.kind === "visibility"
+      ? change.kind === "samples" || !change.published
+      : change.post?.status === "published" && (change.kind === "delete" || !change.draft.document.published);
   const linking = leaves ? findLinking(savedFiles(change).map(({ path }) => path), posts) : [];
   if (!linking.length) return null;
   return (

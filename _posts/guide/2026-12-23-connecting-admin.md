@@ -2,14 +2,15 @@
 title: "글 관리 연결하기"
 description: "브라우저에서 글을 쓰고 올릴 수 있게 로그인 서버와 GitHub 앱을 만드는 순서"
 date: 2026-12-23 11:30:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 시작하기]
 tags: [글 관리, 설정]
 image:
-  path: /assets/img/posts/connecting-admin/cover.png
+  path: /assets/img/posts/connecting-admin/cover.gif
   alt: ""
 ---
 
-글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 쓸 수 있습니다.
+글 관리(`/admin/`)를 연결하면 브라우저와 휴대폰에서 글을 쓰고 올릴 수 있습니다. 연결하지 않아도 블로그는 그대로 쓸 수 있습니다. 연결하면 무엇이 편해지는지는 [처음이라면 이 글부터]({{site.url}}/posts/what-you-can-do/)에 정리했습니다.
 
 ## 시작하기 전에
 

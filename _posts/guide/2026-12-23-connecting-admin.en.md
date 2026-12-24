@@ -3,7 +3,7 @@ title: "Connect the post manager"
 description: "Set up a sign-in server and a GitHub App to write and upload posts in your browser"
 ---
 
-Connect the post manager (`/admin/`) to write and upload posts from a browser or a phone. The blog works fine without it.
+Connect the post manager (`/admin/`) to write and upload posts from a browser or a phone. The blog works fine without it. See [Start with this post]({{site.url}}/posts/what-you-can-do/) for what it makes easier.
 
 ## Before you start
 

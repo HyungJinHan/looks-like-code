@@ -8,6 +8,8 @@ const schema = z.object({
   categories: z.array(z.string()).min(1, { error: () => t("카테고리를 하나 이상 적어 주세요") }),
   tags: z.array(z.string()),
   date: z.string().optional(),
+  /** 적지 않으면 블로그 주인의 이름이 나온다. 다른 블로그에서 옮겨 온 글에는 이름이 아닌 것이 있을 수 있어 건너뛴다 */
+  author: z.string().optional().catch(undefined),
   pin: z.boolean().default(false),
   math: z.boolean().default(false),
   mermaid: z.boolean().default(false),

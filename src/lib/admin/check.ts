@@ -81,7 +81,7 @@ function checkProfile({ name, job, tagline, links, email }: Profile) {
 }
 
 /** 이대로 올리면 안 되는 까닭. 비공개 글은 블로그에 만들지 않으므로 글 정보만 본다 */
-export async function findProblems({ post, about, blog, photos }: Plan, original: ManagedPost | undefined, files: RepoFile[], posts: ManagedPost[]) {
+export async function findProblems({ post, shown, about, blog, photos }: Plan, original: ManagedPost | undefined, files: RepoFile[], posts: ManagedPost[]) {
   const paths = new Set([...files.map(({ path }) => `/${path}`), ...photos.map(({ path }) => path)]);
   const slugs = new Set(posts.filter(({ status }) => status === "published").map(({ file }) => parseFileName(file)!.slug));
   const findBroken = async (document: PreviewSource, pageUrl: string, picture?: string) => {
@@ -95,6 +95,12 @@ export async function findProblems({ post, about, blog, photos }: Plan, original
   if (about) {
     const problems = checkProfile(about);
     return problems.length ? problems : findBroken(toSource(about), "/about/", about.avatar);
+  }
+  if (shown) {
+    const broken = await Promise.all(
+      shown.map(async ({ file, title, document }) => (await findBroken(document, `/posts/${encodeURIComponent(parseFileName(file)!.slug)}/`, document.image?.path)).map((problem) => `«${title}» ${problem}`)),
+    );
+    return broken.flat();
   }
   if (!post) return [];
   const { document } = post;

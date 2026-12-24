@@ -1,13 +1,13 @@
 import { parseFileName } from "@/lib/posts/file-name";
 import { toKstIso } from "@/lib/posts/date";
-import { findSamplePhotos } from "@/lib/template/samples";
+import { findSamplePhotos, showSource } from "@/lib/template/samples";
 import { isTranslationOf } from "@/lib/posts/translation";
 import { ABOUT_FILE, CONFIG_FILE } from "@/config/schema";
 import { writeSettings } from "@/lib/blog-settings";
 import { writeProfile } from "@/lib/profile";
 import { findAboutSha, type AboutDocument } from "./about";
 import { toSettings, type BlogForm } from "./blog-form";
-import { filePath, isSetting, savedFiles, type Change } from "./changes";
+import { filePath, isSetting, savedFiles, type Change, type VisibilityChange } from "./changes";
 import { configSha, isSameContent } from "./config-sha";
 import { toDocument, type PostDocument } from "./document";
 import { contentSha, readFile, type FileChange, type RepoFile } from "./github";
@@ -28,6 +28,8 @@ export type Plan = {
   texts: TextChange[];
   /** 올릴 글. 지울 때는 없다 */
   post?: { file: string; document: PostDocument };
+  /** 한꺼번에 공개로 바꿀 예시 글 */
+  shown?: { file: string; title: string; document: PostDocument }[];
   /** 올릴 정보 화면 */
   about?: AboutDocument;
   /** 적용할 블로그 설정 */
@@ -128,6 +130,20 @@ async function planBlog({ draft }: Extract<Change, { kind: "blog" }>, repository
   return { texts: [{ path: CONFIG_FILE, before, after }], blog: draft.document, current: await configSha("blog", before, sha), photos, files: [{ path: CONFIG_FILE, content: after }, ...toFiles(photos)] };
 }
 
+const slugOf = (file: string) => parseFileName(file)!.slug;
+
+/** 비공개는 머리말에 한 줄을 더하고, 공개는 그 줄을 빼서 처음 그대로 되돌린다 */
+async function planVisibility({ published, posts }: VisibilityChange, token: string): Promise<Plan> {
+  const texts = await Promise.all(
+    posts.map(async ({ file, sha }) => {
+      const before = await readFile(token, sha);
+      return { path: file, before, after: published ? showSource(before) : writeSource(before, { ...toDocument(before, slugOf(file)), published }) };
+    }),
+  );
+  const shown = published ? texts.map(({ path, after }, index) => ({ file: path, title: posts[index].title, document: toDocument(after, slugOf(path)) })) : undefined;
+  return { texts, shown, photos: [], files: texts.map(({ path, after }) => ({ path, content: after })) };
+}
+
 const toFiles = (photos: UsedPhoto[]): FileChange[] => photos.map(({ photo, path }) => ({ path: path.slice(1), content: photo.blob }));
 
 /** 처음으로 블로그에 나오는 글이면 지금을 게시일로 삼는다. 다 써 두고 숨겼던 글은 원래 날짜를 지킨다 */
@@ -150,6 +166,7 @@ export async function makePlan(change: Change, repository: Repository, token: st
       related: [...removed, ...samplePhotos],
     };
   }
+  if (change.kind === "visibility") return planVisibility(change, token);
   if (change.kind === "about") return planAbout(change, repository, token);
   if (change.kind === "blog") return planBlog(change, repository, token);
   const { id, draft, post } = change;

@@ -2,17 +2,18 @@
 title: "내 블로그로 바꾸기"
 description: "저장소를 만들고, 인터넷에 올리고, 제목을 바꾸기까지"
 date: 2026-12-23 12:00:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 시작하기]
 tags: [github-pages, 설정]
 pin: true
 image:
-  path: /assets/img/posts/getting-started/cover.png
+  path: /assets/img/posts/getting-started/cover.gif
   alt: ""
 ---
 
 1~3번만 하면 내 블로그가 열립니다. 내 도메인은 없어도 됩니다. 나머지는 필요할 때 봅니다.
 
-이 글은 예시입니다. 다 읽은 뒤에는 글 관리의 **예시 글 모두 지우기**를 누르거나, `_posts` 폴더 안의 파일을 모두 지우고 내 글을 쓰면 됩니다.
+이 글은 예시입니다. 다 읽은 뒤에는 글 관리의 글 목록에서 **모두 비공개로**를 눌러 나중에 다시 볼 수 있게 두거나, **모두 지우기**를 누릅니다. 글 관리를 연결하지 않았다면 `_posts` 폴더 안의 파일을 모두 지우고 내 글을 쓰면 됩니다.
 
 ## 1. 저장소 만들기
 
