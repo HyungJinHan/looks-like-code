@@ -1070,5 +1070,16 @@
   "이 템플릿으로 블로그를 만들면 쓰게 될 화면입니다. 로그인하지 않고 바로 써 볼 수 있습니다.": "This is what you get when you make a blog with this template. Try it right away without signing in.",
   "내 블로그 만들기": "Make my blog",
   "실제로는 이 순서로 내 블로그에 올라갑니다.": "On your own blog, posts go live in this order.",
-  "로그인하지 않고 둘러보는 중": "Looking around without signing in"
+  "로그인하지 않고 둘러보는 중": "Looking around without signing in",
+  "전체 문의 보기": "See all messages",
+  "문의 목록": "All messages",
+  "{{name}}에 올라온 문의와 답": "Messages about {{name}} and their answers",
+  "찾는 문의가 없나요?": "Can't find what you need?",
+  "올라온 문의입니다. 누르면 GitHub에서 답을 볼 수 있습니다.": "Messages people have posted. Select one to read the answers on GitHub.",
+  "문의를 불러오는 중입니다.": "Loading messages.",
+  "문의를 불러오지 못했습니다. GitHub에서는 볼 수 있습니다.": "Could not load the messages. You can still see them on GitHub.",
+  "아직 올라온 문의가 없습니다.": "No messages yet.",
+  "이전 문의는 GitHub에서 보기": "See older messages on GitHub",
+  "GitHub에서 문의 보기": "See messages on GitHub",
+  "설명 사이트에서 궁금한 것을 물어보고, 올라온 문의와 답을 볼 수 있어요. GitHub 계정이 없어도 돼요.": "Ask a question on the guide site, and see what others asked and the answers. You do not need a GitHub account."
 }

@@ -54,23 +54,23 @@ export async function sendContact(contact: Contact, token: string): Promise<{ ur
   }
 }
 
-export type RecentContact = { number: number; title: string; kind: string; isClosed: boolean; comments: number };
+export type PostedContact = { number: number; title: string; kind: string; isClosed: boolean; comments: number; /** 올린 때 */ createdAt: string };
 
-type Issue = { number: number; title: string; state: string; comments: number; pull_request?: unknown; labels: { name: string }[] };
+type Issue = { number: number; created_at: string; title: string; state: string; comments: number; pull_request?: unknown; labels: { name: string }[] };
 
-export function toRecent(issues: Issue[]): RecentContact[] {
+export function toPosted(issues: Issue[]): PostedContact[] {
   return issues
     .filter(({ pull_request }) => !pull_request)
-    .flatMap(({ number, title, state, comments, labels }) => {
+    .flatMap(({ number, title, state, comments, labels, created_at: createdAt }) => {
       const kind = Object.values(KINDS).find(({ label }) => labels.some(({ name }) => name === label));
       if (!kind) return [];
-      return [{ number, title: title.replace(`[${kind.name}] `, ""), kind: kind.name, isClosed: state === "closed", comments }];
-    })
-    .slice(0, 3);
+      return [{ number, title: title.replace(`[${kind.name}] `, ""), kind: kind.name, isClosed: state === "closed", comments, createdAt }];
+    });
 }
 
-export async function fetchRecent(): Promise<RecentContact[]> {
-  const response = await fetch(`https://api.github.com/repos/${template.repo}/issues?state=all&per_page=30`);
+/** 올라온 문의. 최근 것부터 */
+export async function fetchPosted(): Promise<PostedContact[]> {
+  const response = await fetch(`https://api.github.com/repos/${template.repo}/issues?state=all&per_page=100`);
   if (!response.ok) throw new Error(String(response.status));
-  return toRecent(await response.json());
+  return toPosted(await response.json());
 }
