@@ -1,14 +1,14 @@
+import config from "../../blog.config.json";
 import { deployment } from "./deployment";
-import login from "./login.json";
 import { template } from "./template";
 
 /**
- * 글 관리. 로그인 서버의 주소와 Client ID 는 login.json 에 적는다. 비밀 값은 로그인 서버(login-worker)에만 두고, 이 두 값은 공개해도 된다.
+ * 글 관리. 로그인 서버의 주소와 Client ID 는 blog.config.json 의 admin 에 적는다. 비밀 값은 로그인 서버(login-worker)에만 두고, 이 두 값은 공개해도 된다.
  * 비워 두면 글 관리를 쓰지 않는다. 그 화면에는 로그인 대신 연결하는 방법이 나온다.
  */
 export const admin = {
-  loginServer: login.loginServer.trim().replace(/\/+$/, ""),
-  clientId: login.clientId.trim(),
+  loginServer: config.admin.loginServer.trim().replace(/\/+$/, ""),
+  clientId: config.admin.clientId.trim(),
   /** 글을 올릴 저장소. "계정/저장소". 이 블로그의 저장소를 저절로 읽는다 */
   repo: deployment.repo,
   branch: "main",

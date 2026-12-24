@@ -6,7 +6,7 @@ import ja from "./ja.json";
 
 const HANGUL = /[가-힣]/;
 /** 화면에 나오지 않거나 블로그 주인이 쓰는 것. deployment.ts 의 말은 배포 기록에만 나온다 */
-const SKIPPED = ["src/config/site.ts", "src/lib/deployment.ts", "src/lib/admin/local-repository.ts", "src/lib/languages.ts"];
+const SKIPPED = ["src/config/schema.ts", "src/config/check.ts", "src/config/sample.ts", "src/lib/deployment.ts", "src/lib/admin/local-repository.ts", "src/lib/languages.ts"];
 /** 같은 말이 자리에 따라 다르게 옮겨지는 것 */
 const CONTEXT = /_(facts|box|argument|syntax|language|settings)$/;
 const PARTICLES = ["이", "가", "로", "으로"];

@@ -1,6 +1,7 @@
 import { parseSettings, type BlogSettings } from "@/lib/blog-settings";
 import { t } from "@/lib/i18n";
 import { LANGUAGES, type Language } from "@/lib/languages";
+import { fileShaOf } from "./config-sha";
 import { readFile } from "./github";
 import { fileName } from "./photos/library";
 
@@ -87,7 +88,7 @@ export function findMistakes({ title, description, hasOwnShare, shareImage, hasC
 const toKey = (form: BlogForm) => JSON.stringify({ ...form, commentCode: form.hasComments && form.commentCode, shareImage: form.hasOwnShare && form.shareImage });
 export const isSameForm = (a: BlogForm, b: BlogForm) => toKey(a) === toKey(b);
 
-export const readForm = async (token: string, sha: string) => toForm(parseSettings(await readFile(token, sha)));
+export const readForm = async (token: string, sha: string) => toForm(parseSettings(await readFile(token, fileShaOf(sha))));
 
 export type SettingRow = { name: string; before: string; after: string };
 

@@ -9,7 +9,7 @@ import { toForm } from "@/lib/admin/blog-form";
 import { isPrivate, type Change } from "@/lib/admin/changes";
 import { cleanUp } from "@/lib/admin/clean-up";
 import { DeployError, followDeploy, type DeployStep } from "@/lib/admin/deploy";
-import { commit, RequestError, TokenRejectedError, type RepoFile } from "@/lib/admin/github";
+import { commit, RequestError, TokenRejectedError, type FileChange, type RepoFile } from "@/lib/admin/github";
 import { photoStore } from "@/lib/admin/photos/store";
 import { ConflictError } from "@/lib/admin/plan";
 import type { Content } from "@/lib/admin/content";
@@ -69,9 +69,10 @@ export function usePublish({ posts, token, renew, refresh, onContent, onExpire }
       if (!token) return show({ failure: { message: explain(new TokenRejectedError()) } });
       latestToken.current = token;
       let planned: Planned[] = [];
+      let changed: FileChange[] = [];
       const sha = await commit(token, message, async (files) => {
-        ({ planned } = await planAll(changes, { files, posts, photos: photoStore.all() }, token, { isFinal: true }));
-        return planned.flatMap(({ plan }) => plan.files);
+        ({ planned, changed } = await planAll(changes, { files, posts, photos: photoStore.all() }, token, { isFinal: true }));
+        return changed;
       });
       onContent((content) => applyContent(content, planned));
       for (const { change, plan, sha } of planned) await cleanUp(change, plan, sha);

@@ -10,7 +10,7 @@ cpSync("src/static", "public", { recursive: true });
 for (const file of files) cpSync(file, `public/${file}`, { recursive: true });
 
 // 애드센스 번호를 적었으면 ads.txt 를 만든다. src/static 에 직접 넣은 것이 있으면 빠진 줄만 더한다
-const { adsenseClient } = JSON.parse(readFileSync("src/config/blog.json", "utf8"));
+const { adsenseClient } = JSON.parse(readFileSync("blog.config.json", "utf8")).features;
 if (adsenseClient) {
   const publisher = adsenseClient.replace("ca-", "");
   const written = existsSync("public/ads.txt") ? readFileSync("public/ads.txt", "utf8").trimEnd() : "";

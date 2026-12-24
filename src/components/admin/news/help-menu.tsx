@@ -4,8 +4,9 @@ import { Dialog, Popover } from "radix-ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { MENU_ITEM } from "@/components/editor/nav-style";
-import { NewsDot, SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
+import { SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
 import { Icon, type IconName } from "@/components/icons";
+import { CountBadge } from "@/components/ui/count-badge";
 import { template, templateLinks } from "@/config/template";
 import { cn } from "@/lib/utils";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
@@ -27,11 +28,9 @@ export function HelpSheet({ className }: { className: string }) {
   const { installed, newer } = useTemplateNews();
   return (
     <Dialog.Root>
-      <Dialog.Trigger aria-label={newer ? t("도움말, 새 버전 있음") : t("도움말")} className={className}>
-        <span className="relative">
-          <Icon name="help" size={22} />
-          {newer && <NewsDot />}
-        </span>
+      <Dialog.Trigger aria-label={newer ? t("도움말, 새 버전 있음") : t("도움말")} className={cn(className, "relative")}>
+        <Icon name="help" size={22} />
+        {newer && <CountBadge count={1} />}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className={OVERLAY}>

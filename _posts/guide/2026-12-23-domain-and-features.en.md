@@ -68,20 +68,22 @@ After Google AdSense approves you, enter the number that starts with `ca-pub-` i
 
 ### Turn them on with a file
 
-If you did not connect the post manager, edit [blog.json]({{site.repo}}/blob/main/src/config/blog.json){: target="_blank" } directly and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
+If you did not connect the post manager, edit [blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } directly and commit. This is how it looks with everything on. Leave anything you do not use at its default (`null`, `false`, `""`).
 
 ```json
-"comments": {
-  "repo": "your-id/your-id.github.io",
-  "repoId": "R_...",
-  "category": "Announcements",
-  "categoryId": "DIC_..."
+"features": {
+  "comments": {
+    "repo": "your-id/your-id.github.io",
+    "repoId": "R_...",
+    "category": "Announcements",
+    "categoryId": "DIC_..."
+  },
+  "viewCounter": true,
+  "adsenseClient": "ca-pub-0000000000000000",
+  "googleVerification": "verification value"
 },
-"viewCounter": true,
-"adsenseClient": "ca-pub-0000000000000000",
-"googleVerification": "verification value"
 ```
-{: file="src/config/blog.json" }
+{: file="blog.config.json" }
 
 The four values for comments are `data-repo`, `data-repo-id`, `data-category` and `data-category-id` in the giscus code.
 

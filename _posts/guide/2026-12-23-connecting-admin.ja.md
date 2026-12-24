@@ -95,15 +95,15 @@ https://api.github.com/users/自分のID
 
 ## 4. ブログに書く
 
-[login.json]({{site.repo}}/blob/main/src/config/login.json){: target="_blank" } を開いて、右上の鉛筆ボタンを押します。中身をすべて消し、下のボックスの内容をコピーして貼り付けます。どちらも公開して問題のない値です。
+[blog.config.json]({{site.repo}}/blob/main/blog.config.json){: target="_blank" } を開いて、右上の鉛筆ボタンを押します。`admin` を探して、引用符の中にログインサーバーのアドレスと Client ID を書きます。どちらも公開して問題のない値です。
 
 ```json
-{
+"admin": {
   "loginServer": "https://blog-login.アカウント.workers.dev",
   "clientId": "手順 2 の Client ID"
-}
+},
 ```
-{: file="src/config/login.json" }
+{: file="blog.config.json" }
 
 **Commit changes** を押すと保存され、ブログが新しく作られます。[進み具合]({{site.repo}}/actions){: target="_blank" }が緑色になったら終わりです。
 
@@ -129,4 +129,4 @@ https://api.github.com/users/自分のID
 
 - **ブログのアドレスを変えたとき**: Cloudflare の `BLOG` も新しいアドレスに変えます。
 - **新しいバージョンに更新するとき**: デプロイの設定ファイルが変わるバージョンでだけ、アプリに **Workflows** 権限も必要です。そのときは記事の管理がお知らせします。
-- **使うのをやめるとき**: `login.json` の `loginServer` と `clientId` を空にして、GitHub アプリと Cloudflare のサーバーを削除します。ブログと記事はそのままです。
+- **使うのをやめるとき**: `blog.config.json` の `loginServer` と `clientId` を空にして、GitHub アプリと Cloudflare のサーバーを削除します。ブログと記事はそのままです。

@@ -1,4 +1,6 @@
-import { isRemovalKind, removedFiles, savedFiles, type Change } from "./changes";
+import { isRemovalKind, isSetting, removedFiles, savedFiles, type Change } from "./changes";
+import { CONFIG_FILE } from "@/config/schema";
+import { configSha, fileShaOf } from "./config-sha";
 import type { Content } from "./content";
 import { contentSha, type FileChange, type RepoFile } from "./github";
 import { assertFresh, makePlan, type Plan, type Repository } from "./plan";
@@ -14,6 +16,13 @@ async function apply(files: RepoFile[], changes: FileChange[]) {
     else next.set(path, await contentSha(content));
   }
   return [...next].map(([path, sha]) => ({ path, sha }));
+}
+
+/** 올린 뒤의 지문 */
+async function toSha({ kind }: Change, { texts }: Plan) {
+  const shas = await Promise.all(texts.map(({ after }) => contentSha(after)));
+  if (kind === "about" || kind === "blog") shas[0] = await configSha(kind, texts[0].after, shas[0]);
+  return shas.join(" ");
 }
 
 /** 올린 뒤의 글 목록 */
@@ -34,16 +43,21 @@ export const applyContent = (content: Content, planned: Planned[]): Partial<Cont
  * 사진의 이름이 겹치지 않고 함께 올리는 글끼리 링크할 수 있다. 지운 글의 주소를 새 글이 쓸 수 있게 지우는 것을 먼저 본다.
  */
 export async function planAll(changes: Change[], repository: Repository, token: string, { isFinal = false } = {}) {
-  let { files, posts } = repository;
+  let { files, posts, config } = repository;
   const planned: Planned[] = [];
   for (const change of [...changes].sort((a, b) => Number(isRemovalKind(b.kind)) - Number(isRemovalKind(a.kind)))) {
-    const plan = await makePlan(change, { ...repository, files, posts }, token);
+    const plan = await makePlan(change, { ...repository, files, posts, config }, token);
     if (isFinal) assertFresh(change, plan, files);
-    const sha = (await Promise.all(plan.texts.map(({ after }) => contentSha(after)))).join(" ");
+    const sha = await toSha(change, plan);
     const next: Planned = { change, plan, sha, post: plan.post?.document.slug ? readPost({ path: plan.post.file, sha }, plan.texts[0].after) : null };
     planned.push(next);
     files = await apply(files, plan.files);
     posts = applyPosts(posts, next);
+    config = plan.texts.find(({ path }) => path === CONFIG_FILE)?.after ?? config;
   }
-  return { planned, files, posts };
+  // 둘이 함께 바꾼 설정 파일은 마지막 모습만 GitHub 에 남는다
+  const last = files.find(({ path }) => path === CONFIG_FILE)?.sha;
+  for (const item of planned) if (isSetting(item.change)) item.sha = item.sha.replace(fileShaOf(item.sha), last!);
+  const changed = [...new Map(planned.flatMap(({ plan }) => plan.files).map((file) => [file.path, file])).values()];
+  return { planned, files, posts, /** 올릴 파일. 같은 파일을 여럿이 바꿨으면 하나로 합친다 */ changed };
 }

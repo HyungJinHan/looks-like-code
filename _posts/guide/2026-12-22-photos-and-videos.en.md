@@ -33,10 +33,10 @@ Photos added as files are not made smaller, and their details are not removed. P
 Write these right after the photo.
 
 ```markdown
-![Description](/assets/img/logo.png){: width="30%"}
+![Description](/assets/img/profile.png){: width="30%"}
 ```
 
-![The looks-like-code logo](/assets/img/logo.png){: width="30%"}
+![The default profile picture](/assets/img/profile.png){: width="30%"}
 
 | What to write | Result |
 | :-- | :-- |
