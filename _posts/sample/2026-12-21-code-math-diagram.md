@@ -2,12 +2,13 @@
 title: "코드, 수식, 그래프"
 description: "코드 강조와 수식, Mermaid 그래프가 어떻게 보이는지"
 date: 2026-12-21 12:00:00 +0900
+author: Hyung-Jin Han
 categories: [예시]
 tags: [코드, 수식, mermaid]
 math: true
 mermaid: true
 image:
-  path: /assets/img/posts/code-math-diagram/cover.png
+  path: /assets/img/posts/code-math-diagram/cover.gif
   alt: ""
 ---
 

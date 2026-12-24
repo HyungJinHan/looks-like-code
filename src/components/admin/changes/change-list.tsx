@@ -13,6 +13,7 @@ const KIND = {
   edit: { label: "수정", color: "text-syntax-number" },
   about: { label: "수정", color: "text-syntax-number" },
   blog: { label: "수정", color: "text-syntax-number" },
+  visibility: { label: "수정", color: "text-syntax-number" },
   samples: { label: "삭제", color: "text-hash" },
   delete: { label: "삭제", color: "text-hash" },
 };

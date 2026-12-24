@@ -8,7 +8,7 @@
 - 색 테마 네 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
 - 검색, 카테고리, 태그, RSS, 사이트맵, 공유 미리보기
 - 코드 강조, 수식, Mermaid 그래프
-- 브라우저에서 글을 쓰고 올리는 글 관리 (선택 사항)
+- 한 번 연동하면 브라우저와 휴대폰에서 글을 쓰고, 설정을 바꾸고, 새 버전을 버튼으로 받는 글 관리 (선택 사항)
 - 댓글, 조회수, 광고 (선택 사항)
 
 ## 시작하기
@@ -20,6 +20,7 @@
 
 자세한 순서는 설명 사이트에 있습니다.
 
+- [처음이라면 이 글부터](https://template.hyungjinhan.com/posts/what-you-can-do/). 할 수 있는 것을 한곳에 모았습니다
 - [내 블로그로 바꾸기](https://template.hyungjinhan.com/posts/getting-started/)
 - [글 관리 체험](https://template.hyungjinhan.com/admin/). 로그인하지 않고 바로 써 봅니다
 - [글 관리 연결하기](https://template.hyungjinhan.com/posts/connecting-admin/). 브라우저에서 글을 쓰고 올립니다

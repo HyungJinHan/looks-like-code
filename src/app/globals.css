@@ -244,6 +244,18 @@
 }
 
 /* 줄 번호 칸 다음에 두 칸 들여 쓴 자리 */
+@utility gif-on-hover {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover & {
+      background-image: var(--gif);
+    }
+  }
+}
+
 @utility code-indent {
   padding-left: 57px;
 

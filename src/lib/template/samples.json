@@ -15,7 +15,8 @@
     "7d5fa2666f52c0581bf11dafc2dccc3987533199",
     "e047db44fd9fb99273bb6961f76d086f5a726807",
     "acf23e0e1afc49c1c85fafe0e841f09c712fd187",
-    "d66b404b57542b7ae4f37a3bbed006c9623a58d7"
+    "d66b404b57542b7ae4f37a3bbed006c9623a58d7",
+    "dca032c4b0259ccaf60a755cdb252f5fcc4144a6"
   ],
   "_posts/guide/2026-12-22-writing-in-admin.en.md": [
     "bc5fb482e78931e141e1f2daee8f250bd46d27d1",
@@ -36,26 +37,30 @@
     "ac430db8cf18e43ee4516135ee6c57d36fbe96bf",
     "76cfe49843c72bc7df6fec757d2c07a83c582b8d",
     "2e1b0df75fb97ee2fc2d274feccdfc0bc305a5e0",
-    "059e7cbe35015e15af20feac6729f7f0804836f9"
+    "059e7cbe35015e15af20feac6729f7f0804836f9",
+    "e93401c5a7861823047f089528aea12c71901b11"
   ],
   "_posts/guide/2026-12-22-writing-posts.en.md": [
     "808260c5aadf2b44fc63a3e6195287530a826f57",
     "f51b9581025234adbf755e3d6bb4fe2ce4e234ab",
     "0b0d5d7155639a54165ebc9cdd0ffdb0bc40ec95",
-    "b716f7c607b5310cc44bb9665d56516a12feda01"
+    "b716f7c607b5310cc44bb9665d56516a12feda01",
+    "f4f6237fc1ba30c7617ff0f1ff9c76446db2aa8c"
   ],
   "_posts/guide/2026-12-22-writing-posts.ja.md": [
     "354a0a1c8bb00cdd54a2ebc10a55efa9443d6223",
     "8c606f851c4207b8812d59062a2e28b345675fcc",
     "315ced2ca73db2d290a560b5b850a26a42f1e763",
-    "acfcce031ed8ea0df932738abaf4ab600e314303"
+    "acfcce031ed8ea0df932738abaf4ab600e314303",
+    "ef755f909c9b920bd27c7d7e83b9e6e5d24344f1"
   ],
   "_posts/guide/2026-12-22-writing-posts.md": [
     "9a740a0d7c35fb07d9d0ae45376b32095563c6de",
     "576591e3260383b5feb38e3ddd81e979f7eeb6cc",
     "e4b45d426598beeb3203823f0ce27a796439a1df",
     "94f832cd7ee1f7b8c32e505cb62e35eaacf5ccc1",
-    "4940bb3b3c753b8ab3e312efc8ffa3828678adb0"
+    "4940bb3b3c753b8ab3e312efc8ffa3828678adb0",
+    "a596e0cd144180a7bc453dbf4a9c167acf9089dc"
   ],
   "_posts/guide/2026-12-23-around-the-screen.en.md": [
     "c8bfb316167bd2186ddc88134c5faeb306826c9c",
@@ -68,19 +73,22 @@
   "_posts/guide/2026-12-23-around-the-screen.md": [
     "8ca407a8b02c268f091683847919401e40b2545a",
     "eafdc5a6d51445c6c15fd4ffbca72e92d669febf",
-    "0e7b73b6077e60639b9ada0ceb8dca5d3837963f"
+    "0e7b73b6077e60639b9ada0ceb8dca5d3837963f",
+    "cd42588e59a0a484e6413e23297cf97b44b206cf"
   ],
   "_posts/guide/2026-12-23-connecting-admin.en.md": [
     "7f50de4630ac0a77cb255ee5b110b8dde6eb7af3",
     "bf6fceb447a87832e9457e878514731119850352",
     "3f57583e0f11916a71486b743ce24ea0ceca283e",
-    "a8c4f72ce945756c8c9f4a1f438db4ff5c967209"
+    "a8c4f72ce945756c8c9f4a1f438db4ff5c967209",
+    "c53230bbb1deb5ca79656a7e145f1d98698da818"
   ],
   "_posts/guide/2026-12-23-connecting-admin.ja.md": [
     "90d7b358ff6fc133a3ecfbb934db4051b3d7611b",
     "786739f9718e716af68928705932a3aeedbbf47a",
     "10bb290855da1242323e1be0a05cbcfb690367ae",
-    "ef51485393403ad6e0627f4e2489faf0cfc44d11"
+    "ef51485393403ad6e0627f4e2489faf0cfc44d11",
+    "8843b58901de0e6ac263591344168bdcc8b69f43"
   ],
   "_posts/guide/2026-12-23-connecting-admin.md": [
     "50305990a1358f38a3f5e9dcbfe5723bfb9a3f46",
@@ -88,7 +96,8 @@
     "2819036e064edcbbb5cd9642bf5128a6bc50bcdb",
     "43c8319a835f35f89f7cabdb1bca8c4eea5fdddb",
     "2842629e99448050eaf415dcbf8f9f8cbae13d0c",
-    "caa81a81b7caae617b81235cc63d9664ea8c8c66"
+    "caa81a81b7caae617b81235cc63d9664ea8c8c66",
+    "f9e56a63e2980e5adf20b0a727895d4e3a28c8ce"
   ],
   "_posts/guide/2026-12-23-domain-and-features.en.md": [
     "7b15c408a5d9c7fb816612b9c29126126808d2cb",
@@ -111,19 +120,22 @@
     "00a645ff8992d19d51fc6f9367cf7fcfe15e4c82",
     "9395c494bf004175dc415cf5c6732a724f7c2b97",
     "420904408f84e72dd144827b491078c34547914d",
-    "7d9192644ed2f5204bf3d05646b752649028d3fa"
+    "7d9192644ed2f5204bf3d05646b752649028d3fa",
+    "d2d721c75bd58e28a63af6498092fd3fbd8dfaf2"
   ],
   "_posts/guide/2026-12-23-getting-started.en.md": [
     "dd2dbd0d7e4fb7ff738d6a1c11cc0f33f862bf98",
     "a4ffd8d63902610e0a38fee103e7556848aa67a0",
     "08a5d590f4327dc91b763cba88565aec1e616a0a",
-    "538bf89c97aab69119d08f20d455a325f43ad53b"
+    "538bf89c97aab69119d08f20d455a325f43ad53b",
+    "19599629de06e9835e38757285fafdaee2726730"
   ],
   "_posts/guide/2026-12-23-getting-started.ja.md": [
     "a38f605cd6d7406ca169d28612ad0e7b5a127130",
     "3a70a93f0b57096a1fb1ccfcd41940d143301c36",
     "f4f9077db88232656c9c2c56fed6d922610ad68e",
-    "5ff8869496c5ba56d08e931689d60c5300cad967"
+    "5ff8869496c5ba56d08e931689d60c5300cad967",
+    "56f540a35844cc06905d0ebf9a36a986dce94edb"
   ],
   "_posts/guide/2026-12-23-getting-started.md": [
     "cf4d09bbfd5fab68a8eb423b1c377d8d0179f47c",
@@ -134,7 +146,8 @@
     "88203e5ddc2b4b2ca7df40c1f6eaf4c2ddd5f2a5",
     "a75c63c35b320e678ba05f12a02855945c1beecb",
     "fd579533c6b1b1e6a37376c26a1a1d8d68984fb7",
-    "774e619ebdd68ec70c3757da551e00420afb5c2c"
+    "774e619ebdd68ec70c3757da551e00420afb5c2c",
+    "90c67aa7db1ffd4ed1d2dcfd132549b5a166c9c5"
   ],
   "_posts/guide/2026-12-23-profile-and-images.en.md": [
     "678837489b0ac2484846f8469c9de4e902ea0483",
@@ -154,7 +167,8 @@
     "e067b52d2f8ecdfecd45e77eee0b662384d68b20",
     "5c53d023486dbcf60c9a789afcdf6b76199c995e",
     "1f58a76874f5318ccc6d26c4c0b5818bf80b08e8",
-    "0518ada3ac555b996a347a230a1c89959be67edc"
+    "0518ada3ac555b996a347a230a1c89959be67edc",
+    "5f02d6bb647aa1403b8cb3304b6f43f43b5c150f"
   ],
   "_posts/guide/2026-12-23-updating.en.md": [
     "3ab7e4397ed5825b229e0ca21b10374ed9667bf7",
@@ -172,7 +186,17 @@
     "75fa9183410507c014287ec3e3faba35938cbbfc",
     "f414d21f9a65d277abd45ca208f225132057f888",
     "b0b662103a993e637810528f91d838db661b6348",
-    "a657eea37d2376e112739904e73bc9e94c5969cf"
+    "a657eea37d2376e112739904e73bc9e94c5969cf",
+    "a84d4b41ecacd19449d000dc61ce5e9536e78130"
+  ],
+  "_posts/guide/2026-12-24-what-you-can-do.en.md": [
+    "76e374ecf7c10b835c79ed64f5ffef34f8edb413"
+  ],
+  "_posts/guide/2026-12-24-what-you-can-do.ja.md": [
+    "33e70c4d8b139d12d9361ec254c062da71333072"
+  ],
+  "_posts/guide/2026-12-24-what-you-can-do.md": [
+    "fc9a22ca5cc4c64ad3470702129c88a75d254fe7"
   ],
   "_posts/sample/2026-12-21-code-math-diagram.en.md": [
     "2bb507094f91b68b9678c21b49da84334bc941d8"
@@ -182,34 +206,113 @@
   ],
   "_posts/sample/2026-12-21-code-math-diagram.md": [
     "8c6a95f9c67c84d195ae26b1190072644b6cac62",
-    "a3a8b1e952c8e2e438fdf8a5d3a4905367bcb394"
+    "a3a8b1e952c8e2e438fdf8a5d3a4905367bcb394",
+    "18f77bd719b9a282bc70e1aaf26c93e39cf28394"
+  ],
+  "assets/img/posts/around-the-screen/cover.gif": [
+    "4294231d90a87c131998f7343b43aa728f3366e3"
   ],
   "assets/img/posts/around-the-screen/cover.png": [
     "9fd2c8a2b56b6d309f546998028c58e1caab30b8"
   ],
+  "assets/img/posts/code-math-diagram/cover.gif": [
+    "a67dccc2ac6ef25b9440990ea641309978de9db2"
+  ],
   "assets/img/posts/code-math-diagram/cover.png": [
     "ebc223f9b9c02dcb2899d38d7c228434d97250aa"
+  ],
+  "assets/img/posts/connecting-admin/cover.gif": [
+    "cb832b0b5a0e3880d78646f8268f215a2a6f5ee2"
   ],
   "assets/img/posts/connecting-admin/cover.png": [
     "3dfaf0c5c8f0a94fb9849aa1fbce419adb34e6e7"
   ],
+  "assets/img/posts/domain-and-features/cover.gif": [
+    "3172e5f28aada5c73d0be14f5146b17b9360657b"
+  ],
   "assets/img/posts/domain-and-features/cover.png": [
     "77e3f829d20a59730be5108c8dc31c26d5c6ed7b"
+  ],
+  "assets/img/posts/getting-started/cover.gif": [
+    "27504e858fe371427818f373c8d658cf131cf411"
   ],
   "assets/img/posts/getting-started/cover.png": [
     "430db0ea255657f1c0be4d3ef488e6988ff37297"
   ],
+  "assets/img/posts/photos-and-videos/cover.gif": [
+    "66f3dadb2bbddb2fd41fff1b39ae31d89fa6eddb"
+  ],
   "assets/img/posts/photos-and-videos/cover.png": [
     "2f0623d755b72cd8c0cbebdfede1d09d224b697d"
+  ],
+  "assets/img/posts/profile-and-images/cover.gif": [
+    "462e9dbcaa999923e49d4b06490fcf397e68db90"
   ],
   "assets/img/posts/profile-and-images/cover.png": [
     "274d9cec9f5fd6cde4abbac0c53027cfe3146791"
   ],
+  "assets/img/posts/updating/cover.gif": [
+    "e96f2522b159d74a833342ea70dceab0f227157d"
+  ],
   "assets/img/posts/updating/cover.png": [
     "c47c47e64af02f210eec6c43f745cd635d46fe29"
   ],
+  "assets/img/posts/what-you-can-do/admin-dark-en.png": [
+    "7049b23c86883b790bedcc3c116ff28e41cec777"
+  ],
+  "assets/img/posts/what-you-can-do/admin-dark-ja.png": [
+    "10a4e8f95a7f4b3a769dbb9d5cdb73efdd2b9565"
+  ],
+  "assets/img/posts/what-you-can-do/admin-dark.png": [
+    "e65b866a8af35f919f8def9ad0c224423ef32e17"
+  ],
+  "assets/img/posts/what-you-can-do/admin-light-en.png": [
+    "24e686cc557b1bf5306a04345f7727745e897949"
+  ],
+  "assets/img/posts/what-you-can-do/admin-light-ja.png": [
+    "c2383744fdb267329c6ed258d6b66a40d31d49bc"
+  ],
+  "assets/img/posts/what-you-can-do/admin-light.png": [
+    "f83d1c3c89fcb83d442816476c20be8b6528204b"
+  ],
+  "assets/img/posts/what-you-can-do/cover.gif": [
+    "44c005fd4864158c7550539b7603106d30718b5f"
+  ],
+  "assets/img/posts/what-you-can-do/themes-en.png": [
+    "aa95dca3baf3d3070204746240d67844019fdf58"
+  ],
+  "assets/img/posts/what-you-can-do/themes-ja.png": [
+    "de03e3df2f59bba8a6aa1e2c48220d02170b2184"
+  ],
+  "assets/img/posts/what-you-can-do/themes.png": [
+    "782c923e14ad01a431866b5c0d68c721cb556af7"
+  ],
+  "assets/img/posts/what-you-can-do/update-dark-en.png": [
+    "2ef6eb6554d095cc4bab45623030de2a2b470db8"
+  ],
+  "assets/img/posts/what-you-can-do/update-dark-ja.png": [
+    "ec401d94d5b8a62814c6b63be014b3deb95b5e84"
+  ],
+  "assets/img/posts/what-you-can-do/update-dark.png": [
+    "0f62f79ef4f1ebad08665d85015a323529824060"
+  ],
+  "assets/img/posts/what-you-can-do/update-light-en.png": [
+    "3291a6369d82dfccea719109a24b1e0b320d805f"
+  ],
+  "assets/img/posts/what-you-can-do/update-light-ja.png": [
+    "7e4b8f0cd79c22fa9c8de9d8e0a32e805abd60dd"
+  ],
+  "assets/img/posts/what-you-can-do/update-light.png": [
+    "49d49f5dcefb382c46b7c1a1fb82b84b2ff43107"
+  ],
+  "assets/img/posts/writing-in-admin/cover.gif": [
+    "66aa995c81e68a6fd15feb46f95d9a7aac12bbb3"
+  ],
   "assets/img/posts/writing-in-admin/cover.png": [
     "a9a6d6f47be6e030c2d46c7f8deadf78665c7907"
+  ],
+  "assets/img/posts/writing-posts/cover.gif": [
+    "b3f50779972423f4ccadea83aef88a5f0c3e4f2d"
   ],
   "assets/img/posts/writing-posts/cover.png": [
     "b559a7e58ac5a3e177efb8afc4be3fdaa60c5197"

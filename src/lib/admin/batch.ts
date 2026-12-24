@@ -25,16 +25,34 @@ async function toSha({ kind }: Change, { texts }: Plan) {
   return shas.join(" ");
 }
 
+/** 올린 뒤의 파일마다의 지문 */
+const toFiles = ({ plan, sha }: Pick<Planned, "plan" | "sha">): RepoFile[] => {
+  const shas = sha.split(" ");
+  return plan.texts.map(({ path }, index) => ({ path, sha: shas[index] }));
+};
+
 /** 올린 뒤의 글 목록 */
-export function applyPosts(posts: ManagedPost[], { change, post }: Planned) {
+export function applyPosts(posts: ManagedPost[], { change, plan, sha, post }: Planned) {
   if (change.kind === "about" || change.kind === "blog") return posts;
   if (change.kind === "samples") return posts.filter(({ file }) => !removedFiles(change).includes(file));
+  if (change.kind === "visibility") {
+    const next = new Map(toFiles({ plan, sha }).map((file, index) => [file.path, readPost(file, plan.texts[index].after)]));
+    return posts.map((post) => next.get(post.file) ?? post);
+  }
   return replacePost(posts, savedFiles(change)[0]?.path ?? change.id, post);
 }
+
+/** 공개를 바꾼 예시 글도 계속 예시 글로 알아본다 */
+const applySamples = (samples: RepoFile[], { change, plan, sha }: Planned) => {
+  if (change.kind !== "visibility") return samples;
+  const next = new Map(toFiles({ plan, sha }).map((file) => [file.path, file]));
+  return samples.map((file) => next.get(file.path) ?? file);
+};
 
 /** 올린 뒤에 글 관리가 아는 것 */
 export const applyContent = (content: Content, planned: Planned[]): Partial<Content> => ({
   posts: planned.reduce(applyPosts, content.posts),
+  samples: planned.reduce(applySamples, content.samples),
   ...Object.fromEntries(planned.flatMap(({ change, sha }) => (change.kind === "about" ? [["aboutSha", sha]] : change.kind === "blog" ? [["blogSha", sha]] : []))),
 });
 

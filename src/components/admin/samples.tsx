@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@/components/icons";
 import { buttonStyle } from "@/components/ui/button";
-import type { SamplesChange } from "@/lib/admin/changes";
+import type { SamplesChange, VisibilityChange } from "@/lib/admin/changes";
 import { restore } from "@/lib/admin/discard";
-import { removalStore } from "@/lib/admin/drafts";
+import { removalStore, visibilityStore } from "@/lib/admin/drafts";
 import { changesPath } from "@/lib/admin/route";
 import type { Row } from "@/lib/admin/rows";
 import { isSample } from "@/lib/template/samples";
@@ -17,24 +17,50 @@ const BUTTON = "h-11 px-2.5 text-[15px] whitespace-nowrap max-lg:flex-1 lg:h-8 l
 /** 남는 글이 많으면 몇 개만 적는다 */
 const KEPT_LIMIT = 5;
 
-type SamplesProps = { rows: Row[]; /** 손대지 않은 예시 글 */ samples: Row[]; /** 지우고 아직 올리지 않은 것 */ removed?: SamplesChange; onAsk: (confirm: Confirm) => void };
+type SamplesProps = {
+  rows: Row[];
+  /** 손대지 않은 예시 글. 비공개로 바꾼 것도 들어 있다 */
+  samples: Row[];
+  /** 지우고 아직 올리지 않은 것 */
+  removed?: SamplesChange;
+  /** 공개나 비공개로 바꾸고 아직 올리지 않은 것 */
+  visibility?: VisibilityChange;
+  /** «비공개»만 보고 있다 */
+  isPrivateList: boolean;
+  onAsk: (confirm: Confirm) => void;
+};
 
-/** 템플릿에 들어 있던 예시 글을 한 번에 지운다. 지울 것이 없으면 나오지 않는다 */
-export function Samples({ rows, samples, removed, onAsk }: SamplesProps) {
+/** 템플릿에 들어 있던 예시 글을 한 번에 비공개로 두거나 지운다. 남은 것이 없으면 나오지 않는다 */
+export function Samples({ rows, samples, removed, visibility, isPrivateList, onAsk }: SamplesProps) {
   const { t } = useTranslation();
-  if (removed) {
+  const done = removed ?? visibility;
+  if (done) {
+    const count = done.posts.length;
+    const text =
+      done.kind === "samples"
+        ? t("예시 글 {{count}}개를 목록에서 지웠습니다. «변경 사항»에서 «삭제하기»를 누르면 블로그에서도 사라집니다.", { count })
+        : done.published
+          ? t("예시 글 {{count}}개를 공개로 바꿨습니다. «변경 사항»에서 «업로드하기»를 누르면 블로그에 나옵니다.", { count })
+          : t("예시 글 {{count}}개를 비공개로 바꿨습니다. «변경 사항»에서 «업로드하기»를 누르면 블로그에서 사라집니다.", { count });
     return (
-      <Strip icon="check" color="text-code" text={t("예시 글 {{count}}개를 목록에서 지웠습니다. «변경 사항»에서 «삭제하기»를 누르면 블로그에서도 사라집니다.", { count: removed.posts.length })}>
-        <button type="button" onClick={() => restore(removed)} className={cn(buttonStyle("outline"), BUTTON)}>
+      <Strip icon="check" color="text-code" text={text}>
+        <button type="button" onClick={() => restore(done)} className={cn(buttonStyle("outline"), BUTTON)}>
           {t("되돌리기")}
         </button>
-        <a href={changesPath(removed.id)} className={cn(buttonStyle(), BUTTON)}>
+        <a href={changesPath(done.id)} className={cn(buttonStyle(), BUTTON)}>
           {t("변경 사항 보기")}
         </a>
       </Strip>
     );
   }
-  if (!samples.length) return null;
+  // 비공개 목록에서는 숨겨 둔 것을, 다른 목록에서는 블로그에 나오는 것을 다룬다
+  const shown = samples.filter(({ status }) => (status === "private") === isPrivateList);
+  if (!shown.length) return null;
+  const change = () => {
+    // 이미 반영되어 보이지 않던 옛것이 섞이지 않게 비운다
+    for (const { id } of visibilityStore.all()) visibilityStore.remove(id);
+    for (const { id, sha } of shown) visibilityStore.save({ id, sha: sha!, savedAt: Date.now(), published: isPrivateList });
+  };
   const ask = () =>
     onAsk({
       title: t("예시 글 {{count}}개를 지울까요?", { count: samples.length }),
@@ -46,9 +72,12 @@ export function Samples({ rows, samples, removed, onAsk }: SamplesProps) {
       },
     });
   return (
-    <Strip icon="info" color="text-link" text={t("템플릿에 들어 있던 예시 글이 남아 있습니다. 다 읽었으면 한 번에 지울 수 있습니다.")}>
+    <Strip icon="info" color="text-link" text={isPrivateList ? t("비공개로 둔 예시 글입니다. 블로그에는 나오지 않고, 언제든 다시 공개하거나 지울 수 있습니다.") : t("템플릿에 들어 있던 예시 글이 남아 있습니다. 다 읽었으면 비공개로 바꿔 두고 나중에 다시 보거나, 한 번에 지울 수 있습니다.")}>
+      <button type="button" onClick={change} className={cn(buttonStyle("outline"), BUTTON)}>
+        {isPrivateList ? t("모두 공개로") : t("모두 비공개로")}
+      </button>
       <button type="button" onClick={ask} className={cn(buttonStyle("outline"), BUTTON)}>
-        {t("예시 글 모두 지우기")}
+        {t("모두 지우기", { context: "samples" })}
       </button>
     </Strip>
   );

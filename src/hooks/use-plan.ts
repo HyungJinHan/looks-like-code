@@ -51,7 +51,7 @@ export function usePlan({ change, targets, posts, token, refresh, onExpire }: Op
   // 보고 있는 것을 담지 않았으면 그것만 따로 견준다
   const groups = change && !targets.some(({ id }) => id === change.id) ? [targets, [change]] : [targets];
   // 목록은 그릴 때마다 새로 만들어진다. 내용이 바뀌었을 때만 다시 확인한다
-  const key = JSON.stringify(groups.map((group) => group.map((change) => [change.id, change.kind, savedFiles(change), change.kind === "delete" || change.kind === "samples" || change.draft.savedAt])));
+  const key = JSON.stringify(groups.map((group) => group.map((change) => [change.id, change.kind, savedFiles(change), change.kind === "visibility" ? change.published : change.kind === "delete" || change.kind === "samples" || change.draft.savedAt])));
   useEffect(() => {
     if (!files) return;
     let stale = false;

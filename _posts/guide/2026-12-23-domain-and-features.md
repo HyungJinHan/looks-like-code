@@ -2,10 +2,11 @@
 title: "도메인, 댓글, 광고 붙이기"
 description: "내 도메인을 연결하고 댓글, 조회수, 광고, 검색 엔진을 켜는 방법"
 date: 2026-12-23 11:40:00 +0900
+author: Hyung-Jin Han
 categories: [사용법, 시작하기]
 tags: [도메인, 댓글, 광고, 설정]
 image:
-  path: /assets/img/posts/domain-and-features/cover.png
+  path: /assets/img/posts/domain-and-features/cover.gif
   alt: ""
 ---
 

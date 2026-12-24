@@ -100,4 +100,6 @@ Add one line to the front matter.
 | `done: false` | The post opens but is left out of the home list |
 | `published: false` | Not included in the blog |
 
+The author is the name on your About page. To use another name for one post, add `author: Name`.
+
 If your repository is public, a post hidden with `published: false` can still be seen on GitHub.

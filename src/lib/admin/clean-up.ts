@@ -1,5 +1,5 @@
-import type { Change, PostChange, SamplesChange } from "./changes";
-import { aboutStore, blogStore, draftStore, removalStore } from "./drafts";
+import type { Change, PostChange, SamplesChange, VisibilityChange } from "./changes";
+import { aboutStore, blogStore, draftStore, removalStore, visibilityStore } from "./drafts";
 import { restore } from "./discard";
 import { photoStore } from "./photos/store";
 import { unpick } from "./picks";
@@ -10,7 +10,7 @@ export async function cleanUp(change: Change, { post, photos }: Plan, sha: strin
   unpick([change]);
   if (change.kind === "about") cleanSetting(aboutStore, change.draft.savedAt, sha);
   else if (change.kind === "blog") cleanSetting(blogStore, change.draft.savedAt, sha);
-  else if (change.kind === "samples") restore(change);
+  else if (change.kind === "samples" || change.kind === "visibility") restore(change);
   else cleanPost(change, post, sha);
   // 치우지 못한 사진은 자리만 차지한다. 내용은 이미 올라갔다
   await photoStore.release(photos).catch(() => {});
@@ -26,8 +26,10 @@ function cleanSetting<T extends Saved>(store: Store<T>, savedAt: number, sha: st
   }
 }
 
-function cleanPost(change: Exclude<PostChange, SamplesChange>, post: Plan["post"], sha: string) {
+function cleanPost(change: Exclude<PostChange, SamplesChange | VisibilityChange>, post: Plan["post"], sha: string) {
   removalStore.remove(change.id);
+  // 따로 고쳐 올린 글은 한꺼번에 바꾸기로 했던 것에서 뺀다
+  visibilityStore.remove(change.id);
   const latest = draftStore.all().find(({ id }) => id === change.id);
   draftStore.remove(change.id);
   if (post && latest && change.kind !== "delete" && latest.savedAt !== change.draft.savedAt) draftStore.save({ ...latest, id: post.file, sha });

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { ConnectionError } from "./auth";
+import { applyContent, planAll } from "./batch";
 import { findBlanks } from "./blanks";
 import { defaultMessage, isPrivate, removedFiles, toChanges, toAboutChange } from "./changes";
 import { findLinking } from "./check";
@@ -312,4 +313,34 @@ test("예시 글은 하나로 묶어 번역까지 함께 지운다", async () =>
   expect(() => assertFresh(changes[0], plan, files)).not.toThrow();
   expect(() => assertFresh(changes[0], plan, files.map((file) => ({ ...file, sha: `${file.sha}2` })))).toThrow(ConflictError);
   expect(toChanges([{ ...posts[0], sha: "new" }], [], removals)[0].isStale).toBe(true);
+});
+
+test("예시 글은 한꺼번에 비공개로 두었다가 처음 그대로 되돌린다", async () => {
+  const other = "_posts/cs/2024-07-23-graph.md";
+  // 템플릿의 예시 글에는 published 가 없다
+  const originals = [SOURCE.replace("published: true\n", ""), "---\ntitle: 그래프\ndescription: 정리\ncategories: [CS]\ntags: []\n---\n\n본문\n"];
+  const contents: Record<string, string> = { old: originals[0], g: originals[1] };
+  vi.stubGlobal("fetch", async (url: string) => new Response(contents[url.split("/").at(-1)!]));
+  const files = [{ path: FILE, sha: "old" }, { path: other, sha: "g" }];
+  const posts = [post(), post({ file: other, sha: "g" })];
+  const items = [{ id: FILE, sha: "old", savedAt: 1, published: false }, { id: other, sha: "g", savedAt: 2, published: false }, { id: "_posts/gone.md", sha: "x", savedAt: 3, published: false }];
+  const [hide] = toChanges(posts, [], [], items);
+  expect(hide).toMatchObject({ kind: "visibility", title: "예시 글 2개", isStale: false });
+  expect(defaultMessage(hide)).toBe("docs: 예시 글 2개 비공개로 바꾸기");
+  expect(removedFiles(hide)).toEqual([]);
+  // 이미 비공개인 글과, 그 뒤에 고치거나 지우기로 한 글은 뺀다
+  expect(toChanges(posts.map((item) => ({ ...item, status: "private" })), [], [], items)).toEqual([]);
+  expect(toChanges(posts, [draft(FILE, read(), "old")], [{ id: other, sha: "g", savedAt: 4 }], items).map(({ kind }) => kind)).toEqual(["edit", "delete"]);
+
+  const { planned, files: next, posts: hidden } = await planAll([hide], { files, posts, photos: new Map() }, "t", { isFinal: true });
+  expect(planned[0].plan.texts.map(({ after }) => read(after).published)).toEqual([false, false]);
+  expect(hidden.map(({ file, status }) => [file, status])).toEqual([[FILE, "private"], [other, "private"]]);
+  const content = applyContent({ posts, samples: files }, planned);
+  expect(content.samples).toEqual(next);
+  expect(hidden.map(({ file, sha }) => ({ path: file, sha }))).toEqual(next);
+
+  planned[0].plan.texts.forEach(({ after }, index) => (contents[next[index].sha] = after));
+  const [show] = toChanges(hidden, [], [], hidden.map(({ file, sha }) => ({ id: file, sha, savedAt: 1, published: true })));
+  const plan = await makePlan(show, { files: next, posts: hidden, photos: new Map() }, "t");
+  expect(plan.texts.map(({ after }) => after)).toEqual(originals);
 });

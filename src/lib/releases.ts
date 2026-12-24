@@ -29,6 +29,23 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.0",
+    date: "2026-12-24",
+    title: "고정한 글과 예시 글 정리",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "맨 위에 고정한 글", text: "첫 화면에서 고정한 글을 최근 글과 따로 묶어 보여 줘요. 글 정보에서 «맨 위에 고정»을 켜면 돼요." },
+          { title: "예시 글 한 번에 비공개로", text: "다 읽은 예시 글을 지우지 않고 한 번에 비공개로 바꿔요. 나중에 «비공개» 목록에서 다시 보거나 공개할 수 있어요." },
+          { title: "움직이는 대표 이미지", text: "대표 이미지에 GIF를 넣으면 글에서 움직여요. 글 목록에서는 멈춰 있고, PC에서 마우스를 올린 글만 움직여요." },
+          { title: "글쓴이 따로 적기", text: "글 파일에 author를 적으면 그 글만 다른 이름으로 나와요. 적지 않으면 지금처럼 내 이름이 나와요." },
+        ],
+      },
+      { kind: "ui", items: [{ text: "첫 화면에서 블로그 소개와 글 목록 사이를 나눠서 어디부터 글인지 바로 보여요." }] },
+    ],
+  },
+  {
     version: "1.1.1",
     date: "2026-12-24",
     title: "새 버전 바로 알기",

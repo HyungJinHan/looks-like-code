@@ -52,7 +52,7 @@ const HomeSkeleton = ({ isFirst }: { isFirst: boolean }) => {
     <>
       {isFirst && <HomeCode lens={<div className="skeleton h-3 w-[220px]" />} />}
       <CodeLine number={start}>
-        <Declare name={isFirst ? "recentPosts" : "posts"} open="[" />
+        <Declare name={isFirst ? "recentPosts" : "posts"} type={isFirst ? "Recent" : "Post"} open="[" />
       </CodeLine>
       {ROWS_AT_HOME.map(([title, text], index) => (
         <div key={title} className="flex items-center gap-3 py-2 pr-2 sm:gap-6 sm:py-[7px] sm:pr-3">
