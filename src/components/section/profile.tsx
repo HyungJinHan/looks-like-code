@@ -38,7 +38,7 @@ export function ProfileHeader({ profile, avatar = profile.avatar, postCount }: P
   return (
     <>
       <DetailHeader
-        icon={<img src={avatar} alt="" width={128} height={128} className="size-full bg-white object-cover" />}
+        icon={avatar && <img src={avatar} alt="" width={128} height={128} className="size-full bg-white object-cover" />}
         name={profile.name}
         meta={[site.title, profile.job, <T key="posts" k="글 {{count}}" values={{ count: postCount }} />]}
         description={profile.tagline}

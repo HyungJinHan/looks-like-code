@@ -3,6 +3,7 @@ import { t } from "@/lib/i18n";
 
 /** 블로그 여러 곳에 나오는 글쓴이의 정보. 원본은 config/profile.json 이고 글 관리에서 고친다 */
 const profileSchema = z.strictObject({
+  /** 비우면 사진 없이 보인다 */
   avatar: z.string(),
   name: z.string(),
   job: z.string(),

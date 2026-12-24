@@ -23,13 +23,13 @@ const withoutEmoji = (text: string) => text.replace(EMOJI, "").trim();
 export async function GET() {
   const [avatar, ...fonts] = await Promise.all([
     // 이 도구는 WebP 를 읽지 못한다
-    sharp(`.${site.avatar}`).resize(580, 580, { fit: "cover" }).png().toBuffer(),
+    site.avatar && sharp(`.${site.avatar}`).resize(580, 580, { fit: "cover" }).png().toBuffer(),
     ...FONTS.map(async ({ file, ...font }) => ({ ...font, data: await readFile(file) })),
   ]);
   const draw = (clean = (text: string) => text) => {
     const { title, author, job, tagline, url } = site;
     const card = { title: clean(title), name: clean(author), job: clean(job), tagline: clean(tagline), host: new URL(url).host };
-    const picture = <ShareCardPicture {...card} avatar={`data:image/png;base64,${avatar.toString("base64")}`} fonts={{ sans: "sans", mono: "mono, sans" }} />;
+    const picture = <ShareCardPicture {...card} avatar={avatar && `data:image/png;base64,${avatar.toString("base64")}`} fonts={{ sans: "sans", mono: "mono, sans" }} />;
     return new ImageResponse(picture, { ...SHARE_SIZE, fonts }).arrayBuffer();
   };
   // 이모지 그림은 바깥에서 받아 온다. 받지 못했다고 블로그를 만들지 못하면 안 된다

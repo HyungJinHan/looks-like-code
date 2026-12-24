@@ -76,6 +76,11 @@ const PATHS = {
       <path d="M9 5l7 7-7 7"/>
     </>
   ),
+  person: (
+    <>
+      <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+    </>
+  ),
   calendar: (
     <>
       <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>

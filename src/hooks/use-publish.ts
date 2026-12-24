@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openProgress } from "@/hooks/use-progress-panel";
 import { ConnectionError } from "@/lib/admin/auth";
 import { applyContent, planAll, type Planned } from "@/lib/admin/batch";
 import { parseSettings, type BlogSettings } from "@/lib/blog-settings";
@@ -59,6 +60,7 @@ export function usePublish({ posts, token, renew, refresh, onContent, onExpire }
     const items = changes.map((change) => ({ id: change.id, title: change.title, kind: change.kind, isPrivate: isPrivate(change), isRevert }));
     // 저장하지 못한 것은 올린 것이 아니다. 다시 올리면 치운다
     setUploads((before) => [{ id, startedAt: Date.now(), items, step: "save" }, ...before.filter(({ step }) => step !== "save")]);
+    openProgress();
     /** 함께 나가는 앞의 것도 같이 바뀐다 */
     const show = (next: Partial<Upload>) => setUploads((before) => before.map((upload) => (upload.id === id || upload.joined?.id === id ? { ...upload, ...next } : upload)));
     const controller = new AbortController();

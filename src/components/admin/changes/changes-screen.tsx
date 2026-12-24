@@ -25,9 +25,11 @@ import { ChangeList } from "./change-list";
 import { Differences } from "./diff-view";
 import { LinkNotice, StaleNotice } from "./notices";
 import { actionOf, PublishForm } from "./publish-form";
+import { ProgressPanel } from "./progress-panel";
 import { PublishSteps } from "./publish-steps";
 import { SettingTable } from "./setting-table";
 import { toUndo } from "./undo";
+import { statusOf } from "./upload-row";
 
 type ChangesScreenProps = {
   id: string;
@@ -139,9 +141,9 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
               ))
             )}
           </section>
-          <section aria-label={t("진행 상황")} className="hidden h-[230px] shrink-0 overflow-y-auto border-t bg-shell px-5 py-3.5 lg:block">
+          <ProgressPanel label={t("진행 상황")} status={uploads[0] && statusOf(uploads[0], uploads[0].items.find(({ isPrivate }) => !isPrivate) ?? uploads[0].items[0])}>
             {steps}
-          </section>
+          </ProgressPanel>
         </div>
       </main>
       <MobileNav screen="changes" changeCount={changes.length} />

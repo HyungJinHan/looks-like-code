@@ -16,7 +16,7 @@ export function PublishSteps({ uploads, action, onRevert }: PublishStepsProps) {
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,440px)_minmax(0,440px)] lg:gap-14">
       <div aria-live="polite">
-        <h2 className={cn("mb-3 text-[13px] font-bold text-text-strong lg:mb-3.5", !count && "max-lg:hidden")}>{t("진행 상황")}</h2>
+        <h2 className={cn("mb-3 text-[13px] font-bold text-text-strong lg:hidden", !count && "hidden")}>{t("진행 상황")}</h2>
         {isDemo && <p className="mb-3 text-[13px] leading-relaxed text-syntax-number">{t("체험입니다. 순서만 보여 주고 실제로 저장하지 않습니다.")}</p>}
         <StepList at={uploads[0] ?? null} />
         <Result upload={uploads[0]} action={action} />

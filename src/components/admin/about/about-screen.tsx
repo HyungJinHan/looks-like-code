@@ -64,7 +64,7 @@ export function AboutScreen({ sha, draft, postCount, calendar, token, account, c
           token={token}
           infoLabel={t("프로필")}
           info={({ writeBody }) => <ProfilePane document={document} token={token} onChange={update} onBody={writeBody} onExpire={onExpire} />}
-          head={<ProfileHeader profile={document} avatar={photos.get(document.avatar)?.url ?? toImageUrl(document.avatar)} postCount={postCount} />}
+          head={<ProfileHeader profile={document} avatar={document.avatar && (photos.get(document.avatar)?.url ?? toImageUrl(document.avatar))} postCount={postCount} />}
           foot={
             <div className="mt-9">
               <ProfileContact {...document} />

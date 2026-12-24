@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { openProgress } from "@/hooks/use-progress-panel";
 import { ConnectionError } from "@/lib/admin/auth";
 import { isDemo } from "@/lib/admin/demo";
 import { DeployError, type DeployStep } from "@/lib/admin/deploy";
@@ -161,6 +162,7 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
     const first: Progress = { kind, from, to, step: "save" };
     setFailure(undefined);
     setProgress(first);
+    openProgress();
     try {
       if (!isDemo) {
         const token = await renew();
