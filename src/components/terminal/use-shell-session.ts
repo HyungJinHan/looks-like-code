@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useShell } from "@/components/editor/shell-context";
 import { useSetting } from "@/hooks/use-root-data";
 import { useTerminalRequest } from "@/hooks/use-terminal";
-import { complete, prompt, run, welcome, type Line, type Owner } from "@/lib/terminal/commands";
+import { complete, prompt, promptHeading, run, welcome, type Line, type Owner } from "@/lib/terminal/commands";
 
 export type Game = "race" | "swim";
 export type ShellSession = ReturnType<typeof useShellSession>;
@@ -31,8 +31,8 @@ export function useShellSession(owner: Owner, onGame: (game: Game) => void) {
   /** 위 화살표로 거슬러 올라간 자리. history.length 면 새로 치는 중 */
   const [at, setAt] = useState(0);
 
-  const echo = (): Line => [...prompt(currentSystem(), cwd), { text: input, tone: "text" }];
-  const print = (added: Line[]) => setLines((shown) => [...shown, echo(), ...added]);
+  const echo = (): Line[] => [...promptHeading(currentSystem(), { folders, cwd }), [...prompt(currentSystem(), cwd), { text: input, tone: "text" }]];
+  const print = (added: Line[]) => setLines((shown) => [...shown, ...echo(), ...added]);
 
   const submit = () => {
     const { lines: result, cwd: next, effect } = run(input, { folders, cwd, owner, os: currentSystem() });
@@ -64,7 +64,7 @@ export function useShellSession(owner: Owner, onGame: (game: Game) => void) {
     setInput(history[next] ?? "");
   };
 
-  return { lines, input, cwd, setInput, submit, fill, recall, clear: () => setLines([]) };
+  return { lines, input, cwd, folders, setInput, submit, fill, recall, clear: () => setLines([]) };
 }
 
 const currentSystem = () => document.documentElement.dataset.os as "mac" | "windows" | "linux";

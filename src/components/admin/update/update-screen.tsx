@@ -3,13 +3,15 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
-import type { useTemplateUpdate } from "@/hooks/use-template-update";
+import type { Progress, useTemplateUpdate } from "@/hooks/use-template-update";
 import { isDemo } from "@/lib/admin/demo";
+import { t } from "@/lib/i18n";
 import { clashKeys } from "@/lib/update/plan";
 import { cn } from "@/lib/utils";
 import type { Account } from "../account-menu";
 import { AdminShell } from "../admin-shell";
-import { Note, StepList } from "../changes/step-list";
+import { ProgressPanel } from "../changes/progress-panel";
+import { Note, StepList, type Status } from "../changes/step-list";
 import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
@@ -75,7 +77,7 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
         <DemoBar />
       </div>
       <main className="flex flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex-row lg:p-0">
-        <div className="max-lg:contents lg:thin-scroll lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
+        <div className="max-lg:contents lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("업데이트")}</div>
           <div className="px-4 pt-4 break-keep lg:px-3.5 lg:pt-0">
             {versions && (
@@ -121,7 +123,7 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
           <section
             ref={detail}
             aria-label={t("달라진 부분")}
-            className="thin-scroll flex min-h-0 flex-1 scroll-mt-24 scroll-mb-nav flex-col py-3.5 max-lg:mt-2 lg:overflow-y-auto"
+            className="flex min-h-0 flex-1 scroll-mt-24 scroll-mb-nav flex-col py-3.5 max-lg:mt-2 lg:overflow-y-auto"
           >
             {failure ? (
               <LoadFailed title={t("업데이트를 준비하지 못했습니다")} message={failure} onRetry={reload} />
@@ -135,10 +137,9 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
             )}
           </section>
           {steps && (
-            <section aria-label={t("업데이트 진행 상황")} className="hidden h-[230px] shrink-0 overflow-y-auto border-t bg-shell px-5 py-3.5 lg:block">
-              <h2 className="mb-3.5 text-[13px] font-bold text-text-strong">{t("업데이트 진행 상황")}</h2>
+            <ProgressPanel label={t("업데이트 진행 상황")} status={progress ? statusOf(progress) : undefined}>
               <div className="max-w-[460px]">{steps}</div>
-            </section>
+            </ProgressPanel>
           )}
         </div>
       </main>
@@ -146,6 +147,12 @@ export function UpdateScreen({ updater, account, installed, changeCount, editPat
       <ConfirmDialog confirm={confirm} onClose={() => setConfirm(null)} />
     </AdminShell>
   );
+}
+
+function statusOf({ step, failure }: Progress): Status {
+  if (failure) return { state: "fail", text: failure.message };
+  if (step === "done") return { state: "done", text: isDemo ? t("체험이라 저장하지 않았습니다") : t("블로그에 반영됐습니다") };
+  return { state: "run", text: step === "save" ? t("저장하는 중입니다") : t("블로그를 만드는 중입니다") };
 }
 
 function Result({ updater: { plan, progress } }: Pick<UpdateScreenProps, "updater">) {
@@ -169,5 +176,5 @@ function Result({ updater: { plan, progress } }: Pick<UpdateScreenProps, "update
     );
   }
   if (step !== "done") return <Note>{t("보통 몇 분 걸립니다. 다른 화면으로 옮겨도 이어집니다.")}</Note>;
-  return <Note>{isDemo ? t("체험이라 블로그와 파일은 그대로입니다.") : t("블로그에 반영했습니다.")}</Note>;
+  return <Note>{isDemo ? t("체험이라 블로그와 파일은 그대로입니다.") : t("블로그에 반영됐습니다.")}</Note>;
 }

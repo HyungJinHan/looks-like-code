@@ -95,7 +95,7 @@ export function BlogScreen({ sha, draft, token, account, changeCount, editPath, 
         {isLoading && <div aria-hidden="true" className="progress" />}
         {!form && failure && <LoadFailed title={t("설정을 불러오지 못했습니다")} message={failure} onRetry={retry} />}
         {form && (
-          <div className="lg:thin-scroll min-h-0 flex-1 px-4 pt-5 pb-8 lg:overflow-y-auto lg:px-9 lg:pt-6.5">
+          <div className="min-h-0 flex-1 px-4 pt-5 pb-8 lg:overflow-y-auto lg:px-9 lg:pt-6.5">
             <div className="max-w-[720px] break-keep">
               <h1 className="mb-6 text-[28px] leading-tight font-medium text-heading max-lg:sr-only">{t("블로그 설정")}</h1>
               <BlogSettingsForm form={form} mistakes={mistakes} token={token} onExpire={onExpire} onChange={update} />

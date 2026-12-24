@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { isConnected } from "@/config/admin";
-import { isDemo } from "@/lib/admin/demo";
+import { templateLinks } from "@/config/template";
+import { isDemo, isSiteDemo } from "@/lib/admin/demo";
 import { CONNECT_PATH } from "@/lib/admin/route";
 import type { Upload } from "@/lib/admin/uploads";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,7 @@ export function PublishSteps({ uploads, action, onRevert }: PublishStepsProps) {
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,440px)_minmax(0,440px)] lg:gap-14">
       <div aria-live="polite">
-        <h2 className={cn("mb-3 text-[13px] font-bold text-text-strong lg:mb-3.5", !count && "max-lg:hidden")}>{t("진행 상황")}</h2>
+        <h2 className={cn("mb-3 text-[13px] font-bold text-text-strong lg:hidden", !count && "hidden")}>{t("진행 상황")}</h2>
         {isDemo && <p className="mb-3 text-[13px] leading-relaxed text-syntax-number">{t("체험입니다. 순서만 보여 주고 실제로 저장하지 않습니다.")}</p>}
         <StepList at={uploads[0] ?? null} />
         <Result upload={uploads[0]} action={action} />
@@ -71,12 +72,18 @@ function Result({ upload, action }: { upload?: Upload; action: string }) {
 
 const DemoResult = () => {
   const { t } = useTranslation();
+  const text = isSiteDemo
+    ? t("실제로는 이 순서로 내 블로그에 올라갑니다.")
+    : isConnected
+      ? t("GitHub와 파일은 그대로입니다. 개발 서버를 껐다 켜면 목록도 원래대로 돌아옵니다.")
+      : t("연결하면 이 순서로 블로그에 올라갑니다.");
+  const link = isSiteDemo ? { href: templateLinks.starting, name: t("내 블로그 만들기") } : { href: CONNECT_PATH, name: t("연결하는 방법") };
   return (
     <div className="mt-3.5 flex items-center gap-x-3.5 text-sm">
-      <span>{isConnected ? t("GitHub와 파일은 그대로입니다. 개발 서버를 껐다 켜면 목록도 원래대로 돌아옵니다.") : t("연결하면 이 순서로 블로그에 올라갑니다.")}</span>
+      <span>{text}</span>
       {!isConnected && (
-        <a href={CONNECT_PATH} className="shrink-0 text-link">
-          {t("연결하는 방법")}
+        <a href={link.href} className="shrink-0 text-link">
+          {link.name}
         </a>
       )}
     </div>

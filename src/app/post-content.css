@@ -432,8 +432,6 @@
     margin: 0;
     padding: 0.9rem 1rem;
     overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--guide) transparent;
     word-break: normal;
     overflow-wrap: normal;
   }
@@ -473,8 +471,6 @@
 
     overflow-x: auto;
     text-align: center;
-    scrollbar-width: thin;
-    scrollbar-color: var(--guide) transparent;
 
     svg {
       display: inline-block;

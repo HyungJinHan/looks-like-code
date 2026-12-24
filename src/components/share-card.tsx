@@ -9,7 +9,7 @@ const AVATAR = 290;
 const HAN = /\p{Script=Han}/u;
 const CUT = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } as const;
 
-type ShareCardProps = ShareCard & { /** 그림의 주소 */ avatar: string; fonts: { sans: string; mono: string } };
+type ShareCardProps = ShareCard & { /** 그림의 주소. 비우면 사진 자리 없이 글만 넣는다 */ avatar: string; fonts: { sans: string; mono: string } };
 
 /** 메신저에 주소를 보낼 때 나오는 그림. 빌드할 때도 설정 화면의 미리보기도 이것으로 그린다. 그림을 만드는 도구가 CSS 파일을 읽지 못해 모양을 직접 적는다 */
 export function ShareCardPicture({ avatar, fonts, ...card }: ShareCardProps) {
@@ -35,11 +35,11 @@ export function ShareCardPicture({ avatar, fonts, ...card }: ShareCardProps) {
                 {key}
                 {key !== "#" && key && <div style={{ color: COLOR.text }}>:</div>}
               </div>
-              <div style={{ ...CUT, maxWidth: 640, fontSize: size, fontWeight: HAN.test(value) ? 400 : 700, color: key === "#" ? COLOR.key : COLOR.value }}>{value}</div>
+              <div style={{ ...CUT, maxWidth: avatar ? 640 : 960, fontSize: size, fontWeight: HAN.test(value) ? 400 : 700, color: key === "#" ? COLOR.key : COLOR.value }}>{value}</div>
             </div>
           ))}
         </div>
-        <img src={avatar} alt="" width={AVATAR} height={AVATAR} style={{ flexShrink: 0, width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, objectFit: "cover", background: "#fff" }} />
+        {avatar && <img src={avatar} alt="" width={AVATAR} height={AVATAR} style={{ flexShrink: 0, width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, objectFit: "cover", background: "#fff" }} />}
       </div>
       <div style={{ ...bar, justifyContent: "space-between", height: 56, borderTop: `1px solid ${COLOR.line}`, fontSize: 24, color: COLOR.dim }}>
         <div>main</div>

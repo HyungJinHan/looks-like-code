@@ -9,7 +9,7 @@ export function ShortcutPane() {
   const { t } = useTranslation();
   const isMac = useIsMac();
   return (
-    <div className="thin-scroll h-full overflow-y-auto px-6 pb-8">
+    <div className="h-full overflow-y-auto px-6 pb-8">
       {SHORTCUTS.map(({ group, items }) => (
         <section key={group}>
           <h2 className="pt-[18px] pb-1.5 text-[13px] font-bold text-text-strong">{t(group)}</h2>

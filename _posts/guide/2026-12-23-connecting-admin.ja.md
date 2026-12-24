@@ -109,7 +109,7 @@ https://api.github.com/users/自分のID
 
 ブログのアドレスの後ろに `/admin/` を付けて開き、**GitHub でログイン**を押します。記事の一覧が表示されたら成功です。
 
-> 接続する前に試したいときは、自分のパソコンで `npm run dev` を実行して `http://localhost:4871/admin/` を開きます。
+> 接続する前に試したいときは、[説明サイトの記事の管理のお試し](https://template.hyungjinhan.com/admin/){: target="_blank" }を開きます。自分の記事で試すには、自分のパソコンで `npm run dev` を実行して `http://localhost:4871/admin/` を開きます。
 {: .prompt-tip }
 
 ## うまくいかないとき

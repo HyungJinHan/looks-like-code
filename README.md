@@ -21,6 +21,7 @@
 자세한 순서는 설명 사이트에 있습니다.
 
 - [내 블로그로 바꾸기](https://template.hyungjinhan.com/posts/getting-started/)
+- [글 관리 체험](https://template.hyungjinhan.com/admin/). 로그인하지 않고 바로 써 봅니다
 - [글 관리 연결하기](https://template.hyungjinhan.com/posts/connecting-admin/). 브라우저에서 글을 쓰고 올립니다
 - [도메인, 댓글, 광고 붙이기](https://template.hyungjinhan.com/posts/domain-and-features/)
 - [새 버전으로 바꾸기](https://template.hyungjinhan.com/posts/updating/)
@@ -35,6 +36,8 @@ npm run dev
 ```
 
 http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 업로드해도 파일과 GitHub는 바뀌지 않습니다.
+
+배포할 때와 똑같은 결과를 보려면 `npm run dev`를 끄고 `npm run preview`를 실행합니다.
 
 ## 바꾸는 곳
 

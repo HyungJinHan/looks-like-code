@@ -31,7 +31,7 @@ When you have finished, press **Review & upload** at the top right (**Upload** o
 
 Even if you edited several things, only the one you are viewing is uploaded. To send several together, press **+** in the list to move them to **Ready to publish**. You can mix posts and settings. The button changes to **Publish 2 changes**, for example, and everything is saved and deployed once. Posts you did not select are not uploaded.
 
-You can publish something else while an upload is still running. The earlier one goes live together with the later one, and both are listed under **Published** next to **Progress**. The list is cleared when you reopen the post manager.
+You can publish something else while an upload is still running. The earlier one goes live together with the later one, and both are listed under **Published** next to **Progress**. On a computer, drag the top edge of **Progress** to change its height, or press its title bar to hide or show it. The list is cleared when you reopen the post manager.
 
 The commit message is written for you from what you did, such as `docs: add Balancing trees`. You can change it before uploading.
 

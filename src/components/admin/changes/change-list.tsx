@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, MarkdownIcon } from "@/components/icons";
 import { isRemovalKind, type Change } from "@/lib/admin/changes";
@@ -18,12 +19,12 @@ const KIND = {
 
 type ChangeListProps = { changes: Change[]; picked: Change[]; current?: string; onUndo: (change: Change) => void };
 
-/** 담은 것은 한꺼번에 올라가고, 담지 않은 것은 남는다 */
+/** 담은 것은 한꺼번에 올라가고, 담지 않은 것은 남는다. «변경 사항»은 비어 있어도 자리를 지킨다 */
 export const ChangeList = ({ changes, picked, ...props }: ChangeListProps) => {
   const { t } = useTranslation();
   return (
     <>
-      <Group name={t("올릴 것")} changes={picked} isPicked {...props} />
+      {picked.length > 0 && <Group name={t("올릴 것")} changes={picked} isPicked {...props} />}
       <Group name={t("변경 사항")} changes={changes.filter((change) => !picked.includes(change))} {...props} />
     </>
   );
@@ -33,18 +34,32 @@ type GroupProps = Omit<ChangeListProps, "picked"> & { name: string; isPicked?: b
 
 function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
   const { t } = useTranslation();
-  if (!changes.length) return null;
+  const id = useId();
+  const [isOpen, setIsOpen] = useState(true);
   const move = isPicked ? unpick : pick;
   return (
-    <section aria-label={name} className="pb-2">
-      <h2 className="flex h-11 items-center gap-2 pr-1 pl-4 text-[13px] font-bold lg:h-[30px] lg:pl-3.5">
-        {name}
-        <span className="font-normal text-text-dim tabular-nums">{changes.length}</span>
-        <button type="button" onClick={() => move(changes)} className="ml-auto flex h-11 items-center px-3 font-normal text-link lg:h-[26px] lg:px-1.5 lg:text-xs">
-          {isPicked ? t("모두 빼기") : t("모두 담기")}
-        </button>
-      </h2>
-      <ul>
+    <section aria-label={name} className="pb-1">
+      <div className="flex h-11 items-center pr-4 transition-colors hover:bg-hover lg:h-7 lg:pr-3">
+        <h2 className="h-full min-w-0 flex-1 text-[15px] lg:text-[13px]">
+          <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)} className="flex size-full items-center gap-1.5 pl-3 lg:pl-2">
+            <Icon name="chevron" size={14} className={cn("shrink-0 text-text-dim transition-transform", isOpen && "rotate-90")} />
+            {name}
+          </button>
+        </h2>
+        {changes.length > 0 && (
+          <button
+            type="button"
+            aria-label={isPicked ? t("모두 빼기") : t("모두 담기")}
+            title={isPicked ? t("모두 빼기") : t("모두 담기")}
+            onClick={() => move(changes)}
+            className="flex size-11 items-center justify-center rounded text-text-strong transition-colors hover:bg-field-line lg:mr-1 lg:size-[26px]"
+          >
+            <Icon name={isPicked ? "minus" : "plus"} size={15} />
+          </button>
+        )}
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-selected px-1.5 text-xs text-text-strong tabular-nums lg:h-[18px] lg:min-w-[18px] lg:text-[11px]">{changes.length}</span>
+      </div>
+      <ul id={id} hidden={!isOpen}>
         {changes.map((change) => {
           const { label, color } = KIND[change.kind];
           const isCurrent = change.id === current;
@@ -52,7 +67,7 @@ function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
             <li
               key={change.id}
               className={cn(
-                "relative flex h-12 items-center gap-2 pr-1 pl-4 text-[15px] transition-colors lg:h-7 lg:pl-3.5 lg:text-[13px]",
+                "relative flex h-12 items-center gap-2 pr-1 pl-6 text-[15px] transition-colors lg:h-7 lg:pl-5 lg:text-[13px]",
                 isCurrent ? "bg-selected text-text-strong" : "hover:bg-hover",
               )}
             >

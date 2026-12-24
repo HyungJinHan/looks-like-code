@@ -44,7 +44,7 @@ export function LibraryPane({ document, token, chosen, onChoose, onExpire }: Lib
           className={cn(FIELD, "h-11 lg:h-8")}
         />
       </div>
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-4 lg:min-h-[380px] lg:px-5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 lg:min-h-[380px] lg:px-5">
         {failed && (
           <p role="alert" className="pt-4 text-sm text-text-dim">
             {t("저장소의 사진을 불러오지 못했습니다.")}{" "}

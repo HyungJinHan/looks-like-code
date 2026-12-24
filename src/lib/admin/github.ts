@@ -1,6 +1,6 @@
 import { admin } from "@/config/admin";
 import { ConnectionError } from "./auth";
-import { demoUrl, isDemo } from "./demo";
+import { askDemo, isDemo } from "./demo";
 
 /** 토큰이 끝났거나 GitHub 에서 권한을 거뒀다 */
 export class TokenRejectedError extends Error {}
@@ -14,13 +14,16 @@ export class RequestError extends ConnectionError {
 type Options = { /** 내 저장소가 아닌 공개 저장소를 읽을 때 */ repo?: string; accept?: string; cache?: RequestCache; method?: "POST" | "PATCH"; body?: unknown };
 
 async function request(token: string, path: string, { repo = admin.repo, accept, cache = "no-store", method, body }: Options = {}) {
-  const url = isDemo ? demoUrl(path) : `https://api.github.com${path.startsWith("/user/") ? "" : `/repos/${repo}`}${path}`;
-  const response = await fetch(url, {
-    method,
-    headers: { Authorization: `Bearer ${token}`, Accept: accept ?? "application/vnd.github+json" },
-    cache,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  }).catch(() => {
+  const ask = () =>
+    isDemo
+      ? askDemo(path, { method, body })
+      : fetch(`https://api.github.com${path.startsWith("/user/") ? "" : `/repos/${repo}`}${path}`, {
+          method,
+          headers: { Authorization: `Bearer ${token}`, Accept: accept ?? "application/vnd.github+json" },
+          cache,
+          body: body === undefined ? undefined : JSON.stringify(body),
+        });
+  const response = await ask().catch(() => {
     throw new ConnectionError();
   });
   if (response.status === 401) throw new TokenRejectedError();

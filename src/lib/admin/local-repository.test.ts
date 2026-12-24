@@ -9,7 +9,7 @@ vi.mock("server-only", () => ({}));
 beforeEach(() => {
   delete (globalThis as { adminDemo?: unknown }).adminDemo;
   vi.resetModules();
-  vi.stubEnv("NODE_ENV", "development");
+  vi.stubEnv("NEXT_PUBLIC_DEMO", "local");
   vi.stubGlobal("fetch", async (url: string, { method = "GET", body }: { method?: string; body?: string }) => {
     const { answer } = await import("./local-repository");
     const path = new URL(url, "http://localhost").searchParams.get("path")!;

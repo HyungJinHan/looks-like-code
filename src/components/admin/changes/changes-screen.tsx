@@ -25,9 +25,11 @@ import { ChangeList } from "./change-list";
 import { Differences } from "./diff-view";
 import { LinkNotice, StaleNotice } from "./notices";
 import { actionOf, PublishForm } from "./publish-form";
+import { ProgressPanel } from "./progress-panel";
 import { PublishSteps } from "./publish-steps";
 import { SettingTable } from "./setting-table";
 import { toUndo } from "./undo";
+import { statusOf } from "./upload-row";
 
 type ChangesScreenProps = {
   id: string;
@@ -86,7 +88,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
         <DemoBar />
       </div>
       <main className="px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex lg:p-0">
-        <div className="lg:thin-scroll lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell">
+        <div className="lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("변경 사항")}</div>
           {change && (
             <PublishForm
@@ -120,7 +122,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
             </div>
           )}
           {change && !checked && !failure && <div aria-hidden="true" className="progress" />}
-          <section aria-label={t("달라진 부분")} className="thin-scroll flex min-h-0 flex-1 flex-col py-3.5 lg:overflow-y-auto">
+          <section aria-label={t("달라진 부분")} className="flex min-h-0 flex-1 flex-col py-3.5 lg:overflow-y-auto">
             {!change ? (
               <p className="m-auto py-12 text-[15px] text-text-dim">{t("바뀐 내용이 없습니다.")}</p>
             ) : failure ? (
@@ -139,9 +141,9 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
               ))
             )}
           </section>
-          <section aria-label={t("진행 상황")} className="hidden h-[230px] shrink-0 overflow-y-auto border-t bg-shell px-5 py-3.5 lg:block">
+          <ProgressPanel label={t("진행 상황")} status={uploads[0] && statusOf(uploads[0], uploads[0].items.find(({ isPrivate }) => !isPrivate) ?? uploads[0].items[0])}>
             {steps}
-          </section>
+          </ProgressPanel>
         </div>
       </main>
       <MobileNav screen="changes" changeCount={changes.length} />

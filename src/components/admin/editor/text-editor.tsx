@@ -145,7 +145,7 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
     <FileDrop onFiles={onFiles} className="relative h-full">
       {(count) => (
         <>
-          <div className="thin-scroll h-full overflow-x-hidden overflow-y-auto overscroll-contain">
+          <div className="h-full overflow-x-hidden overflow-y-auto overscroll-contain">
             <div className="relative min-h-full pt-3 pb-24">
               <div aria-hidden="true">
                 {readLines(value).map(({ text, kind }, index) => (

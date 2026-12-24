@@ -87,7 +87,7 @@ export function SearchBox({ popularTags, onClose }: SearchBoxProps) {
       {status !== "idle" && (
         <div
           ref={list}
-          className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-[18px] py-2 lg:mt-1 lg:max-h-[min(560px,calc(100dvh-80px))] lg:rounded-lg lg:border lg:bg-widget lg:p-2 lg:shadow-[0_0_16px_rgb(0_0_0/.4)]"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-[18px] py-2 lg:mt-1 lg:max-h-[min(560px,calc(100dvh-80px))] lg:rounded-lg lg:border lg:bg-widget lg:p-2 lg:shadow-[0_0_16px_rgb(0_0_0/.4)]"
         >
           {status === "loading" && <SearchLoading />}
           {status === "failed" && <SearchFailed onRetry={retry} />}

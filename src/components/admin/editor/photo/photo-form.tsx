@@ -23,7 +23,7 @@ type PhotoFormProps = {
 export const PhotoForm = ({ photos, problems, isPreparing, isCover, canRemove, onChange, onRemove, onDismiss }: PhotoFormProps) => {
   const { t } = useTranslation();
   return (
-    <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-4 lg:px-5">
+    <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 lg:px-5">
       {problems.map(({ id, name, message }) => (
         <div key={id} role="alert" className="mt-4 flex items-center gap-2.5 rounded-md border border-hash/50 py-1 pl-3 text-[13px] leading-normal lg:p-1.5 lg:pl-3.5">
           <div className="min-w-0 flex-1">
