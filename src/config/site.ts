@@ -42,7 +42,7 @@ export const site = {
 /** 카테고리와 태그를 다른 언어로 볼 때의 이름 */
 export const names: Record<string, Partial<Record<Language, string>>> = config.names;
 
-/** 골라 쓰는 기능. 비워 두면 화면에도 나오지 않고 바깥 사이트를 부르지도 않는다 */
+/** 선택 사항. 비워 두면 화면에도 나오지 않고 바깥 사이트를 부르지도 않는다 */
 export const features = config.features;
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).href;

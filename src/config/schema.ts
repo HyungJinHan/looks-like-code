@@ -49,7 +49,7 @@ export const configSchema = z.strictObject({
       adsenseClient: text("구글 애드센스의 ca-pub- 으로 시작하는 번호. 비워 두면 광고가 없습니다"),
       googleVerification: text("구글 서치 콘솔의 확인 값(content 부분)"),
     })
-    .meta({ description: "골라 쓰는 기능" }),
+    .meta({ description: "선택 사항" }),
   admin: z
     .strictObject({
       loginServer: text("로그인 서버의 주소"),

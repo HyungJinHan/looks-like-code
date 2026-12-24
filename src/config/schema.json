@@ -186,7 +186,7 @@
         "googleVerification"
       ],
       "additionalProperties": false,
-      "description": "골라 쓰는 기능"
+      "description": "선택 사항"
     },
     "admin": {
       "type": "object",
