@@ -65,7 +65,7 @@ export function SlashMenu({ query, items, active, line, field, onChoose }: Slash
         </p>
       )}
       {items.length > 0 && (
-        <div id="slash-menu" role="listbox" aria-label={t("문법 넣기")} className="thin-scroll min-h-0 overflow-y-auto p-[5px]">
+        <div id="slash-menu" role="listbox" aria-label={t("문법 넣기")} className="min-h-0 overflow-y-auto p-[5px]">
           {items.map((item, index) => (
             <Fragment key={item.name}>
               {items[index - 1]?.group !== item.group && (

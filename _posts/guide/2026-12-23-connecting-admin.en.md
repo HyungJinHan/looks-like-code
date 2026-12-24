@@ -109,7 +109,7 @@ Press **Commit changes** to save, and the blog is built again. It is done when [
 
 Open your blog's address with `/admin/` at the end and press **Sign in with GitHub**. If you see your list of posts, it worked.
 
-> To try it before connecting, run `npm run dev` on your computer and open `http://localhost:4871/admin/`.
+> To try it before connecting, open the [post manager demo on the guide site](https://template.hyungjinhan.com/admin/){: target="_blank" }. To try it with your own posts, run `npm run dev` on your computer and open `http://localhost:4871/admin/`.
 {: .prompt-tip }
 
 ## If something goes wrong

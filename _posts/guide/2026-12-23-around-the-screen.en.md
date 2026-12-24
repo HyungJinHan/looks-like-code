@@ -22,7 +22,7 @@ Use the menu at the bottom to move around. While you read a post, it also shows 
 
 ## Terminal
 
-On a computer, `Ctrl` + `` ` `` opens and closes it too. Type a command, or press the words on the screen to run them.
+On a computer, `Ctrl` + `` ` `` opens and closes it too. Type a command, or press the words on the screen to run them. Drag the top edge to change the height, and use the buttons at the top right to clear the screen or make it larger.
 
 | Command | What it does |
 | :-- | :-- |

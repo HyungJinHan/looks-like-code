@@ -3,7 +3,8 @@ import { T } from "@/components/ui/t";
 import { cn } from "@/lib/utils";
 
 type DetailHeaderProps = {
-  icon: ReactNode;
+  /** 없으면 그림 자리도 없다 */
+  icon?: ReactNode;
   name: ReactNode;
   meta: ReactNode[];
   description: ReactNode;
@@ -13,15 +14,17 @@ type DetailHeaderProps = {
 /** 확장 프로그램 상세 화면의 머리: 큰 그림, 이름, 간단한 정보, 버튼 */
 export function DetailHeader({ icon, name, meta, description, actions }: DetailHeaderProps) {
   return (
-    <header className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-4 pb-4 lg:items-center lg:gap-x-[26px] lg:gap-y-3.5 lg:pb-[22px]">
-      <div
-        className={cn(
-          "flex size-18 items-center justify-center overflow-hidden rounded-lg bg-selected lg:size-32",
-          actions && "lg:row-span-2",
-        )}
-      >
-        {icon}
-      </div>
+    <header className={cn("grid items-start gap-x-4 gap-y-4 pb-4 lg:items-center lg:gap-x-[26px] lg:gap-y-3.5 lg:pb-[22px]", icon && "grid-cols-[auto_1fr]")}>
+      {icon && (
+        <div
+          className={cn(
+            "flex size-18 items-center justify-center overflow-hidden rounded-lg bg-selected lg:size-32",
+            actions && "lg:row-span-2",
+          )}
+        >
+          {icon}
+        </div>
+      )}
       <div className={cn("min-w-0", actions && "lg:self-end")}>
         <h1 className="text-[23px] leading-[1.3] font-bold text-heading lg:text-[28px]">{name}</h1>
         {/* 항목마다 앞에 막대를 두고 21px 을 가린다. 줄이 바뀌어도 막대가 줄 끝이나 앞에 남지 않는다 */}
@@ -36,7 +39,7 @@ export function DetailHeader({ icon, name, meta, description, actions }: DetailH
         </div>
         <p className="text-[15px] leading-normal break-keep lg:text-base">{description}</p>
       </div>
-      {actions && <div className="col-span-2 flex flex-wrap gap-2 lg:col-span-1 lg:self-start">{actions}</div>}
+      {actions && <div className={cn("flex flex-wrap gap-2 lg:self-start", icon && "col-span-2 lg:col-span-1")}>{actions}</div>}
     </header>
   );
 }

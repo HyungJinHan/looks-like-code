@@ -5,6 +5,7 @@ import { GameButton } from "@/components/terminal/game-button";
 import { RunButton } from "@/components/terminal/run-button";
 import { T } from "@/components/ui/t";
 import { site } from "@/config/site";
+import { isTemplateSite } from "@/config/template";
 import { getHomePages, getPosts, toTexts } from "@/lib/posts";
 import { formatDate } from "@/lib/posts/date";
 import { HomeCode, POSTS_START } from "./home-code";
@@ -64,6 +65,14 @@ function Lens() {
         </span>
       ))}
       <span className="hidden items-center lg:flex">
+        {isTemplateSite && (
+          <>
+            <Divider />
+            <Link href="/admin/" className={LENS}>
+              <T k="글 관리 체험" />
+            </Link>
+          </>
+        )}
         <Divider />
         <RunButton />
       </span>

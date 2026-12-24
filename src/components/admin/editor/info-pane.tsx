@@ -39,7 +39,7 @@ export function InfoPane({ document, focusOn, isAddressFixed, onChange, onCover 
     onChange({ categories: names });
   };
   return (
-    <div ref={box} className="thin-scroll h-full overflow-x-hidden overflow-y-auto px-5 pt-4 pb-8 lg:px-6 lg:pt-[18px]">
+    <div ref={box} className="h-full overflow-x-hidden overflow-y-auto px-5 pt-4 pb-8 lg:px-6 lg:pt-[18px]">
       <TextField label={t("제목")} placeholder={t("글 제목")} value={title} onValue={(value) => onChange({ title: value })} />
       <TextField
         label={t("설명")}

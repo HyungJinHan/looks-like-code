@@ -16,6 +16,9 @@ export const STATUS = {
   fail: { label: "실패", color: "text-hash", dot: "bg-current" },
 };
 
+/** 한 줄로 줄인 상태 */
+export type Status = { state: keyof typeof STATUS; text: string };
+
 /** 진행 상황의 앞에 붙는 동그라미 */
 export const Dot = ({ className }: { className?: string }) => <span aria-hidden="true" className={cn("size-[9px] shrink-0 rounded-full border-[1.5px] border-current", className)} />;
 

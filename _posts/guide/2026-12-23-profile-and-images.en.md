@@ -23,6 +23,7 @@ Edit [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_
 {: file="src/config/profile.json" }
 
 - `links` become buttons in the order you write them. Leave the name empty and the site name and icon, such as GitHub or LinkedIn, are filled in for you.
+- Leave `avatar` empty to show the About page and share image without a photo. The profile menu shows a person icon instead. In the post manager, press **Remove photo**.
 - Leave `email` empty to hide the email button. If you fill it in, anyone can see it.
 
 ## Introduction

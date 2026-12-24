@@ -48,7 +48,7 @@ function SkillPicker({ request, onSubmit, onClose }: SkillPickerProps) {
       <div className="flex min-h-0 flex-1 flex-col px-4 pt-3.5 pb-2.5 lg:px-5 lg:pt-1 lg:pb-3">
         <p className="text-[13px] text-text-dim">{t("넣을 아이콘. 누르면 순서를 바꾸거나 뺄 수 있습니다")}</p>
         {ids.length ? (
-          <div role="group" aria-label={t("넣을 아이콘")} className="thin-scroll mt-1.5 mb-2 -ml-1 flex max-h-[204px] shrink-0 flex-wrap gap-1 overflow-y-auto">
+          <div role="group" aria-label={t("넣을 아이콘")} className="mt-1.5 mb-2 -ml-1 flex max-h-[204px] shrink-0 flex-wrap gap-1 overflow-y-auto">
             {ids.map((id, index) => (
               <button
                 key={id}
@@ -90,7 +90,7 @@ function SkillPicker({ request, onSubmit, onClose }: SkillPickerProps) {
           onChange={(event) => setQuery(event.target.value)}
           className={cn(FIELD, "mt-1.5 mb-2 h-11 shrink-0 lg:h-8")}
         />
-        <div role="group" aria-label={t("아이콘")} className="thin-scroll grid min-h-0 flex-1 grid-cols-2 content-start gap-0.5 overflow-y-auto lg:grid-cols-3">
+        <div role="group" aria-label={t("아이콘")} className="grid min-h-0 flex-1 grid-cols-2 content-start gap-0.5 overflow-y-auto lg:grid-cols-3">
           {found.map(({ id, name }) => (
             <button
               key={id}

@@ -9,7 +9,7 @@ type YoutubePaneProps = { address: string; id: string | null; onChange: (address
 export const YoutubePane = ({ address, id, onChange }: YoutubePaneProps) => {
   const { t } = useTranslation();
   return (
-    <div className="thin-scroll min-h-0 flex-1 overflow-y-auto p-4 lg:p-5">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 lg:p-5">
       <label className="block text-[13px] text-text-dim">
         {t("영상 주소")}
         <input

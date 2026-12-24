@@ -45,7 +45,7 @@ export function PostSidebar({ target, posts, drafts, onNew }: PostSidebarProps) 
         <div aria-hidden="true" className="px-4 pt-0.5 pb-1 text-[13px] font-bold">
           posts
         </div>
-        <nav aria-label={t("글")} className="thin-scroll hover-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-2">
+        <nav aria-label={t("글")} className="hover-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-2">
           {/* 새 글은 카테고리를 정하기 전일 수 있어 폴더 위에 둔다 */}
           {created.map((item) => (
             <PostLink key={item.id} {...item} current={item.id === target.id} indent={ROOT_INDENT} isPrivate />

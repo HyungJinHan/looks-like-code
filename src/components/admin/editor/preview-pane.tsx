@@ -51,7 +51,7 @@ export function PreviewPane({ source, head, foot, calendar, caret, pointed, toOp
   }, [isReady, toOpen]);
 
   return (
-    <div ref={scroller} className="thin-scroll h-full overflow-x-hidden overflow-y-auto px-5 pt-[18px] pb-10 lg:px-7 lg:pt-[22px]">
+    <div ref={scroller} className="h-full overflow-x-hidden overflow-y-auto px-5 pt-[18px] pb-10 lg:px-7 lg:pt-[22px]">
       {head}
       {preview?.error && (
         <p role="alert" className="mt-4 rounded-md border border-hash/50 px-3.5 py-2.5 text-sm text-hash">

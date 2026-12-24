@@ -18,7 +18,7 @@ export const ConfirmDialog = ({ confirm, onClose }: { confirm: Confirm | null; o
           <AlertDialog.Content className="flex max-h-[92dvh] w-full max-w-[400px] flex-col rounded-lg border border-field-line bg-widget p-5 text-text shadow-[0_8px_28px_rgb(0_0_0/.4)] outline-none data-[state=open]:animate-pop-in">
             <AlertDialog.Title className="font-bold text-text-strong">{confirm?.title}</AlertDialog.Title>
             <AlertDialog.Description className="mt-2 mb-[18px] text-sm leading-relaxed">{confirm?.description}</AlertDialog.Description>
-            {confirm?.detail && <div className="thin-scroll -mt-1 mb-[18px] min-h-0 overflow-y-auto">{confirm.detail}</div>}
+            {confirm?.detail && <div className="-mt-1 mb-[18px] min-h-0 overflow-y-auto">{confirm.detail}</div>}
             <div className={cn("flex shrink-0 justify-end gap-2", confirm?.detail && "max-lg:*:flex-1")}>
               <AlertDialog.Cancel className={cn(buttonStyle("outline"), "h-11 text-sm")}>{t("취소")}</AlertDialog.Cancel>
               <AlertDialog.Action onClick={confirm?.run} className={cn(buttonStyle(), "h-11 bg-danger text-sm")}>
