@@ -1,3 +1,4 @@
+import { basePath } from "./base-path";
 import { deployment } from "./deployment";
 
 /**
@@ -16,14 +17,18 @@ export const template = {
 /** 템플릿을 설명하는 사이트인지. 다른 저장소에서는 릴리스 노트와 문의하기 화면이 빠진다 */
 export const isTemplateSite = deployment.repo.toLowerCase() === template.repo.toLowerCase();
 
+/** 설명 사이트로 가는 주소의 앞부분. 설명 사이트 자신은 자기 화면을 열어, 배포하기 전에 로컬에서도 확인할 수 있다 */
+export const templateBase = isTemplateSite ? basePath : template.site;
+
 export const templateLinks = {
-  releases: (version?: string) => `${template.site}/releases/${version ? `#v${version}` : ""}`,
+  home: `${templateBase}/`,
+  releases: (version?: string) => `${templateBase}/releases/${version ? `#v${version}` : ""}`,
   olderReleases: `https://github.com/${template.repo}/releases`,
   /** 해결된 것까지 */
   contacts: `https://github.com/${template.repo}/issues?q=is%3Aissue`,
-  starting: `${template.site}/posts/getting-started/`,
-  updating: `${template.site}/posts/updating/`,
+  starting: `${templateBase}/posts/getting-started/`,
+  updating: `${templateBase}/posts/updating/`,
   /** 내 블로그 주소와 계정을 함께 보내, 설명 글이 예시 대신 내 값을 보이게 한다 */
-  connecting: `${template.site}/posts/connecting-admin/${deployment.url && !isTemplateSite ? `?${new URLSearchParams({ blog: deployment.url, account: deployment.repo.split("/")[0] })}` : ""}`,
-  contact: (version: string) => `${template.site}/contact/?version=${version}`,
+  connecting: `${templateBase}/posts/connecting-admin/${deployment.url && !isTemplateSite ? `?${new URLSearchParams({ blog: deployment.url, account: deployment.repo.split("/")[0] })}` : ""}`,
+  contact: (version: string) => `${templateBase}/contact/?version=${version}`,
 };

@@ -7,7 +7,7 @@ import { MENU_ITEM } from "@/components/editor/nav-style";
 import { SettingsMenu, TemplateTitle } from "@/components/editor/settings-menu";
 import { Icon, type IconName } from "@/components/icons";
 import { CountBadge } from "@/components/ui/count-badge";
-import { template, templateLinks } from "@/config/template";
+import { templateLinks } from "@/config/template";
 import { cn } from "@/lib/utils";
 import { BOTTOM_SHEET, OVERLAY } from "./sheet-style";
 import { useTemplateNews } from "./template-news";
@@ -53,7 +53,7 @@ function HelpItems({ Close }: { Close: typeof Popover.Close | typeof Dialog.Clos
       <Close onClick={openNews} className={MENU_ITEM}>
         <Icon name="news" />{t("새 소식")}
       </Close>
-      <HelpLink icon="info" href={`${template.site}/`}>
+      <HelpLink icon="info" href={templateLinks.home}>
         {t("사용 안내")}
       </HelpLink>
       <HelpLink icon="talk" href={templateLinks.contact(installed)}>
