@@ -11,7 +11,8 @@ import { t } from "@/lib/i18n";
 import { compareVersions, particleOf } from "@/lib/template/versions";
 import type { Pick } from "@/lib/update/merge";
 import { clashKeys, isWorkflow, makePlan, mapFew, resolve, type Picks, type ReadBlob, type UpdateFile } from "@/lib/update/plan";
-import { createRemote, markUpdate, type Permission, type Remote } from "@/lib/update/remote";
+import { createRemote, markUpdate, type Applied, type Permission, type Remote } from "@/lib/update/remote";
+import { canRevert } from "@/lib/update/revert";
 
 export type Plan = {
   /** revert 는 업데이트하기 전으로 되돌린다 */
@@ -24,7 +25,12 @@ export type Plan = {
 };
 export type Progress = { kind: Plan["kind"]; from: string; to: string } & { step: "save" | DeployStep | "done"; failure?: { message: string; url?: string } };
 
-type Options = { isOpen: boolean; /** 체험할 때 볼 경우 */ sample?: string; installed: string; token: string; renew: () => Promise<string | null>; onExpire: () => void };
+/** 방금 끝난 일. 열려 있는 화면은 아직 그 앞 버전이다 */
+export type Finished = { kind: Plan["kind"]; to: string } & { /** 아직 축하하지 않았다 */ isNew: boolean };
+/** 저장소에 있는 템플릿. applied 는 되돌릴 수 있는 업데이트 */
+export type TemplateStatus = { current: string; latest: string; applied: Applied | null };
+
+type Options = { isOpen: boolean; /** 쓰고 있는 버전과 되돌리기를 보이는 화면이 열렸다 */ isStatusOpen: boolean; /** 체험할 때 볼 경우 */ sample?: string; installed: string; token: string; renew: () => Promise<string | null>; onExpire: () => void };
 
 const ALLOWED: Permission = { isAllowed: true };
 
@@ -64,7 +70,7 @@ async function readVersion(remote: Remote) {
 }
 
 /** 템플릿의 새 버전을 내 저장소에 넣는다. 다른 화면으로 옮겨도 이어지도록 글 관리 화면 전체에 하나만 둔다 */
-export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onExpire }: Options) {
+export function useTemplateUpdate({ isOpen, isStatusOpen, sample, installed, token, renew, onExpire }: Options) {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [picks, setPicks] = useState<Picks>({});
@@ -72,9 +78,13 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
   const [isLatest, setIsLatest] = useState(false);
   const [failure, setFailure] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const [finished, setFinished] = useState<Finished | null>(null);
+  const [status, setStatus] = useState<TemplateStatus | null>(null);
   const running = useRef<AbortController>(null);
   const latestToken = useRef(token);
   const remote = useRef<Remote>(null);
+  const openedSample = useRef<string>(undefined);
+  const isReverting = useRef(false);
   useEffect(() => {
     latestToken.current = token;
   }, [token]);
@@ -106,6 +116,7 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
     try {
       await remote.current!.follow(commit, (step) => show({ step }), signal);
       show({ step: "done" });
+      if (!signal.aborted) setFinished({ kind: first.kind, to: first.to, isNew: true });
     } catch (error) {
       if (signal.aborted) return;
       show({ failure: { message: fail(error), url: error instanceof DeployError ? error.url : undefined } });
@@ -127,24 +138,45 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
       const done: Progress = { kind: "update", from: applied.from, to: applied.to, step: "done" };
       // 저장소는 새 버전인데 열려 있는 화면은 이전 버전이다. 아직 만드는 중이거나 만들지 못했다
       if (compareVersions(current, installed) > 0) await follow(applied.commit, done, signal);
-      else setProgress(done);
+      else if (canRevert(applied)) setProgress(done);
+      else setIsLatest(true);
     } catch (error) {
       if (!signal.aborted) setFailure(fail(error));
     }
   });
+  /** 체험하는 저장소는 메모리에만 있어, 보던 경우가 그대로면 이어서 쓴다 */
+  const connect = async (name = openedSample.current) => {
+    if (remote.current && name === openedSample.current) return remote.current;
+    openedSample.current = name;
+    // 배포하는 파일에 체험용 코드가 들어가지 않게 조건을 여기에 바로 적는다
+    if (process.env.NEXT_PUBLIC_DEMO) remote.current = (await import("@/lib/update/sample")).createSample(name, installed);
+    else remote.current = createRemote(() => latestToken.current);
+    return remote.current;
+  };
   const isIdle = progress === null;
   const start = useEffectEvent(async () => {
-    if (!isIdle) return;
+    if (!isIdle || isReverting.current) return;
     running.current?.abort();
     const { signal } = (running.current = new AbortController());
-    // 배포하는 파일에 체험용 코드가 들어가지 않게 조건을 여기에 바로 적는다
-    if (process.env.NEXT_PUBLIC_DEMO) remote.current = (await import("@/lib/update/sample")).createSample(sample, installed);
-    else remote.current = createRemote(() => latestToken.current);
+    await connect(sample);
     if (!signal.aborted) await load(signal);
   });
   useEffect(() => {
     if (isOpen) queueMicrotask(start);
   }, [isOpen, sample, attempt]);
+
+  const check = useEffectEvent(async () => {
+    const source = await connect();
+    const [current, latest, applied] = await Promise.all([readVersion(source), source.latest(), source.applied()]);
+    return { current, latest, applied: applied?.to === current && canRevert(applied) ? applied : null };
+  });
+  useEffect(() => {
+    if (!isStatusOpen) return;
+    let isClosed = false;
+    // 확인하지 못하면 설치된 버전만 보인다
+    queueMicrotask(() => void check().then((next) => !isClosed && setStatus(next), () => {}));
+    return () => void (isClosed = true);
+  }, [isStatusOpen, finished?.kind, finished?.to]);
 
   // 권한을 허용하고 돌아오면 이어서 할 수 있게 한다
   const needsPermission = plan?.permission.isAllowed === false;
@@ -185,16 +217,19 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
 
   const revert = async () => {
     clear();
+    isReverting.current = true;
     running.current?.abort();
     const { signal } = (running.current = new AbortController());
     try {
-      const next = await planRevert(remote.current!);
+      const next = await planRevert(await connect());
       if (signal.aborted) return;
       setPlan(next);
       // 업데이트한 뒤에 같은 줄을 고쳤으면 골라야 한다
       if (next.permission.isAllowed && !next.files.some((file) => clashKeys(file).length)) await send(next, {});
     } catch (error) {
       if (!signal.aborted) setFailure(fail(error));
+    } finally {
+      isReverting.current = false;
     }
   };
 
@@ -206,6 +241,11 @@ export function useTemplateUpdate({ isOpen, sample, installed, token, renew, onE
     isLatest,
     isRunning,
     failure,
+    status,
+    finished,
+    /** 폭죽은 한 번만 터뜨린다 */
+    celebrated: () => setFinished((last) => last && { ...last, isNew: false }),
+    dismiss: () => setFinished(null),
     /** 아직 고르지 않은 곳의 수 */
     remaining: plan ? plan.files.flatMap(clashKeys).filter((key) => !picks[key]).length : 0,
     pick: (key: string, value: Pick) => setPicks((last) => ({ ...last, [key]: value })),

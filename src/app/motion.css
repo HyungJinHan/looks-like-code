@@ -236,6 +236,43 @@
   transition: grid-template-rows 0.22s ease, opacity 0.22s ease, visibility 0s;
 }
 
+/* 업데이트가 끝났을 때의 폭죽. 휴대폰에서는 상자가 화면을 다 차지해 아래쪽으로 터진다 */
+.confetti {
+  --x: calc(var(--side) * (24px - var(--out) * 114px));
+  --y: calc(65px + var(--down) * 55px);
+  position: absolute;
+  top: 100%;
+  opacity: 0;
+  animation: confetti linear both;
+}
+
+@media (width >= 64rem) {
+  .confetti {
+    --x: calc(var(--side) * var(--out) * 290px);
+    --y: calc(var(--down) * 217px);
+    top: 55%;
+  }
+}
+
+@keyframes confetti {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  4%,
+  70% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(calc(var(--x) * 0.8), var(--y)) rotate(calc(var(--turn) * 0.4));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + var(--fall))) rotate(var(--turn)) scale(0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

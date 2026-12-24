@@ -1,12 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, MarkdownIcon } from "@/components/icons";
 import { isRemovalKind, type Change } from "@/lib/admin/changes";
 import { pick, unpick } from "@/lib/admin/picks";
 import { changesPath } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
+import { ListSection } from "./list-section";
 
 const KIND = {
   new: { label: "새 글", color: "text-code" },
@@ -35,32 +35,28 @@ type GroupProps = Omit<ChangeListProps, "picked"> & { name: string; isPicked?: b
 
 function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
   const { t } = useTranslation();
-  const id = useId();
-  const [isOpen, setIsOpen] = useState(true);
   const move = isPicked ? unpick : pick;
   return (
-    <section aria-label={name} className="pb-1">
-      <div className="flex h-11 items-center pr-4 transition-colors hover:bg-hover lg:h-7 lg:pr-3">
-        <h2 className="h-full min-w-0 flex-1 text-[15px] lg:text-[13px]">
-          <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setIsOpen(!isOpen)} className="flex size-full items-center gap-1.5 pl-3 lg:pl-2">
-            <Icon name="chevron" size={14} className={cn("shrink-0 text-text-dim transition-transform", isOpen && "rotate-90")} />
-            {name}
-          </button>
-        </h2>
-        {changes.length > 0 && (
-          <button
-            type="button"
-            aria-label={isPicked ? t("모두 빼기") : t("모두 담기")}
-            title={isPicked ? t("모두 빼기") : t("모두 담기")}
-            onClick={() => move(changes)}
-            className="flex size-11 items-center justify-center rounded text-text-strong transition-colors hover:bg-field-line lg:mr-1 lg:size-[26px]"
-          >
-            <Icon name={isPicked ? "minus" : "plus"} size={15} />
-          </button>
-        )}
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-selected px-1.5 text-xs leading-none text-text-strong tabular-nums lg:h-4 lg:min-w-4 lg:px-1 lg:text-[11px]">{changes.length}</span>
-      </div>
-      <ul id={id} hidden={!isOpen}>
+    <ListSection
+      name={name}
+      side={
+        <>
+          {changes.length > 0 && (
+            <button
+              type="button"
+              aria-label={isPicked ? t("모두 빼기") : t("모두 담기")}
+              title={isPicked ? t("모두 빼기") : t("모두 담기")}
+              onClick={() => move(changes)}
+              className="flex size-11 items-center justify-center rounded text-text-strong transition-colors hover:bg-field-line lg:mr-1 lg:size-[26px]"
+            >
+              <Icon name={isPicked ? "minus" : "plus"} size={15} />
+            </button>
+          )}
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-selected px-1.5 text-xs leading-none text-text-strong tabular-nums lg:h-4 lg:min-w-4 lg:px-1 lg:text-[11px]">{changes.length}</span>
+        </>
+      }
+    >
+      <ul>
         {changes.map((change) => {
           const { label, color } = KIND[change.kind];
           const isCurrent = change.id === current;
@@ -104,6 +100,6 @@ function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
           );
         })}
       </ul>
-    </section>
+    </ListSection>
   );
 }

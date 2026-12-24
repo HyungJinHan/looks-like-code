@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { usePicks } from "@/hooks/use-drafts";
 import { usePlan } from "@/hooks/use-plan";
 import type { usePublish } from "@/hooks/use-publish";
+import type { useTemplateUpdate } from "@/hooks/use-template-update";
 import { isSetting, type Change } from "@/lib/admin/changes";
 import { isPicked } from "@/lib/admin/picks";
 import { findRevertible } from "@/lib/admin/uploads";
@@ -21,6 +22,7 @@ import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
 import { MobileNav } from "../mobile-nav";
+import { TemplateSection } from "../update/template-section";
 import { ChangeList } from "./change-list";
 import { Differences } from "./diff-view";
 import { LinkNotice, StaleNotice } from "./notices";
@@ -39,12 +41,14 @@ type ChangesScreenProps = {
   account: Account;
   editPath?: string;
   publisher: ReturnType<typeof usePublish>;
+  updater: ReturnType<typeof useTemplateUpdate>;
+  installed: string;
   refresh: (token: string) => Promise<RepoFile[]>;
   onExpire: () => void;
 };
 
 /** 담은 것을 한꺼번에 올린다. 담은 것이 없으면 보고 있는 것 하나만 올린다. 쓰다 만 다른 글이 함께 올라가지 않는다 */
-export function ChangesScreen({ id, changes, posts, token, account, editPath, publisher, refresh, onExpire }: ChangesScreenProps) {
+export function ChangesScreen({ id, changes, posts, token, account, editPath, publisher, updater, installed, refresh, onExpire }: ChangesScreenProps) {
   const { t } = useTranslation();
   const { uploads, isSaving, publish, revert } = publisher;
   const picks = usePicks();
@@ -111,6 +115,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
           )}
           {uploads.length > 0 && <div className={cn("px-4 pb-[18px] lg:hidden", !change && "pt-4")}>{steps}</div>}
           <ChangeList changes={changes} picked={picked} current={change?.id} onUndo={undo} />
+          <TemplateSection updater={updater} installed={installed} onAsk={setConfirm} />
         </div>
         <div className="lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
           {change && (
