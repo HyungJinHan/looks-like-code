@@ -1,6 +1,6 @@
 import type { Release } from "@/lib/releases";
 
-/** version.json 의 내용. 새 버전이 있는지 볼 때는 이것만 받는다 */
+/** version.json 의 내용. 새 버전이 있는지 볼 때는 이것만 받는다. 개수는 1.3.1 까지의 블로그가 알림에 쓴다 */
 export type VersionInfo = { version: string; added: number; fixed: number };
 
 const numbers = (version: string) => version.split(".").map(Number);
