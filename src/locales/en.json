@@ -10,7 +10,7 @@
   "터미널": "Terminal",
   "글 관리": "Post manager",
   "새 버전 알림": "New version notices",
-  "템플릿이 바뀌면 글 관리에서 알려 줘요. 큰 변화는 창으로, 작은 고침은 구석의 알림으로 보여요.": "The post manager tells you when the template changes. Big changes open a window, small fixes show a notice in the corner.",
+  "템플릿이 바뀌면 글 관리에서 알려 줘요. 큰 변화는 창으로, 작은 고침은 구석의 알림으로 보여요. 업데이트할 때까지 톱니에 숫자가 붙어 있어요.": "The post manager tells you when the template changes. Big changes open a window, small fixes show a notice in the corner. A number stays on the gear until you update.",
   "보고 있는 글이 수정되었습니다": "The post you are reading was updated",
   "새 글이 올라왔습니다": "New posts are up",
   "글과 폴더 보기": "List posts and folders",

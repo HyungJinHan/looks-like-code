@@ -57,7 +57,7 @@ function Group({ name, changes, isPicked, current, onUndo }: GroupProps) {
             <Icon name={isPicked ? "minus" : "plus"} size={15} />
           </button>
         )}
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-selected px-1.5 text-xs text-text-strong tabular-nums lg:h-[18px] lg:min-w-[18px] lg:text-[11px]">{changes.length}</span>
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-selected px-1.5 text-xs leading-none text-text-strong tabular-nums lg:h-4 lg:min-w-4 lg:px-1 lg:text-[11px]">{changes.length}</span>
       </div>
       <ul id={id} hidden={!isOpen}>
         {changes.map((change) => {

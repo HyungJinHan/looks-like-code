@@ -4,6 +4,7 @@ import { RadioGroup } from "radix-ui";
 import { useId, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
+import { CountBadge } from "@/components/ui/count-badge";
 import { Menu } from "@/components/ui/menu";
 import { site } from "@/config/site";
 import { template } from "@/config/template";
@@ -18,7 +19,7 @@ const SYSTEMS: Record<RootData["osChoice"], string> = { auto: "자동", mac: "�
 
 type SettingsMenuProps = {
   className: string;
-  /** 새 버전이 있으면 톱니에 점을 찍는다 */
+  /** 새 버전이 있으면 톱니에 1 을 붙인다 */
   hasNews?: boolean;
   /** 쓰고 있는 템플릿 버전 */
   version: string;
@@ -34,12 +35,12 @@ export const SettingsMenu = ({ className, hasNews, version, children }: Settings
       label={hasNews ? t("설정, 새 버전 있음") : t("설정")}
       tip={t("설정")}
       side="right"
-      className={cn(className, "data-[state=open]:text-text-strong")}
+      className={cn(className, "relative data-[state=open]:text-text-strong")}
       icon={
-        <span className="relative">
+        <>
           <Icon name="settings" size={22} />
-          {hasNews && <NewsDot />}
-        </span>
+          {hasNews && <CountBadge count={1} />}
+        </>
       }
       width="w-[330px]"
     >
@@ -72,8 +73,6 @@ export const TemplateTitle = ({ version }: { version: string }) => (
     <span className="font-mono">v{version}</span>
   </div>
 );
-
-export const NewsDot = () => <span aria-hidden="true" className="absolute -top-px -right-px size-2 rounded-full bg-syntax-number" />;
 
 type ChoiceName = "themeChoice" | "color" | "osChoice";
 type ChoiceProps<K extends ChoiceName> = {
