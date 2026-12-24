@@ -37,7 +37,7 @@ npm run dev
 
 http://localhost:4871 에서 봅니다. 글 관리(`/admin/`)는 로그인하지 않고 써 볼 수 있습니다. 업로드해도 파일과 GitHub는 바뀌지 않습니다.
 
-배포할 때와 똑같은 결과를 보려면 `npm run dev`를 끄고 `npm run preview`를 실행합니다.
+배포할 때와 똑같은 결과를 보려면 `npm run preview`를 실행하고 http://localhost:4872 를 엽니다.
 
 ## 바꾸는 곳
 
