@@ -79,6 +79,6 @@ export const HomeCode = ({ lens }: { lens: ReactNode }) => (
       </Mark>
     </CodeLine>
     <CodeLine number={INTRO.length + 2} />
-    <Avatar src={site.logo} className="absolute top-[34px] right-3 size-24 max-sm:hidden" />
+    <Avatar src={site.logo} className="absolute top-[34px] right-3 size-24 max-sm:hidden [&>img]:size-[78%]" />
   </div>
 );

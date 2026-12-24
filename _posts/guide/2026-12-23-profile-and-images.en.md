@@ -23,6 +23,7 @@ Edit [profile.json]({{site.repo}}/blob/main/src/config/profile.json){: target="_
 {: file="src/config/profile.json" }
 
 - `links` become buttons in the order you write them. Leave the name empty and the site name and icon, such as GitHub or LinkedIn, are filled in for you.
+- When you choose a photo under **About** in the post manager, the **Position your profile photo** window opens. Drag the photo to move it, and use the slider to change its size. Animated GIFs are used as they are.
 - Leave `avatar` empty to show the About page and share image without a photo. The profile menu shows a person icon instead. In the post manager, press **Remove photo**.
 - Leave `email` empty to hide the email button. If you fill it in, anyone can see it.
 
@@ -67,6 +68,6 @@ Give your images exactly the names below and open [Upload to the assets/img fold
 | File | Size | Where it is used |
 | :-- | :-- | :-- |
 | `logo.png` | 500×500 | Logo on the home page |
-| `profile.png` | 400×400 | Profile photo |
+| `profile.png` | 400×400 | Profile photo. The profile menu shows it in a circle, so the corners are cut off |
 
 If you still see the old image, your browser or messenger is remembering it. It changes after a while.
