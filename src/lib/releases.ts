@@ -29,6 +29,21 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.0",
+    date: "2026-12-25",
+    title: "업데이트 끝난 뒤의 안내와 되돌리기",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "업데이트가 끝나면 알림", text: "업데이트가 끝나면 화면 위에 알림과 폭죽이 나와요. 바로 새로고침해서 새 버전으로 열 수 있어요." },
+          { title: "변경 사항에서 되돌리기", text: "쓰고 있는 템플릿 버전이 «변경 사항»에 나와요. 업데이트한 뒤 7일 동안은 여기에서 이전 버전으로 되돌릴 수 있어요." },
+        ],
+      },
+      { kind: "fix", items: [{ text: "업데이트 화면을 벗어나면 되돌리기 버튼을 다시 찾을 수 없던 문제" }] },
+    ],
+  },
+  {
     version: "1.2.1",
     date: "2026-12-25",
     title: "업데이트에서 안 쓰는 사진 빼기",

@@ -26,6 +26,7 @@ import { EditScreen } from "./editor/edit-screen";
 import { ListScreen } from "./list-screen";
 import { useTemplateNews } from "./news/template-news";
 import { PostList } from "./post-list";
+import { DoneToast } from "./update/done-toast";
 import { UpdateScreen } from "./update/update-screen";
 
 type AdminHomeProps = {
@@ -67,7 +68,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
   const publisher = usePublish({ posts: saved, token: session.token, renew, refresh, onContent: changeContent, onExpire: expire });
   const isUpdate = route.screen === "update";
   const { installed } = useTemplateNews();
-  const updater = useTemplateUpdate({ isOpen: isUpdate, sample: isUpdate ? route.sample : undefined, installed, token: session.token, renew, onExpire: expire });
+  const updater = useTemplateUpdate({ isOpen: isUpdate, isStatusOpen: route.screen === "changes", sample: isUpdate ? route.sample : undefined, installed, token: session.token, renew, onExpire: expire });
   const rows = toRows(posts, drafts);
   const untouched = rows.filter(({ id, sha, changed }) => !changed && samples.some((file) => file.path === id && file.sha === sha));
   const [lastId, setLastId] = useState<string>();
@@ -153,10 +154,14 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           account={account}
           editPath={last && editPath(last)}
           publisher={publisher}
+          updater={updater}
+          installed={installed}
           refresh={refresh}
           onExpire={expire}
         />
       )}
+      {/* 글을 쓰는 중에는 미룬다 */}
+      {updater.finished && !target && <DoneToast finished={updater.finished} onCelebrated={updater.celebrated} onClose={updater.dismiss} />}
     </>
   );
 }

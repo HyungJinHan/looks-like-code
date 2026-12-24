@@ -173,12 +173,14 @@
   "_posts/guide/2026-12-23-updating.en.md": [
     "3ab7e4397ed5825b229e0ca21b10374ed9667bf7",
     "c437776c2fad11645e470e200f4db9046b39a1fe",
-    "dfa4d4d60ac0327a6f5c589cc34390546b61781c"
+    "dfa4d4d60ac0327a6f5c589cc34390546b61781c",
+    "c5f11b7e8f8dc3511e23344bc8bb2bb4882b6c89"
   ],
   "_posts/guide/2026-12-23-updating.ja.md": [
     "99785d9e65f6afdc6ced90c03a8ed0390859d6b2",
     "e4207a79a9bb564484ff6d2a937692ea25be06d4",
-    "f670706576301a6d340eeec35cbe73dfd4a214f2"
+    "f670706576301a6d340eeec35cbe73dfd4a214f2",
+    "88adc3d110728be1ac54a8da524bae104ecee176"
   ],
   "_posts/guide/2026-12-23-updating.md": [
     "c4643497529945e0188fa846ae6b8445cbd8175e",
@@ -187,16 +189,20 @@
     "f414d21f9a65d277abd45ca208f225132057f888",
     "b0b662103a993e637810528f91d838db661b6348",
     "a657eea37d2376e112739904e73bc9e94c5969cf",
-    "a84d4b41ecacd19449d000dc61ce5e9536e78130"
+    "a84d4b41ecacd19449d000dc61ce5e9536e78130",
+    "f462ce987f22e1413317ab7355dfb81109b3287c"
   ],
   "_posts/guide/2026-12-24-what-you-can-do.en.md": [
-    "76e374ecf7c10b835c79ed64f5ffef34f8edb413"
+    "76e374ecf7c10b835c79ed64f5ffef34f8edb413",
+    "6a90242e7385d00c329f4fcc29f1ecb02335a143"
   ],
   "_posts/guide/2026-12-24-what-you-can-do.ja.md": [
-    "33e70c4d8b139d12d9361ec254c062da71333072"
+    "33e70c4d8b139d12d9361ec254c062da71333072",
+    "3a1a51c4aa0f2c594f0f4cf49597081663b7f753"
   ],
   "_posts/guide/2026-12-24-what-you-can-do.md": [
-    "fc9a22ca5cc4c64ad3470702129c88a75d254fe7"
+    "fc9a22ca5cc4c64ad3470702129c88a75d254fe7",
+    "206b56c0209de8eb0dba1165bfa3dcf1614e3782"
   ],
   "_posts/sample/2026-12-21-code-math-diagram.en.md": [
     "2bb507094f91b68b9678c21b49da84334bc941d8"
