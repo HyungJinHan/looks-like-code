@@ -32,6 +32,7 @@ On a computer, `Ctrl` + `` ` `` opens and closes it too. Type a command, or pres
 | `grep word` | Find posts by title |
 | `theme` | Switch between light and dark |
 | `whoami` | About the blog's owner |
+| `credits` | The template behind the blog, with its GitHub link |
 | `game` | Play a game |
 | `clear` | Clear the screen |
 

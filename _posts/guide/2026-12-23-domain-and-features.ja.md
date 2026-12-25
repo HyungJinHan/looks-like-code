@@ -60,7 +60,7 @@ Cloudflare では、**Proxy status** を **DNS only**(灰色の雲)にします�
 
 ### 閲覧数
 
-オンにすると、記事ごとに閲覧数が表示されます。数えるのは [myhits](https://myhits.vercel.app){: target="_blank" } です。ブログや記事のアドレスが変わると、最初から数え直します。
+オンにすると、記事ごとに閲覧数が表示されます。数えるのは [myhits](https://myhits.vercel.app){: target="_blank" } です。ブログや記事のアドレスが変わると、最初から数え直します。使っていたブログのアドレスを変えたときは、`blog.config.json` の `viewCounter` の下に `"viewCounterUrl": "https://前のアドレス",` と書くと、それまでの数を引き継ぎます。
 
 ### 広告
 

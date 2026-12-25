@@ -19,6 +19,12 @@ describe("parseFrontMatter", () => {
     expect(read("author: [a, b]")).toBeUndefined();
   });
 
+  it("카테고리는 공개할 때만 있어야 한다", () => {
+    const empty = head.replace("[Other]", "[]");
+    expect(parseFrontMatter(`---\n${empty}\npublished: false\n---\n`, "a.md")?.data.categories).toEqual([]);
+    expect(() => parseFrontMatter(`---\n${empty}\n---\n`, "a.md")).toThrow("categories");
+  });
+
   it("빠진 값이 있으면 어느 글인지 알려 준다", () =>
     expect(() => parseFrontMatter("---\ntitle: 제목\n---\n", "a.md")).toThrow("a.md"));
 });

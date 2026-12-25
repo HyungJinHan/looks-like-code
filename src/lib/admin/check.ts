@@ -24,8 +24,7 @@ function checkInfo({ title, description, slug, categories, tags, published }: Po
   const twins = posts.filter((post) => post.file !== file && parseFileName(post.file)?.slug.toLowerCase() === slug.toLowerCase());
   const twin = twins.find((post) => !isKept || (published && post.status === "published"));
   if (twin) problems.push(t("«{{title}}» 글이 같은 주소를 쓰고 있습니다.", { title: twin.title }));
-  // 비공개 글도 블로그를 만들 때 머리말을 읽는다
-  const names = categories.length ? categories : [""];
+  const names = categories.length ? categories : published ? [""] : [];
   if (names.some((name) => !slugify(name))) problems.push(t("카테고리를 적어 주세요. 큰 카테고리부터 채웁니다."));
   if (tags.some((tag) => !slugify(tag))) problems.push(t("기호로만 된 태그는 쓸 수 없습니다."));
   if (published && !description) problems.push(t("설명을 적어 주세요."));
