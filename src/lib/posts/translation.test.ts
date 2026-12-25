@@ -8,6 +8,11 @@ import { findPost } from "./find";
 import { originalPath, parseTranslationName } from "./translation";
 
 vi.mock("server-only", () => ({}));
+// 한 언어만 쓰는 블로그에서도 번역을 확인한다
+vi.mock("../../../blog.config.json", async (original) => {
+  const { default: config } = await original<{ default: typeof import("../../../blog.config.json") }>();
+  return { default: { ...config, site: { ...config.site, languages: ["ko", "en", "ja"] } } };
+});
 
 const home = process.cwd();
 let folder: string;

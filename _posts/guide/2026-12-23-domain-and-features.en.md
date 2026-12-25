@@ -60,7 +60,7 @@ The blog decides how posts are matched, and the language and colors. Colors can 
 
 ### View counts
 
-When this is on, every post shows its view count. [myhits](https://myhits.vercel.app){: target="_blank" } does the counting. If the address of the blog or a post changes, its count starts again from zero.
+When this is on, every post shows its view count. [myhits](https://myhits.vercel.app){: target="_blank" } does the counting. If the address of the blog or a post changes, its count starts again from zero. If you changed the address of your blog, add `"viewCounterUrl": "https://old-address",` under `viewCounter` in `blog.config.json` to keep the numbers you had.
 
 ### Ads
 
