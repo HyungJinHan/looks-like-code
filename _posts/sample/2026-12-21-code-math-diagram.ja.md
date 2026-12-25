@@ -1,37 +1,62 @@
 ---
 title: "コード、数式、グラフ"
-description: "コードの色分けと数式、Mermaid のグラフがどう見えるか"
+description: "コード、数式、Mermaid のグラフの書き方と見え方"
 ---
+
+**このように書くと**のボックスの内容を書くと、すぐ下のように表示されます。そのままコピーして自分の記事に貼り付けても構いません。
 
 ## コード
 
-言語を書くと色が付きます。ファイル名も付けられます。
+バッククォート(`)3 つで囲み、最初の行に言語を書きます。すぐ下の行にファイル名も付けられます。
+
+````markdown
+```ts
+export const add = (a: number, b: number) => a + b;
+```
+{: file="add.ts" }
+````
+{: file="このように書くと" }
 
 ```ts
-export function binarySearch(numbers: number[], target: number) {
-  let [low, high] = [0, numbers.length - 1];
-  while (low <= high) {
-    const middle = (low + high) >> 1;
-    if (numbers[middle] === target) return middle;
-    if (numbers[middle] < target) low = middle + 1;
-    else high = middle - 1;
-  }
-  return -1;
-}
+export const add = (a: number, b: number) => a + b;
 ```
-{: file="binary-search.ts" }
+{: file="add.ts" }
 
 ## 数式
 
-ファイルの先頭に `math: true` を書きます。
+中央に大きく表示するには、`$$` で囲み、上下を 1 行ずつ空けます。文の中では `$` 1 つで囲みます。
+
+```markdown
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+
+文の中では $a^2 + b^2 = c^2$ のように書きます。
+```
+{: file="このように書くと" }
 
 $$
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
 $$
 
+文の中では $a^2 + b^2 = c^2$ のように書きます。
+
+> 数式は、**記事の情報**で**数式を使う**をオンにすると表示されます。ファイルで書くときは、ファイルの先頭に `math: true` を書きます。
+{: .prompt-info }
+
 ## グラフ
 
-ファイルの先頭に `mermaid: true` を書きます。
+コードと同じように囲み、言語の場所に `mermaid` と書きます。
+
+````markdown
+```mermaid
+graph LR
+  A[記事を書く] --> B[main にコミット]
+  B --> C[チェックとビルド]
+  C --> D[ブログに表示]
+```
+````
+{: file="このように書くと" }
 
 ```mermaid
 graph LR
@@ -39,3 +64,18 @@ graph LR
   B --> C[チェックとビルド]
   C --> D[ブログに表示]
 ```
+
+> グラフは、**記事の情報**で**図を使う**をオンにすると表示されます。ファイルで書くときは、ファイルの先頭に `mermaid: true` を書きます。
+{: .prompt-info }
+
+## ほかに入れられるもの
+
+上の 3 つは一部です。コードは `java`、`python`、`sql` などほかの言語も使え、グラフはフローチャートのほかにも[いろいろな種類](https://mermaid.js.org/intro/){: target="_blank" }を描けます。次のようなものもあります。
+
+- **文字**: 見出し、太字、色で強調、取り消し線、リンク
+- **リスト**: 番号付きリスト、やることリスト、用語の説明
+- **ボックス**: 引用、案内ボックス、折りたたみ、表
+- **画像**: サイズを決めた画像、キャプション付き画像、テーマ別の画像
+- **勉強用**: 穴埋め、脚注
+
+覚えなくても大丈夫です。記事の管理で本文を書いているとき、行の先頭か空白の後ろで **`/`** を押すと一覧が開き、選ぶとすぐに入ります。`/表` のように続けて入力すると、すぐに探せます。**構文**タブには、形と例がすべてあります。詳しくは[記事の管理で記事を書く]({{site.url}}/posts/writing-in-admin/)にあります。
