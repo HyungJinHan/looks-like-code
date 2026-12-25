@@ -48,7 +48,7 @@ New posts start as private. Press **Save as private** to save a post to GitHub w
 
 Press a post in the list to edit it, or the trash can to delete it. Either way, the blog changes only after you press **Upload** or **Delete** in **Changes**. Until then, you can undo it.
 
-Deleted posts and earlier versions stay in the commit history on GitHub. If you delete a post that has translation files, they are deleted too.
+Deleted posts and earlier versions stay in the commit history on GitHub. **Commit history** at the bottom of **Changes** lists the 15 most recent commits. Press one to see what changed on GitHub. If you delete a post that has translation files, they are deleted too.
 
 ## Change About and blog settings
 
