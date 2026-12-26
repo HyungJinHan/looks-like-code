@@ -100,7 +100,7 @@ Cloudflare라면 **Proxy status**는 **DNS only**(회색 구름)로 둡니다.
 
 ## 검색에 나오게 하기
 
-사이트맵(`/sitemap.xml`)과 RSS(`/feed.xml`)는 저절로 만들어집니다. 검색 엔진에 블로그를 알려 주기만 하면 됩니다.
+사이트맵(`/sitemap.xml`)과 RSS(`/rss.xml`)는 저절로 만들어집니다. 검색 엔진에 블로그를 알려 주기만 하면 됩니다.
 
 - **구글**: [Search Console](https://search.google.com/search-console){: target="_blank" }에 주소를 등록합니다. **HTML 태그**로 받은 줄을 **블로그 설정**의 **구글 검색 확인**에 그대로 붙여넣고 적용합니다. 확인되면 사이트맵 주소를 제출합니다.
 - **네이버**: [서치어드바이저](https://searchadvisor.naver.com){: target="_blank" }에 주소를 등록합니다. **HTML 태그**로 받은 줄을 **블로그 설정**의 **네이버 검색 확인**에 그대로 붙여넣고 적용합니다. 확인되면 사이트맵과 RSS 주소를 제출합니다.

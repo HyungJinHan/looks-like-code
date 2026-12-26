@@ -93,7 +93,7 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 
 ## 検索に表示されるようにする
 
-サイトマップ(`/sitemap.xml`)と RSS(`/feed.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
+サイトマップ(`/sitemap.xml`)と RSS(`/rss.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
 
 - **Google**: [Search Console](https://search.google.com/search-console){: target="_blank" } にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
 - **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **NAVER 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップと RSS のアドレスを送信します。
