@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "@/components/icons";
+import { PageScrollbar } from "@/components/ui/page-scrollbar";
 import { useCurrentPath } from "@/hooks/use-navigation";
 import { isCurrent } from "@/config/navigation";
 import { isPostPath } from "@/lib/posts/translation";
@@ -35,6 +36,7 @@ export function BottomNav() {
   );
   return (
     <>
+      <PageScrollbar />
       <nav
         aria-label={t("아래 메뉴")}
         {...PANEL_BUTTONS}

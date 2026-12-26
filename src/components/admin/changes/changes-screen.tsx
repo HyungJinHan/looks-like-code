@@ -91,7 +91,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
         </>
       }
     >
-      <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
+      <div data-top-bar="" className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
         <h1 className="flex h-12 items-center justify-center font-medium text-text-strong">{t("변경 사항")}</h1>
         <DemoBar />
       </div>

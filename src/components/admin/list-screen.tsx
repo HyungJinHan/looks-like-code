@@ -15,7 +15,7 @@ export const ListScreen = ({ account, onNew, changeCount, isLoading, children }:
   const { t } = useTranslation();
   return (
     <>
-      <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
+      <div data-top-bar="" className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex h-12 items-center">
           <AccountMenu {...account} side="bottom" className="flex size-12 items-center justify-center" imageClass="size-5" />
           <HelpSheet className="flex size-12 items-center justify-center text-text-dim" />
