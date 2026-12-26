@@ -102,15 +102,15 @@ export const ABOUT_SYNTAX: Syntax[] = [
   ...SYNTAX,
 ];
 
-const compact = (text: string) => text.toLowerCase().replace(/\s/g, "");
+export const compact = (text: string) => text.toLowerCase().replace(/\s/g, "");
 
 export function searchSyntax(syntax: Syntax[], query: string) {
   const word = compact(query);
   return syntax.filter(({ name, keywords, group }) => compact(`${name} ${t(name, { context: "syntax" })} ${keywords} ${t(keywords)} ${group} ${t(group)}`).includes(word));
 }
 
-/** 줄 맨 앞이나 빈칸 뒤에 / 를 쓰면 메뉴를 연다. 주소나 날짜 안의 / 는 아니다 */
+/** 줄 맨 앞이나 빈칸, 여는 괄호 뒤에 / 를 쓰면 메뉴를 연다. 주소나 날짜 안의 / 는 아니고, ]( 뒤는 링크의 주소를 적는 자리다 */
 export function findSlash(text: string, caret: number) {
-  const word = /(?:^|\s)\/([^\s/]*)$/.exec(text.slice(0, caret))?.[1];
+  const word = /(?:^|\s|(?:^|[^\]])[(「『“])\/([^\s/]*)$/.exec(text.slice(0, caret))?.[1];
   return word === undefined ? null : { from: caret - word.length - 1, query: word };
 }

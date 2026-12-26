@@ -27,9 +27,9 @@ const FILTERS: { label: string; status?: PostStatus }[] = [
   { label: "비공개", status: "private" },
 ];
 
-type PostListProps = { rows: Row[]; samples: Row[]; removedSamples?: SamplesChange; visibility?: VisibilityChange; drafts: Draft[]; token: string; onNew: () => void; onExpire: () => void };
+type PostListProps = { rows: Row[]; samples: Row[]; removedSamples?: SamplesChange; visibility?: VisibilityChange; drafts: Draft[]; token: string; onNew: () => void; onStarter?: () => void; onExpire: () => void };
 
-export function PostList({ rows, samples, removedSamples, visibility, drafts, token, onNew, onExpire }: PostListProps) {
+export function PostList({ rows, samples, removedSamples, visibility, drafts, token, onNew, onStarter, onExpire }: PostListProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<PostStatus>();
@@ -44,7 +44,7 @@ export function PostList({ rows, samples, removedSamples, visibility, drafts, to
   );
   return (
     <div className={LIST}>
-      <PostListHead onNew={onNew} />
+      <PostListHead onNew={onNew} onStarter={onStarter} />
       <div className={TOOLS}>
         <div role="group" aria-label={t("상태로 거르기")} className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:px-0">
           {FILTERS.map((filter) => (
@@ -183,11 +183,16 @@ function PostRow({ row: { id, title, categories, date, status, writing, changed 
   );
 }
 
-export const PostListHead = ({ onNew }: { onNew?: () => void }) => {
+export const PostListHead = ({ onNew, onStarter }: { onNew?: () => void; onStarter?: () => void }) => {
   const { t } = useTranslation();
   return (
     <div className="mb-[18px] hidden items-center justify-between lg:flex">
-      <h1 className="text-[28px] font-medium text-heading">{t("글 목록")}</h1>
+      <h1 className="flex-1 text-[28px] font-medium text-heading">{t("글 목록")}</h1>
+      {onStarter && (
+        <button type="button" onClick={onStarter} className={cn(buttonStyle("outline"), "mr-2")}>
+          {t("틀 만들기")}
+        </button>
+      )}
       {onNew && (
         <button type="button" onClick={onNew} className={buttonStyle()}>
           <Icon name="plus" size={16} />{t("새 글 쓰기")}

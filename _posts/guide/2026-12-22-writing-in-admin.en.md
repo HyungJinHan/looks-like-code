@@ -19,8 +19,18 @@ Select some text and paste a URL to turn it into a link. Select some text and pr
 
 Links have their own window for the name and address. **Choose from my posts** lets you link to a published post from a list. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
 
+Characters that are awkward to type work the same way. `/1` gives ①, `/->` gives →, and `/arrows` or `/special` lists several at once. You can also pick them under **Special characters** in the **Syntax** tab.
+
 > Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
 {: .prompt-info }
+
+### Start from a post template
+
+Save a layout you use often as a post template, and new posts open with it filled in. **New post** asks whether to start from a **Blank post** or a template.
+
+- Select **New post template**, fill it in like a post, then select **Save** in **Changes**. It can hold a description, categories, and tags too.
+- Use the pencil next to a template to edit it and the trash can to delete it. Posts you already wrote don't change.
+- Templates are saved as `.md` files in the `_templates` folder of your repository. You can also put your own `.md` files there. They don't appear on the blog, but if the repository is public, they can be seen on GitHub.
 
 ## Drafts
 

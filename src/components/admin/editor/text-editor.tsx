@@ -10,7 +10,8 @@ import { indent, moveLines, outdent, removeBold, toggleComment, type Edit } from
 import { BOLD, insertSnippet, replaceText, type Range } from "@/lib/admin/insert";
 import { readLines, type LineKind } from "@/lib/admin/lines";
 import { readShortcut, type ShortcutId } from "@/lib/admin/shortcuts";
-import { findSlash, searchSyntax, type Syntax } from "@/lib/admin/syntax";
+import { searchAll } from "@/lib/admin/symbols";
+import { findSlash, type Syntax } from "@/lib/admin/syntax";
 import { linkSelected, wrapSelected } from "@/lib/admin/wrap-text";
 import { splitFound } from "@/lib/search/find";
 import { cn } from "@/lib/utils";
@@ -74,7 +75,7 @@ export function TextEditor({ field, value, syntax, history, find, onCaret, onFil
   const [active, setActive] = useState(0);
   /** Esc 로 닫은 자리에서는 다시 열지 않는다 */
   const dismissed = useRef(-1);
-  const items = slash ? searchSyntax(syntax, slash.query) : [];
+  const items = slash ? searchAll(syntax, slash.query) : [];
   /** 찾는 것이 없을 때 Enter 와 Tab 은 본문에서 하던 대로 한다 */
   const canChoose = items.length > 0;
 
