@@ -34,7 +34,8 @@
     "viewCounter": false,
     "adsenseClient": "",
     "adBlockNotice": false,
-    "googleVerification": ""
+    "googleVerification": "",
+    "naverVerification": ""
   },
   "admin": {
     "loginServer": "",
