@@ -1173,5 +1173,6 @@
   "글 파일에 author를 적으면 그 글만 다른 이름으로 나와요. 적지 않으면 지금처럼 내 이름이 나와요.": "Add author to a post file to show a different name on that post only. Without it, your name appears as before.",
   "첫 화면에서 블로그 소개와 글 목록 사이를 나눠서 어디부터 글인지 바로 보여요.": "The home page now separates the blog introduction from the post list, so you can see where the posts start.",
   "업데이트에서 안 쓰는 사진 빼기": "No unused photos in updates",
-  "안내 글을 지운 블로그에도 업데이트할 때 안내 글의 사진이 들어오던 문제": "Updates added the guide posts' photos even to blogs that had deleted those posts"
+  "안내 글을 지운 블로그에도 업데이트할 때 안내 글의 사진이 들어오던 문제": "Updates added the guide posts' photos even to blogs that had deleted those posts",
+  "{{name}} | VS Code를 닮은 Next.js 블로그 템플릿": "{{name}} | A Next.js blog template that looks like VS Code"
 }
