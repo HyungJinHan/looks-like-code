@@ -15,6 +15,8 @@ Press `/` in the text to insert headings, tables, callouts, photos and more. Kee
 
 Press `Enter` in a quote or a list and the next line starts with the same `>` or `-`. Press it again on an empty line to finish. `Shift` + `Enter` only breaks the line.
 
+Select some text and paste a URL to turn it into a link. Select some text and press `` ` `` or `(` to wrap it instead of replacing it.
+
 Links have their own window for the name and address. **Choose from my posts** lets you link to a published post from a list. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
 
 > Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
