@@ -61,6 +61,7 @@ export function EditScreen({ target, openPart, posts, drafts, token, account, ch
     >
       {document && (
         <Writer
+          posts={posts}
           id={target.id}
           document={document}
           startTab={target.post || target.draft ? "write" : "info"}
