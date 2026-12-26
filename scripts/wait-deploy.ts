@@ -22,7 +22,7 @@ async function readDeployed() {
   }
 }
 
-if (process.env.GITHUB_WORKFLOW === "Release") {
+async function waitForDeploy() {
   const { version } = RELEASES[0];
   const until = Date.now() + LIMIT;
   let deployed = await readDeployed();
@@ -37,3 +37,5 @@ if (process.env.GITHUB_WORKFLOW === "Release") {
     deployed = await readDeployed();
   }
 }
+
+if (process.env.GITHUB_WORKFLOW === "Release") void waitForDeploy();
