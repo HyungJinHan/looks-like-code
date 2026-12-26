@@ -83,7 +83,8 @@ If you did not connect the post manager, edit [blog.config.json]({{site.repo}}/b
   "viewCounter": true,
   "adsenseClient": "ca-pub-0000000000000000",
   "adBlockNotice": true,
-  "googleVerification": "verification value"
+  "googleVerification": "verification value",
+  "naverVerification": "verification value"
 },
 ```
 {: file="blog.config.json" }
@@ -95,6 +96,6 @@ The four values for comments are `data-repo`, `data-repo-id`, `data-category` an
 The sitemap (`/sitemap.xml`) and RSS (`/feed.xml`) are made for you. All you have to do is tell search engines about your blog.
 
 - **Google**: Register the address in [Search Console](https://search.google.com/search-console){: target="_blank" }. Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
-- **Naver**, a Korean search engine: Register in [Search Advisor](https://searchadvisor.naver.com){: target="_blank" }, and upload the verification file to [the src/static folder]({{site.repo}}/upload/main/src/static){: target="_blank" }. Drag and drop it and press **Commit changes**. Once verified, submit the sitemap and RSS addresses.
+- **Naver**, a Korean search engine: Register the address in [Search Advisor](https://searchadvisor.naver.com){: target="_blank" }. Paste the **HTML tag** line as it is into **Naver search verification** in **Blog settings** and apply it. Once verified, submit the sitemap and RSS addresses.
 
 It takes from a few days to a few weeks to appear in search.

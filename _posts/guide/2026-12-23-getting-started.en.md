@@ -48,7 +48,7 @@ All of the blog's settings are in this file.
 | Title, description, languages, posts per page | `site` |
 | Name, job title, one-line introduction, links, email | `profile` |
 | Profile photo, favicon, share image | `images` |
-| Comments, view counts, ads, Google verification | `features` |
+| Comments, view counts, ads, Google and Naver verification | `features` |
 | Post manager connection | `admin` |
 | License for your posts | `license` |
 | Translations of categories and tags | `names` |
