@@ -1,8 +1,91 @@
 # [looks-like-code](https://template.hyungjinhan.com)
 
-코드 편집기를 닮은 Next.js 블로그 템플릿입니다. 글은 마크다운으로 쓰고 GitHub Pages에 무료로 올립니다.
+**English** · [한국어](#한국어)
 
-![코드 편집기를 닮은 블로그 템플릿 looks-like-code](assets/img/share.png)
+A Next.js blog template that looks like VS Code. Write posts in Markdown and publish them on GitHub Pages for free.
+
+![looks-like-code, a blog template that looks like a code editor](assets/img/share.png)
+
+- An editor-style layout with an explorer, tabs, a status bar and a terminal, on desktop and mobile
+- Four color themes (One, GitHub, Dracula, Catppuccin), each in light and dark
+- Search, categories, tags, RSS, a sitemap and link previews
+- Code highlighting, math and Mermaid diagrams
+- An interface in Korean, English and Japanese, and posts you can translate
+- A post manager that lets you write posts, change settings and install new versions from a browser or a phone, once you connect it (optional)
+- Comments, view counts and ads (optional)
+
+**[See it live](https://template.hyungjinhan.com)** · **[Try the post manager](https://template.hyungjinhan.com/admin/)** without signing in
+
+> The site opens in Korean. Open the settings (the gear icon) to switch to English.
+
+## Get started
+
+1. Click **Use this template → Create a new repository** at the top of this page. Name it `your-id.github.io` to use that as your address, or something like `blog` to get `your-id.github.io/blog`.
+2. In the new repository, go to **Settings → Pages → Source** and choose **GitHub Actions**.
+3. Go to **Actions → Build and Deploy → Run workflow**. Your blog opens in a few minutes.
+4. Change the title and description in [blog.config.json](blog.config.json) and commit. To show the interface in English first, move `"en"` to the front of `site.languages`.
+
+The guides walk you through each step.
+
+- [New here? Start with this post](https://template.hyungjinhan.com/en/posts/what-you-can-do/). Everything you can do, in one place
+- [Make it your blog](https://template.hyungjinhan.com/en/posts/getting-started/)
+- [Connect the post manager](https://template.hyungjinhan.com/en/posts/connecting-admin/). Write and publish from your browser
+- [Add a domain, comments and ads](https://template.hyungjinhan.com/en/posts/domain-and-features/)
+- [Update to a new version](https://template.hyungjinhan.com/en/posts/updating/)
+
+## Run it on your computer
+
+You need Node.js 22 or later.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:4871. You can try the post manager (`/admin/`) without signing in. Uploading there does not change your files or GitHub.
+
+To see exactly what will be deployed, run `npm run preview` and open http://localhost:4872.
+
+## What to change
+
+All blog settings are in one file at the top of the repository, [blog.config.json](blog.config.json). VS Code describes each setting (in Korean), and if a value is wrong, the deployment stops and tells you which one.
+
+| Key | What it holds | Where to change it in the post manager |
+| :-- | :-- | :-- |
+| `site` | Title, description, address, interface languages, posts per page | Blog settings (title, description, languages) |
+| `profile` | Name, job, tagline, email, links | About |
+| `images` | Profile photo, favicon, share image | About, Blog settings |
+| `features` | Comments, view counts, ads, Google site verification | Blog settings |
+| `admin` | The two values that connect the post manager. Never put secrets here | |
+| `license` | The license of your posts | |
+| `names` | Translated names of categories and tags | |
+
+You can usually leave `site.url` empty. The address connected to GitHub Pages is used automatically.
+
+Everything else is here.
+
+| Location | What it holds |
+| :-- | :-- |
+| [about.md](about.md) | The text of the About page. You can also change it in **About** in the post manager |
+| [src/locales](src/locales) | English and Japanese text for menus and buttons. The Korean text is the key |
+| [assets/img](assets/img) | Profile photo |
+| [src/static](src/static) | Files served as they are from the root of your address, such as search engine verification files |
+| [_posts](_posts) | Posts. The ones included are examples, so you can delete them all. `post.en.md` and `post.ja.md` are translations of `post.md` |
+| [login-worker/worker.js](login-worker/worker.js) | The login server for the post manager. You paste this code into Cloudflare |
+
+[template.ts](src/config/template.ts) and [contact-worker](contact-worker) are used for the template's update notices and contact form, so you can leave them alone.
+
+## License
+
+The code is [MIT](LICENSE) licensed. Parts taken from other projects are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+# 한국어
+
+[English](#looks-like-code) · **한국어**
+
+코드 편집기를 닮은 Next.js 블로그 템플릿입니다. 글은 마크다운으로 쓰고 GitHub Pages에 무료로 올립니다.
 
 - 탐색기, 탭, 상태 표시줄, 터미널이 있는 화면. PC와 휴대폰
 - 색 테마 네 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
