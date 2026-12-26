@@ -4,7 +4,7 @@ import type { Draft } from "./drafts";
 import { placeAfter, planInsert } from "./insert";
 import { readLines } from "./lines";
 import type { ManagedPost } from "./posts";
-import { changesPath, editPath, readRoute } from "./route";
+import { changesPath, editPath, readRoute, findPath } from "./route";
 import { toRows } from "./rows";
 import { findSlash, searchSyntax, SYNTAX } from "./syntax";
 
@@ -68,4 +68,9 @@ test("저장했다가 꺼낸 글도 원래와 같다고 본다", () => {
   expect(document).toMatchObject({ slug: "slug", body: "본문\n", published: true });
   expect(isSame(JSON.parse(JSON.stringify(document)), document)).toBe(true);
   expect(isSame({ ...document, body: "" }, document)).toBe(false);
+});
+
+test("본문에서 찾은 말을 주소에 담아 연다", () => {
+  const id = "_posts/개발/2026-01-01-글.md";
+  expect(readRoute(findPath(id, "a/b 스푸핑"))).toMatchObject({ screen: "edit", id, find: "a/b 스푸핑", part: undefined });
 });

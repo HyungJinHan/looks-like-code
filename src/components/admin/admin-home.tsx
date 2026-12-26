@@ -96,7 +96,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           }
         >
           <ListScreen account={account} onNew={openNew} changeCount={changes.length}>
-            <PostList rows={rows} samples={untouched} removedSamples={changes.find((change) => change.kind === "samples")} visibility={visibility} onNew={openNew} />
+            <PostList rows={rows} samples={untouched} removedSamples={changes.find((change) => change.kind === "samples")} visibility={visibility} drafts={drafts} token={session.token} onNew={openNew} onExpire={expire} />
           </ListScreen>
         </AdminShell>
       </div>
@@ -105,6 +105,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           key={target.id}
           target={target}
           openPart={route.screen === "edit" ? route.part : undefined}
+          find={route.screen === "edit" ? route.find : undefined}
           posts={posts}
           drafts={drafts}
           token={session.token}

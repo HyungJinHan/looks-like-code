@@ -70,6 +70,7 @@ On a Mac, press `⌘` instead of `Ctrl`.
 | :-- | :-- |
 | `Ctrl` + `S` | Save. The blog changes only after you upload |
 | `Ctrl` + `Enter` | Go to upload |
+| `Ctrl` + `F` | Find and replace in the text |
 | `Ctrl` + `B` | Bold |
 | `Ctrl` + `K` | Link |
 | `Alt` + `↑` `↓` | Move the line |

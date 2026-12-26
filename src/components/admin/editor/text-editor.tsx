@@ -12,6 +12,7 @@ import { readLines, type LineKind } from "@/lib/admin/lines";
 import { readShortcut, type ShortcutId } from "@/lib/admin/shortcuts";
 import { findSlash, searchSyntax, type Syntax } from "@/lib/admin/syntax";
 import { linkSelected, wrapSelected } from "@/lib/admin/wrap-text";
+import { splitFound } from "@/lib/search/find";
 import { cn } from "@/lib/utils";
 import { FileDrop } from "./file-drop";
 import { SlashMenu } from "./slash-menu";
@@ -56,6 +57,8 @@ type TextEditorProps = {
   /** / 메뉴에 나오는 문법 */
   syntax: Syntax[];
   history: ReturnType<typeof useTextHistory>;
+  /** 본문에서 찾는 말과 지금 보는 자리 */
+  find?: { word: string; current?: Range; moves: number };
   /** 커서가 있는 줄. 1부터 센다. 눌러서 옮겼으면 isPressed 가 true */
   onCaret: (line: number, isPressed: boolean) => void;
   onFiles: (files: File[]) => void;
@@ -65,7 +68,7 @@ type TextEditorProps = {
 type Slash = { from: number; query: string; line: number };
 
 /** 글자색은 아래에 깔린 줄들이 보이고, 그 위에 투명한 입력칸을 똑같은 크기로 겹친다 */
-export function TextEditor({ field, value, syntax, history, onCaret, onFiles, onDialog }: TextEditorProps) {
+export function TextEditor({ field, value, syntax, history, find, onCaret, onFiles, onDialog }: TextEditorProps) {
   const { t } = useTranslation();
   const [slash, setSlash] = useState<Slash | null>(null);
   const [active, setActive] = useState(0);
@@ -117,6 +120,16 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
     return () => element?.removeEventListener("beforeinput", handle);
   }, [field, history]);
 
+  const moves = find?.moves;
+  // 찾은 곳으로 옮길 때만 따라간다. 본문을 쓰는 동안에는 화면이 움직이지 않는다
+  useEffect(() => {
+    const scroller = field.current?.parentElement?.parentElement;
+    const place = moves === undefined ? null : scroller?.querySelector("mark[data-current]")?.getBoundingClientRect();
+    if (!scroller || !place) return;
+    const area = scroller.getBoundingClientRect();
+    if (place.top < area.top + 8 || place.bottom > area.bottom - 40) scroller.scrollBy({ top: place.top - area.top - area.height / 3 });
+  }, [field, moves]);
+
   /** 휴대폰 키보드는 Enter 를 누른 것을 알려 주지 않기도 해서, 줄이 바뀐 다음에 잇는다. 되돌릴 때는 바뀐 줄과 함께 되돌린다 */
   const continueAfter = (element: HTMLTextAreaElement) =>
     queueMicrotask(() => {
@@ -161,15 +174,19 @@ export function TextEditor({ field, value, syntax, history, onCaret, onFiles, on
     event.preventDefault();
   };
 
+  const before = find?.current && value.slice(0, find.current.from);
+  const currentLine = before === undefined ? -1 : before.split("\n").length - 1;
+  const currentColumn = before === undefined ? undefined : before.length - before.lastIndexOf("\n") - 1;
+
   return (
-    <FileDrop onFiles={onFiles} className="relative h-full">
+    <FileDrop onFiles={onFiles} className="relative min-h-0 flex-1">
       {(count) => (
         <>
           <div className="h-full overflow-x-hidden overflow-y-auto overscroll-contain">
             <div className="relative min-h-full pt-3 pb-24">
               <div aria-hidden="true">
                 {readLines(value).map(({ text, kind }, index) => (
-                  <Line key={index} number={index + 1} text={text} kind={kind} />
+                  <Line key={index} number={index + 1} text={text} kind={kind} word={find?.word} current={index === currentLine ? currentColumn : undefined} />
                 ))}
               </div>
               <textarea
@@ -237,10 +254,22 @@ const DropNotice = ({ count }: { count: number }) => {
   );
 };
 
-const Line = memo(function Line({ number, text, kind }: { number: number; text: string; kind: LineKind }) {
+type LineProps = { number: number; text: string; kind: LineKind; /** 찾는 말 */ word?: string; /** 이 줄에서 지금 보는 자리 */ current?: number };
+
+const Line = memo(function Line({ number, text, kind, word, current }: LineProps) {
   return (
     <div data-number={number} className={cn("editor-text editor-line", COLORS[kind])}>
-      {text || "\u200b"}
+      {text
+        ? splitFound(text, word ?? "").map((part, index) =>
+            part.from === undefined ? (
+              part.text
+            ) : (
+              <mark key={index} data-current={part.from === current || undefined} className="bg-syntax-number/30 text-inherit data-current:bg-primary data-current:text-white">
+                {part.text}
+              </mark>
+            ),
+          )
+        : "\u200b"}
     </div>
   );
 });

@@ -20,6 +20,8 @@ type EditScreenProps = {
   target: Target;
   /** 열면서 바로 갈 곳 */
   openPart?: EditPart;
+  /** 열면서 본문에서 찾을 말 */
+  find?: string;
   posts: ManagedPost[];
   drafts: Draft[];
   token: string;
@@ -30,7 +32,7 @@ type EditScreenProps = {
 };
 
 /** 글 하나를 쓴다 */
-export function EditScreen({ target, openPart, posts, drafts, token, account, changeCount, onNew, onExpire }: EditScreenProps) {
+export function EditScreen({ target, openPart, find, posts, drafts, token, account, changeCount, onNew, onExpire }: EditScreenProps) {
   const { t } = useTranslation();
   const { document, update, changed, failure, retry } = usePostDocument({ target, token, onExpire });
   const saveFailed = useSaveFailed();
@@ -66,6 +68,7 @@ export function EditScreen({ target, openPart, posts, drafts, token, account, ch
           document={document}
           startTab={target.post || target.draft ? "write" : "info"}
           openPart={openPart}
+          find={find}
           isChanged={changed}
           hasFailed={saveFailed}
           onBody={(body) => update({ body })}
