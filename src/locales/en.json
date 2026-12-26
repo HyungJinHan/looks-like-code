@@ -1187,5 +1187,12 @@
   "코드처럼 보이지만, 블로그입니다": "Looks like code, reads like a blog",
   "글쓴이": "Author",
   "개발자": "Developer",
-  "코드 편집기를 닮은 Next.js 블로그 템플릿. 글은 마크다운으로 쓰고 GitHub Pages에 올립니다.": "A Next.js blog template that looks like a code editor. Write posts in Markdown and publish them on GitHub Pages."
+  "코드 편집기를 닮은 Next.js 블로그 템플릿. 글은 마크다운으로 쓰고 GitHub Pages에 올립니다.": "A Next.js blog template that looks like a code editor. Write posts in Markdown and publish them on GitHub Pages.",
+  "고르거나 입력": "Choose or type",
+  "없어도 됩니다": "Optional",
+  "«{{name}}» 안에는 아직 없습니다. 이름을 입력하면 새로 만듭니다.": "Nothing in “{{name}}” yet. Type a name to create one.",
+  "큰 카테고리를 먼저 골라 주세요.": "Choose a main category first.",
+  "찾거나 새 이름 입력": "Search or type a new name",
+  "아직 없습니다. 이름을 입력하면 새로 만듭니다.": "None yet. Type a name to create one.",
+  "«{{name}}» 새로 만들기": "Create “{{name}}”"
 }
