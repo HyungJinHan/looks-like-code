@@ -8,12 +8,14 @@ Open your blog's address with `/admin/` at the end. If you have not connected it
 ## Write a new post
 
 1. Press **New post**.
-2. In **Post info**, enter the title, description, address, category and tags. Keep the address short and in English. You cannot change it once the post is public.
+2. In **Post info**, enter the title, description, address, category and tags. Pick a category you already use, or type a new name. Keep the address short and in English. You cannot change it once the post is public.
 3. Write the post. **Preview** shows how it will look on the blog.
 
 Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
 
-Links have their own window for the name and address. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
+Press `Enter` in a quote or a list and the next line starts with the same `>` or `-`. Press it again on an empty line to finish. `Shift` + `Enter` only breaks the line.
+
+Links have their own window for the name and address. **Choose from my posts** lets you link to a published post from a list. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
 
 > Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
 {: .prompt-info }
