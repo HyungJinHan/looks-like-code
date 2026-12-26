@@ -1213,5 +1213,6 @@
   "글자를 고르고 괄호나 따옴표, 코드 기호를 누르면 지워지지 않고 양쪽에 붙어요.": "Select some text and press a bracket, quote or backtick to wrap it instead of replacing it.",
   "네이버 검색 확인": "Naver search verification",
   "서치어드바이저에서 «HTML 태그»로 받은 줄을 그대로 붙여넣으면 됩니다.": "Paste the «HTML tag» line from Naver Search Advisor as it is.",
-  "네이버에서 받은 태그가 아닙니다. <meta부터 />까지 그대로 붙여넣으세요.": "This is not the Naver tag. Paste it as it is, from <meta to />."
+  "네이버에서 받은 태그가 아닙니다. <meta부터 />까지 그대로 붙여넣으세요.": "This is not the Naver tag. Paste it as it is, from <meta to />.",
+  "네이버에서 받은 확인 태그를 블로그 설정에 붙여넣을 수 있어요. 이제 확인 파일을 따로 올리지 않아도 돼요.": "Paste the verification tag from Naver into Blog settings. You no longer need to upload the verification file."
 }
