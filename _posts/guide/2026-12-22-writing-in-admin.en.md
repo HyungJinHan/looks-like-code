@@ -8,7 +8,7 @@ Open your blog's address with `/admin/` at the end. If you have not connected it
 ## Write a new post
 
 1. Press **New post**.
-2. In **Post info**, enter the title, description, address, category and tags. Pick a category you already use, or type a new name. Keep the address short and in English. You cannot change it once the post is public.
+2. In **Post info**, enter the title, description, address, category and tags. Pick categories and tags you already use, or type a new name. Keep the address short and in English. You cannot change it once the post is public.
 3. Write the post. **Preview** shows how it will look on the blog.
 
 Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
