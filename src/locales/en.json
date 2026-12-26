@@ -1,4 +1,7 @@
 {
+  "하단바를 가리지 않는 스크롤바": "A scroll bar that stays off the bottom bar",
+  "휴대폰의 스크롤바가 제목 줄과 하단바 사이에서만 움직여요. 스크롤할 때 나타났다가 멈추면 사라져요.": "On phones, the scroll bar now moves only between the title bar and the bottom bar. It appears while you scroll and fades when you stop.",
+  "아주 좁은 휴대폰에서 영어와 일본어 첫 화면이 옆으로 조금 밀리던 문제": "On very narrow phones, the English and Japanese home screens slid a little sideways",
   "느린 기기의 코드 색": "Code colors on slow devices",
   "느린 기기에서 글쓰기 미리보기의 코드 색이 일부 빠지던 문제": "On slow devices, some code in the editor preview lost its colors",
   "휴대폰에서 업데이트 내용 보기": "See update changes on a phone",
