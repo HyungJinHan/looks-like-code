@@ -29,6 +29,15 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.5.3",
+    date: "2026-12-26",
+    title: "하단바를 가리지 않는 스크롤바",
+    sections: [
+      { kind: "ui", items: [{ text: "휴대폰의 스크롤바가 제목 줄과 하단바 사이에서만 움직여요. 스크롤할 때 나타났다가 멈추면 사라져요." }] },
+      { kind: "fix", items: [{ text: "아주 좁은 휴대폰에서 영어와 일본어 첫 화면이 옆으로 조금 밀리던 문제" }] },
+    ],
+  },
+  {
     version: "1.5.2",
     date: "2026-12-25",
     title: "느린 기기의 코드 색",
