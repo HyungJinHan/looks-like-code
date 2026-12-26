@@ -141,7 +141,7 @@
   }
 }
 
-/* 스크롤 바: 어디서나 같은 모양. 보이는 막대는 화면 6px, 안쪽 칸 4px 이고 둘레 2px 은 비워 둔다 */
+/* 스크롤 바: 어디서나 같은 모양. 보이는 막대는 화면 6px, 안쪽 칸 4px 이고 둘레 2px 은 비워 둔다. 휴대폰은 기본 모양을 쓴다 */
 @media (pointer: fine) {
   :root {
     --thumb: color-mix(in srgb, var(--text-dim) 40%, transparent);
@@ -187,18 +187,6 @@
       html {
         scrollbar-color: var(--thumb) var(--editor);
       }
-    }
-  }
-}
-
-/* 휴대폰은 기본 모양을 쓴다. 아래 메뉴가 있는 화면에서는 page-scrollbar.tsx 가 대신 그린다 */
-@media (pointer: coarse) and (width < 64rem) {
-  /* 글 관리는 보지 않는 화면을 hidden 으로 남겨 둔다 */
-  html:has([data-page-scrollbar]:not([hidden] *)) {
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
     }
   }
 }
