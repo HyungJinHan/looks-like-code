@@ -22,6 +22,7 @@ type Entry = [string, string, string, string, string, string, string, boolean, s
 const ENTRIES: Entry[] = [
   ["글자", "제목", "h2 h3 heading", "큰 제목은 ##, 작은 제목은 ###", "## ", "제목", "", true, "## 트리의 개념\n### 이진 트리"],
   ["글자", "굵게", "bold 볼드 진하게", "", "**", "굵은 글씨", "**", false, "이 부분은 **꼭 기억할 것**"],
+  ["글자", "기울임", "italic em 이탤릭 기울이기", "", "*", "기울인 글씨", "*", false, "*기울인 글씨*로 적기"],
   ["글자", "코드 글씨", "inline code", "문장 안에 코드를 넣습니다", "`", "코드", "`", false, "노드(`node`)와 간선(`edge`)"],
   ["글자", "강조 밑줄", "ins underline", "굵은 글씨에 점선 밑줄을 긋습니다", "<ins>", "중요한 말", "</ins>", false, "트리는 <ins>최소 연결 트리</ins>라고도 불린다."],
   ["글자", "색 강조", "ins red blue color", "red, blue로 색을 정하고, thin을 더하면 굵지 않게 나옵니다", "<ins class=\"blue\">", "중요한 말", "</ins>", false, "<ins class=\"blue\">네트워크 주소</ins>와 <ins class=\"red\">브로드캐스트 주소</ins>"],
