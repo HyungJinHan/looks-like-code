@@ -23,7 +23,7 @@ A Next.js blog template that looks like VS Code. Write posts in Markdown and pub
 1. Click **Use this template → Create a new repository** at the top of this page. Name it `your-id.github.io` to use that as your address, or something like `blog` to get `your-id.github.io/blog`.
 2. In the new repository, go to **Settings → Pages → Source** and choose **GitHub Actions**.
 3. Go to **Actions → Build and Deploy → Run workflow**. Your blog opens in a few minutes.
-4. Change the title and description in [blog.config.json](blog.config.json) and commit. To show the interface in English first, move `"en"` to the front of `site.languages`.
+4. Change the title and description in [blog.config.json](blog.config.json) and commit. To show the interface in English first, move `"en"` to the front of `site.languages`. The sample posts then show in Korean, so replace them with your own.
 
 The guides walk you through each step.
 
