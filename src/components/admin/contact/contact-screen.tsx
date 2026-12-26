@@ -40,7 +40,7 @@ export function ContactScreen({ isList, account, installed, changeCount, editPat
         </>
       }
     >
-      <div data-top-bar="" className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
+      <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex h-12 items-center">
           <a href={isList ? CONTACT_PATH : LIST_PATH} aria-label={isList ? t("문의하기로") : t("글 목록으로")} className="flex size-12 items-center justify-center text-text-dim">
             <Icon name="back" size={20} />

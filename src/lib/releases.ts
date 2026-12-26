@@ -29,6 +29,15 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.5.4",
+    date: "2026-12-26",
+    title: "코드처럼 보이는 페이지 번호",
+    sections: [
+      { kind: "ui", items: [{ text: "글 목록 아래의 페이지 번호가 코드처럼 보여요. 지금 페이지는 [3]처럼 대괄호로 표시하고, 숫자 색은 테마를 따라 바뀌어요." }] },
+      { kind: "fix", items: [{ text: "일부 휴대폰에서 스크롤바가 두 개로 보이던 문제" }] },
+    ],
+  },
+  {
     version: "1.5.3",
     date: "2026-12-26",
     title: "하단바를 가리지 않는 스크롤바",

@@ -59,7 +59,7 @@ export function BlogScreen({ sha, draft, token, account, changeCount, editPath, 
         </>
       }
     >
-      <div data-top-bar="" className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
+      <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex h-12 items-center">
           <a href={LIST_PATH} aria-label={t("글 목록으로")} className="flex size-12 items-center justify-center text-text-dim">
             <Icon name="back" size={20} />
