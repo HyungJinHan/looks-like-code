@@ -29,6 +29,20 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.8.0",
+    date: "2026-12-26",
+    title: "글자를 고르고 바로 꾸미기",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { text: "글자를 고르고 주소를 붙여넣으면 바로 링크가 돼요." },
+          { text: "글자를 고르고 괄호나 따옴표, 코드 기호를 누르면 지워지지 않고 양쪽에 붙어요." },
+        ],
+      },
+    ],
+  },
+  {
     version: "1.7.0",
     date: "2026-12-26",
     title: "태그 고르기",
