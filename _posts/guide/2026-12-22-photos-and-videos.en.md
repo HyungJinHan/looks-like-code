@@ -41,6 +41,8 @@ Write these right after the photo.
 | What to write | Result |
 | :-- | :-- |
 | `{: width="70%"}` | Sets the width |
+| `{: .align-left width="40%"}` | On the left, with text below it |
+| `{: .align-right width="40%"}` | On the right, with text below it |
 | `{: .left width="40%"}` | On the left, with text beside it |
 | `{: .right width="40%"}` | On the right, with text beside it |
 | `{: .shadow}` | Shadow |
