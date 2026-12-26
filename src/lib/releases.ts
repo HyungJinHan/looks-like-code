@@ -29,6 +29,12 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.8.1",
+    date: "2026-12-26",
+    title: "네이버 검색 확인",
+    sections: [{ kind: "new", items: [{ text: "네이버에서 받은 확인 태그를 블로그 설정에 붙여넣을 수 있어요. 이제 확인 파일을 따로 올리지 않아도 돼요." }] }],
+  },
+  {
     version: "1.8.0",
     date: "2026-12-26",
     title: "글자를 고르고 바로 꾸미기",

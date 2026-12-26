@@ -83,7 +83,8 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
   "viewCounter": true,
   "adsenseClient": "ca-pub-0000000000000000",
   "adBlockNotice": true,
-  "googleVerification": "確認の値"
+  "googleVerification": "確認の値",
+  "naverVerification": "確認の値"
 },
 ```
 {: file="blog.config.json" }
@@ -95,6 +96,6 @@ Google AdSense の承認を受けた後、**Google AdSense の番号**に `ca-pu
 サイトマップ(`/sitemap.xml`)と RSS(`/feed.xml`)は自動で作られます。検索エンジンにブログを知らせるだけです。
 
 - **Google**: [Search Console](https://search.google.com/search-console){: target="_blank" } にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **Google 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップのアドレスを送信します。
-- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }に登録し、受け取った確認ファイルを [src/static フォルダーにアップロード]({{site.repo}}/upload/main/src/static){: target="_blank" }します。ドラッグ&ドロップして **Commit changes** を押します。確認できたら、サイトマップと RSS のアドレスを送信します。
+- **NAVER**(韓国の検索エンジン): [サーチアドバイザー](https://searchadvisor.naver.com){: target="_blank" }にアドレスを登録します。**HTML タグ**で受け取った行を、**ブログの設定**の **NAVER 検索の確認**にそのまま貼り付けて適用します。確認できたら、サイトマップと RSS のアドレスを送信します。
 
 登録してから検索に表示されるまでは、数日から数週間かかります。
