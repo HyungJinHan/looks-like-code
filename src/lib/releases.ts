@@ -29,6 +29,17 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-26",
+    title: "태그 고르기",
+    sections: [
+      {
+        kind: "new",
+        items: [{ text: "글 정보의 태그를 이미 쓴 것에서 고르거나 새로 만들 수 있어요. 여러 개를 이어서 고를 수 있고, 같은 카테고리의 글에서 쓴 태그가 맨 위에 나와요." }],
+      },
+    ],
+  },
+  {
     version: "1.6.0",
     date: "2026-12-26",
     title: "글쓰기가 편해졌어요",
