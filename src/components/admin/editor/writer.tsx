@@ -14,6 +14,7 @@ import { lacksAlt } from "@/lib/admin/blanks";
 import type { PostDocument } from "@/lib/admin/document";
 import { insertSnippet, placeAfter, type Snippet } from "@/lib/admin/insert";
 import { findImages } from "@/lib/admin/photos/image-text";
+import { editAt } from "@/lib/admin/reveal";
 import { findAll } from "@/lib/search/find";
 import type { ManagedPost } from "@/lib/admin/posts";
 import type { EditPart } from "@/lib/admin/route";
@@ -167,6 +168,10 @@ export function Writer({ posts, id, document, startTab, openPart, find: first, i
             onImage={(index, element) => {
               setPart(undefined);
               inserts.editImage(index, element);
+            }}
+            onLine={(line) => {
+              if (!isDesktop) flushSync(() => setTab("write"));
+              if (field.current) editAt(field.current, line);
             }}
           />
         </Tabs.Content>

@@ -9,6 +9,7 @@ import { continueLine } from "@/lib/admin/continue-line";
 import { indent, moveLines, outdent, removeBold, toggleComment, type Edit } from "@/lib/admin/edit-lines";
 import { BOLD, insertSnippet, replaceText, type Range } from "@/lib/admin/insert";
 import { readLines, type LineKind } from "@/lib/admin/lines";
+import { pasteTable } from "@/lib/admin/paste-table";
 import { readShortcut, type ShortcutId } from "@/lib/admin/shortcuts";
 import { searchAll } from "@/lib/admin/symbols";
 import { findSlash, type Syntax } from "@/lib/admin/syntax";
@@ -222,6 +223,7 @@ export function TextEditor({ field, value, syntax, history, find, onCaret, onFil
                 }}
                 onPaste={(event) => {
                   if (pasteLink(event.currentTarget, event.clipboardData.getData("text/plain"))) return event.preventDefault();
+                  if (pasteTable(event.currentTarget, event.clipboardData.getData("text/html"))) return event.preventDefault();
                   const files = [...event.clipboardData.files];
                   // 워드나 웹에서 복사한 글에는 그림도 함께 들어 있다. 그때는 글을 붙인다
                   if (!files.length || event.clipboardData.types.includes("text/plain")) return;

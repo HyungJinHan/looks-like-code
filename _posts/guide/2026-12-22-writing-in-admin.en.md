@@ -9,13 +9,15 @@ Open your blog's address with `/admin/` at the end. If you have not connected it
 
 1. Press **New post**.
 2. In **Post info**, enter the title, description, address, category and tags. Pick categories and tags you already use, or type a new name. Keep the address short and in English. You cannot change it once the post is public.
-3. Write the post. **Preview** shows how it will look on the blog.
+3. Write the post. **Preview** shows how it will look on the blog. Press a spot in the preview to go to that line in the editor. On a phone, press it twice.
 
 Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
 
 Press `Enter` in a quote or a list and the next line starts with the same `>` or `-`. A numbered list gets the next number, and adding an item in the middle renumbers the rest. Press it again on an empty line to finish. `Shift` + `Enter` only breaks the line.
 
 Select some text and paste a URL to turn it into a link. Select some text and press `` ` `` or `(` to wrap it instead of replacing it. Select text and press `*` for italics, press it again for bold, or press `~` for strikethrough.
+
+Paste a table copied from Excel or a web page and it becomes a Markdown table, with the first row as the header. Press `Ctrl` + `Shift` + `V` to paste only the text.
 
 Links have their own window for the name and address. **Choose from my posts** lets you link to a published post from a list. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
 
