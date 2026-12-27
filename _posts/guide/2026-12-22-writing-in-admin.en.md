@@ -47,7 +47,7 @@ Your writing is saved as you go, and you can leave and come back to it. But it i
 
 ## Upload
 
-When you have finished, press **Review & upload** at the top right (**Upload** on a phone). **Changes** opens and shows the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
+When you have finished, press **Review & upload** above the text (**Upload** on a phone). **Changes** opens and shows the lines that differ from the blog. Check them and press **Upload**. The post is saved to GitHub and the blog is built again. It usually takes a few minutes and continues even if you move to another screen.
 
 Even if you edited several things, only the one you are viewing is uploaded. To send several together, press **+** in the list to move them to **Ready to publish**. You can mix posts and settings. The button changes to **Publish 2 changes**, for example, and everything is saved and deployed once. Posts you did not select are not uploaded.
 
