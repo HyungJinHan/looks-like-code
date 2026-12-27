@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { FileTab, TabBar } from "@/components/editor/tab-bar";
+import { BackLink, TopBar, TopSpace } from "@/components/editor/top-bar";
 import { Icon } from "@/components/icons";
 import { smallButtonStyle } from "@/components/ui/button";
 import { useIsDesktop } from "@/hooks/use-media";
@@ -74,36 +76,35 @@ export function EditorFrame({ id, account, screen, changeCount, editPath, title,
       >
         {sidebar}
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="border-b bg-shell pt-[env(safe-area-inset-top)] lg:hidden">
-            <div className="flex h-12 items-center">
-              <a href={LIST_PATH} aria-label={t("글 목록으로")} className="flex size-12 items-center justify-center text-text-dim">
-                <Icon name="back" size={20} />
-              </a>
-              <span className="flex-1 truncate text-center font-medium text-text-strong">{title}</span>
-              {isChanged ? (
-                <a href={changesPath(id)} className="flex h-12 items-center px-3.5 text-[15px] text-link">
+          <TopBar
+            // 화면 전체를 감싼 main 이 이미 양옆을 비운다
+            className="static px-0"
+            title={title}
+            left={<BackLink href={LIST_PATH} label={t("글 목록으로")} />}
+            right={
+              isChanged ? (
+                <a href={changesPath(id)} className="flex h-12 shrink-0 items-center px-3.5 text-[15px] text-link">
                   {screen === "about" ? t("적용") : t("업로드")}
                 </a>
               ) : (
-                <span className="w-12" />
-              )}
-            </div>
+                <TopSpace />
+              )
+            }
+          >
             <DemoBar />
-          </div>
-          <div className="hidden h-tabs shrink-0 bg-shell shadow-[inset_0_-1px_var(--line)] lg:flex">
-            <h1 className="flex max-w-80 items-center gap-2 border-t-2 border-r border-t-accent bg-editor px-3.5 text-[13px] text-text-strong">
-              {icon}
-              <span className="truncate">{title}</span>
+          </TopBar>
+          <TabBar>
+            <FileTab as="h1" icon={icon} title={title}>
               {badge}
               {isChanged && <ChangedDot />}
-            </h1>
+            </FileTab>
             {isChanged && (
               <a href={changesPath(id)} className={cn(smallButtonStyle("primary"), "my-0.5 mr-2.5 ml-auto")}>
                 <Icon name="upload" size={14} />
                 {screen === "about" ? t("적용 준비") : t("업로드 준비")}
               </a>
             )}
-          </div>
+          </TabBar>
           {!isReady && !failure && <div aria-hidden="true" className="progress" />}
           {!isReady && failure && <LoadFailed title={failureTitle} message={failure} onRetry={onRetry} />}
           {isReady && children}

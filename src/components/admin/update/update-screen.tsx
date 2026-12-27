@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FileTab, TabBar } from "@/components/editor/tab-bar";
+import { TopBar } from "@/components/editor/top-bar";
 import { Icon } from "@/components/icons";
 import { CommandLine } from "@/components/terminal/command-line";
 import { BottomPanel } from "@/components/ui/bottom-panel";
@@ -73,10 +75,9 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
         </>
       }
     >
-      <div className="sticky top-0 z-20 border-b bg-shell px-safe pt-[env(safe-area-inset-top)] lg:hidden">
-        <h1 className="flex h-12 items-center justify-center font-medium text-text-strong">{t("업데이트")}</h1>
+      <TopBar as="h1" title={t("업데이트")}>
         <DemoBar />
-      </div>
+      </TopBar>
       <main className="flex flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex-row lg:p-0">
         <div className="max-lg:contents lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("업데이트")}</div>
@@ -118,12 +119,9 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
         </div>
         <div className={cn("lg:flex lg:min-w-0 lg:flex-1 lg:flex-col", isChoosing ? "order-1" : "order-4")}>
           {file && (
-            <div className="hidden h-tabs shrink-0 bg-shell shadow-[inset_0_-1px_var(--line)] lg:flex">
-              <div title={file.path} className="flex max-w-80 items-center gap-2 border-t-2 border-r border-t-accent bg-editor px-3.5 text-[13px] text-text-strong">
-                <Icon name="branch" size={14} />
-                <span className="truncate">{fileName(file.path)}</span>
-              </div>
-            </div>
+            <TabBar>
+              <FileTab icon={<Icon name="branch" size={14} />} title={fileName(file.path)} hint={file.path} />
+            </TabBar>
           )}
           {isLoading && <div aria-hidden="true" className="progress" />}
           <section
