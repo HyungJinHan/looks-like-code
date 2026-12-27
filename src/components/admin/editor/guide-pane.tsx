@@ -9,6 +9,8 @@ import { Collapse } from "@/components/ui/collapse";
 import { usePreview } from "@/hooks/use-preview";
 import { searchSymbols, SYMBOLS, typedOf } from "@/lib/admin/symbols";
 import { searchSyntax, shortOf, bundleSyntax, type Syntax, type SyntaxRow } from "@/lib/admin/syntax";
+import { smallButtonStyle } from "@/components/ui/button";
+import { FIELD } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { PreviewContent } from "./preview-content";
 
@@ -37,7 +39,7 @@ export function GuidePane({ syntax, calendar, onInsert }: GuidePaneProps) {
           placeholder={t("문법과 특수문자 찾기. 예: 각주, 화살표")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-11 w-full rounded border border-field-line bg-field px-3 text-base outline-none placeholder:text-text-dim focus:border-accent lg:h-8 lg:text-sm"
+          className={FIELD}
         />
         <p className="mt-2 text-[13px] text-text-dim">
           <Trans i18nKey="본문에서 <key>/</key> 를 눌러도 바로 넣을 수 있습니다." components={{ key: <Key /> }} />
@@ -134,7 +136,7 @@ function GuideItem({ row: { name, items }, calendar, open, onToggle, onInsert }:
                   type="button"
                   aria-pressed={index === chosen}
                   onClick={() => setChosen(index)}
-                  className="h-10 rounded border border-field-line px-3 text-[15px] text-text-dim transition-colors hover:bg-hover aria-pressed:border-accent aria-pressed:bg-selected aria-pressed:text-text-strong lg:h-7 lg:px-2.5 lg:text-[13px]"
+                  className="h-11 rounded border border-field-line px-3 text-[15px] text-text-dim transition-colors hover:bg-hover aria-pressed:border-accent aria-pressed:bg-selected aria-pressed:text-text-strong lg:h-8 lg:px-2.5 lg:text-[13px]"
                 >
                   {t(kind, { context: "kind" })}
                 </button>
@@ -150,7 +152,7 @@ function GuideItem({ row: { name, items }, calendar, open, onToggle, onInsert }:
             <button
               type="button"
               onClick={() => onInsert(item)}
-              className="flex h-11 items-center gap-2 rounded border border-field-line px-3.5 text-[15px] transition-colors hover:bg-hover active:bg-selected lg:h-[30px] lg:text-[13px]"
+              className={smallButtonStyle()}
             >
               <Icon name="plus" size={14} />
               {t("본문에 넣기")}
