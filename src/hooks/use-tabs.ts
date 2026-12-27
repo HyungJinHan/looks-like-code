@@ -45,14 +45,17 @@ export const closeTab = (path: string) => write(read().filter((tab) => !isSameTa
 const positions = new Map<string, number>();
 const keyOf = (path: string) => pathKey(originalPath(path));
 let returning = false;
+/** 지금 보이는 화면. 뒤로 가기에서는 주소가 화면보다 먼저 바뀌어 주소로는 알 수 없다 */
+let shown: string | undefined;
 
-export const rememberPosition = (path: string) => positions.set(keyOf(path), window.scrollY);
+export const rememberPosition = () => shown !== undefined && positions.set(keyOf(shown), window.scrollY);
 /** 탭을 눌러 돌아간다. 링크로 새로 열 때는 처음부터 보인다 */
 export const returnToTab = () => {
   returning = true;
 };
 
 export function restorePosition(path: string) {
+  shown = path;
   if (!returning) return;
   returning = false;
   window.scrollTo(0, positions.get(keyOf(path)) ?? 0);

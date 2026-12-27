@@ -15,7 +15,7 @@ let target: string | null = null;
 const listeners = new Set<() => void>();
 
 export function startNavigation(url: string) {
-  rememberPosition(withoutBase(location.pathname));
+  rememberPosition();
   target = withoutBase(new URL(url, location.href).pathname);
   listeners.forEach((notify) => notify());
 }
