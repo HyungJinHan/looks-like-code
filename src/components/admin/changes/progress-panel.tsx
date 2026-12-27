@@ -1,12 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { BottomPanel } from "@/components/ui/bottom-panel";
 import { TerminalButton, TerminalFrame, TerminalWindow } from "@/components/ui/terminal-window";
 import { closeTerminal, openTerminal, useTerminalHeight } from "@/hooks/use-terminal";
-import { useIsDesktop } from "@/hooks/use-media";
+import { isDesktop, useIsDesktop } from "@/hooks/use-media";
 import { cn } from "@/lib/utils";
 import { Mark, STATUS, type Status } from "./step-list";
 
@@ -17,6 +17,13 @@ export function ProgressPanel({ onClear, children }: ProgressPanelProps) {
   const { t } = useTranslation();
   const isOpen = useTerminalHeight() > 0;
   const title = t("진행 상황");
+  // 휴대폰에서는 화면을 가리므로 다른 화면에 다녀오면 닫아 둔다
+  useEffect(
+    () => () => {
+      if (!isDesktop()) closeTerminal();
+    },
+    [],
+  );
   const content = <div aria-live="polite">{children}</div>;
   if (useIsDesktop()) {
     return (
@@ -36,7 +43,17 @@ export function ProgressPanel({ onClear, children }: ProgressPanelProps) {
       closeBelow={140}
       open={isOpen}
       onOpenChange={(open) => !open && closeTerminal()}
-      tabs={[{ label: title, content: <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-3.5 font-mono text-sm leading-6">{content}</div> }]}
+      tabs={[
+        {
+          label: title,
+          // 거꾸로 쌓아서 새로 나온 글이 늘 보인다
+          content: (
+            <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overscroll-contain px-4">
+              <div className="shrink-0 grow pt-2 pb-3.5 font-mono text-sm leading-6">{content}</div>
+            </div>
+          ),
+        },
+      ]}
     />
   );
 }
@@ -53,7 +70,11 @@ export const ProgressButton = ({ status }: { status?: Status }) => {
   const { t } = useTranslation();
   return (
     <TerminalButton label={t("진행 상황")} title={t("진행 상황 (Ctrl+`)")}>
-      {status && <span className="ml-2.5 max-w-80"><Text status={status} /></span>}
+      {status && (
+        <span className="ml-2.5 max-w-80">
+          <Text status={status} />
+        </span>
+      )}
     </TerminalButton>
   );
 };
