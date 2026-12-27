@@ -9,12 +9,19 @@ type DetailHeaderProps = {
   meta: ReactNode[];
   description: ReactNode;
   actions?: ReactNode;
+  /** 칸이 좁으면 글을 그림 옆에 두지 않고 아래로 내린다 */
+  stacks?: boolean;
+};
+
+const STACK = {
+  columns: "max-lg:@min-[300px]:grid-cols-[auto_1fr] lg:@min-[400px]:grid-cols-[auto_1fr]",
+  actions: "max-lg:@min-[300px]:col-span-2 lg:@min-[400px]:col-span-2",
 };
 
 /** 확장 프로그램 상세 화면의 머리: 큰 그림, 이름, 간단한 정보, 버튼. 놓인 칸이 좁으면 PC 에서도 작게 그린다 */
-export function DetailHeader({ icon, name, meta, description, actions }: DetailHeaderProps) {
+export function DetailHeader({ icon, name, meta, description, actions, stacks }: DetailHeaderProps) {
   return (
-    <header className={cn("grid items-start gap-x-4 gap-y-4 pb-4 lg:@min-[480px]:items-center lg:@min-[480px]:gap-x-[26px] lg:@min-[480px]:gap-y-3.5 lg:@min-[480px]:pb-[22px]", icon && "grid-cols-[auto_1fr]")}>
+    <header className={cn("grid items-start gap-x-4 gap-y-4 pb-4 lg:@min-[480px]:items-center lg:@min-[480px]:gap-x-[26px] lg:@min-[480px]:gap-y-3.5 lg:@min-[480px]:pb-[22px]", icon && (stacks ? STACK.columns : "grid-cols-[auto_1fr]"))}>
       {icon && (
         <div
           className={cn(
@@ -39,7 +46,7 @@ export function DetailHeader({ icon, name, meta, description, actions }: DetailH
         </div>
         <p className="text-[15px] leading-normal break-keep lg:@min-[480px]:text-base">{description}</p>
       </div>
-      {actions && <div className={cn("flex flex-wrap gap-2 lg:@min-[480px]:self-start", icon && "col-span-2 lg:@min-[480px]:col-span-1")}>{actions}</div>}
+      {actions && <div className={cn("flex flex-wrap gap-2 lg:@min-[480px]:self-start", icon && [stacks ? STACK.actions : "col-span-2", "lg:@min-[480px]:col-span-1"])}>{actions}</div>}
     </header>
   );
 }

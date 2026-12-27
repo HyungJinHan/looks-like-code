@@ -37,8 +37,9 @@ type ProfileHeaderProps = { profile: Profile; /** 아직 올리지 않은 사진
 export function ProfileHeader({ profile, avatar = profile.avatar, postCount }: ProfileHeaderProps) {
   const links = readLinks(profile.links);
   return (
-    <>
+    <div className="@container">
       <DetailHeader
+        stacks
         icon={avatar && <img src={withBase(avatar)} alt="" width={128} height={128} className="size-full bg-white object-cover" />}
         name={profile.name}
         meta={[site.title, profile.job, <T key="posts" k="글 {{count}}" values={{ count: postCount }} />]}
@@ -46,7 +47,7 @@ export function ProfileHeader({ profile, avatar = profile.avatar, postCount }: P
         actions={links.length > 0 && <LinkButtons links={links} />}
       />
       <hr className="mt-1 mb-5 lg:mb-[26px]" />
-    </>
+    </div>
   );
 }
 
