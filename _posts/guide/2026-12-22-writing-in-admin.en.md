@@ -21,6 +21,8 @@ Links have their own window for the name and address. **Choose from my posts** l
 
 Characters that are awkward to type work the same way. `/1` gives ①, `/->` gives →, and `/arrows` or `/special` lists several at once. You can also pick them under **Special characters** in the **Syntax** tab.
 
+To give readers a place to write, insert a box with `/memo` and name it. What they write is collected in the notes window and stays only in their own browser, separately for each post.
+
 > Math and diagrams appear only after you turn on **Use math** or **Use diagrams** in **Post info**.
 {: .prompt-info }
 
