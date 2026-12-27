@@ -28,12 +28,11 @@ type EditScreenProps = {
   token: string;
   account: Account;
   changeCount: number;
-  onNew: () => void;
   onExpire: () => void;
 };
 
 /** 글 하나를 쓴다 */
-export function EditScreen({ target, openPart, find, start, posts, drafts, token, account, changeCount, onNew, onExpire }: EditScreenProps) {
+export function EditScreen({ target, openPart, find, start, posts, drafts, token, account, changeCount, onExpire }: EditScreenProps) {
   const { t } = useTranslation();
   const { document, update, changed, failure, retry } = usePostDocument({ target, start, token, onExpire });
   const saveFailed = useSaveFailed();

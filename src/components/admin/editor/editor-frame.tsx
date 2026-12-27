@@ -69,7 +69,7 @@ export function EditorFrame({ id, account, screen, changeCount, title, icon, bad
         style={area}
         onDragOver={blockFileDrop}
         onDrop={blockFileDrop}
-        className="fixed inset-x-0 z-10 flex h-dvh bg-editor px-safe lg:top-title lg:bottom-status lg:left-side lg:h-auto"
+        className="fixed inset-x-0 z-10 flex h-dvh bg-editor px-safe lg:top-title lg:bottom-status transition-[left] duration-200 lg:left-side lg:h-auto"
       >
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar

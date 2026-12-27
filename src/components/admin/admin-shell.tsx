@@ -42,6 +42,8 @@ export const changesLabel = (count: number) => (count ? t("변경 사항 {{count
 /** 글 관리 화면의 PC 뼈대. 메뉴는 화면을 만들 때마다 하나씩 늘린다 */
 export function AdminShell({ account, screen, changeCount = 0, status, progress, isLoading, children }: AdminShellProps) {
   const { t } = useTranslation();
+  // 이 화면들의 왼쪽 칸에는 올릴 것과 버튼이 있어 접지 않는다
+  const hasOwnSide = screen === "changes" || screen === "update";
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-30 hidden h-title items-center justify-center border-b bg-shell text-[13px] text-text-dim lg:flex">
@@ -63,10 +65,10 @@ export function AdminShell({ account, screen, changeCount = 0, status, progress,
           </>
         }
       >
-        <ExplorerToggle openClass="text-text-strong" />
+        <ExplorerToggle openClass="text-text-strong" onLeave={hasOwnSide ? () => (location.hash = LIST_PATH) : undefined} />
         <nav aria-label={t("메뉴")}>
           <SideLink icon="list" label={t("글 목록")} href={LIST_PATH} isCurrent={screen === "list" || screen === "edit"} />
-          <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes" || screen === "update"}>
+          <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={hasOwnSide}>
             {changeCount > 0 && <CountBadge count={changeCount} />}
           </SideLink>
           <SideLink icon="info" label={t("정보")} href={ABOUT_PATH} isCurrent={screen === "about"} />

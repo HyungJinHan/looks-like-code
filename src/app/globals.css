@@ -32,6 +32,7 @@
   word-break: normal;
 }
 
+/* 글 탐색기를 접으면 아이콘 줄만 남는다 */
 html {
   --side: calc(48px + var(--spacing-sidebar));
   &[data-explorer="closed"] {

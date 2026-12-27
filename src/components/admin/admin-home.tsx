@@ -95,7 +95,7 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
   const account = { login: session.login, onLogout };
   return (
     <PostCount value={posts.length}>
-      {!["changes", "update"].includes(route.screen) && <PostSidebar target={target ?? undefined} posts={posts} drafts={drafts} onNew={openNew} />}
+      <PostSidebar target={target ?? undefined} posts={posts} drafts={drafts} isHidden={["changes", "update"].includes(route.screen)} onNew={openNew} />
       <div ref={list} hidden={!isList}>
         <AdminShell
           account={account}
@@ -124,7 +124,6 @@ export function AdminHome({ session, content: { posts: saved, aboutSha, blogSha,
           drafts={drafts}
           token={session.token}
           account={account}
-          onNew={openNew}
           onExpire={expire}
           changeCount={changes.length}
         />

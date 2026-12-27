@@ -43,7 +43,7 @@ export function ContactScreen({ isList, account, installed, changeCount, postCou
       <TopBar title={title} left={<BackLink href={isList ? CONTACT_PATH : LIST_PATH} label={isList ? t("문의하기로") : t("글 목록으로")} />} right={<TopSpace />}>
         <DemoBar />
       </TopBar>
-      <main className="flex min-h-[calc(100dvh-var(--spacing-nav))] flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-side lg:min-h-0 lg:p-0">
+      <main className="flex min-h-[calc(100dvh-var(--spacing-nav))] flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status transition-[left] duration-200 lg:left-side lg:min-h-0 lg:p-0">
         <TabBar>
           <FileTab icon={<Icon name="talk" size={14} />} title={title} />
         </TabBar>
