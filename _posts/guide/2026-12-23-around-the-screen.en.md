@@ -12,8 +12,9 @@ This is what your visitors see. They can read it as a blog even if they have nev
 | Top | Search posts. Pressing `/` opens it too |
 | Far left | Go to Home, Categories, Tags, Archives and About. Your profile and settings (gear) are at the bottom |
 | Post explorer | Categories appear as folders and posts as files |
+| Outline | The headings of the current post. Press one to go to it |
 | Timeline | When the current post was published and edited. On other screens, recently changed posts |
-| Right of a post | On this page (outline) |
+| Right of a post | The minimap, a small picture of the whole post. Drag the box, or press any spot, to go there |
 | Bottom | The status bar. Press **Terminal** to open the terminal |
 
 ## On a phone
