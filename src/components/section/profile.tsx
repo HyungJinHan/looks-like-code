@@ -22,7 +22,7 @@ export const LinkButtons = ({ links }: { links: ReturnType<typeof readLinks> }) 
       href={url}
       {...OUTSIDE}
       className={cn(
-        "flex h-10 items-center gap-[7px] rounded-[3px] px-[13px] text-sm/5 transition-[filter] hover:brightness-110 active:brightness-95 lg:h-7 lg:px-[11px] lg:text-[13px]/5",
+        "flex min-h-10 max-w-full items-center gap-[7px] rounded-[3px] px-[13px] py-1 text-sm/5 transition-[filter] hover:brightness-110 active:brightness-95 lg:min-h-7 lg:px-[11px] lg:text-[13px]/5",
         index === 0 ? "bg-remote text-white" : "bg-selected text-text-strong",
       )}
     >
