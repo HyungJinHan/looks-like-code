@@ -33,7 +33,6 @@ export function PostView({ post }: { post: Post }) {
   return (
     <EditorPage
       title={post.title}
-      homeTab
       icon={<MarkdownIcon size={11} />}
       crumbs={[...post.categories.map((name) => ({ label: <Name key={name} of={name} />, href: categoryPath(name) })), { label: post.title }]}
       minimap={<Minimap key={post.url} />}

@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@/components/icons";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { MobileBar } from "./mobile-bar";
-import { FileTab, TAB, TabBar } from "./tab-bar";
+import { OpenTabs } from "./open-tabs";
 
 type Crumb = { label: ReactNode; href?: string };
 
@@ -18,8 +17,6 @@ type EditorPageProps = {
   crumbs: Crumb[];
   /** 위치 표시의 오른쪽 끝에 놓는 것 */
   beside?: ReactNode;
-  /** 홈 탭을 함께 연다 (글 화면) */
-  homeTab?: boolean;
   /** 넓은 화면에서 오른쪽에 두는 것 (인기 태그 · 정보) */
   aside?: ReactNode;
   /** 편집기 오른쪽 끝에 붙는 미니맵 (글 화면) */
@@ -37,9 +34,8 @@ type EditorPageProps = {
 };
 
 /** 편집기 한 칸: 탭, 위치 표시, 본문, 오른쪽 칸 */
-export function EditorPage({ title, isHome, icon, crumbs, beside, homeTab, aside, minimap, stackAside, panel, centered, hasProblem, isLoading, children }: EditorPageProps) {
+export function EditorPage({ title, isHome, icon, crumbs, beside, aside, minimap, stackAside, panel, centered, hasProblem, isLoading, children }: EditorPageProps) {
   const { t } = useTranslation();
-  const home = <Icon name="home" size={14} />;
   return (
     <div
       className={cn(
@@ -49,22 +45,7 @@ export function EditorPage({ title, isHome, icon, crumbs, beside, homeTab, aside
     >
       <MobileBar title={isHome ? site.title : title} />
       {isLoading && <div aria-hidden="true" className="progress lg:hidden" />}
-      <TabBar className="sticky top-title z-10">
-        {homeTab && (
-          <Link href="/" className={cn(TAB, "border-t-transparent px-3 text-text-dim transition-colors hover:text-text-strong")}>
-            {home}
-            {t("홈")}
-          </Link>
-        )}
-        <FileTab icon={isHome ? home : icon} title={title} className={cn("px-3", hasProblem && "text-hash")}>
-          {hasProblem && <span className="text-xs">1</span>}
-          {!isHome && (
-            <Link href="/" aria-label={t("탭 닫기")} title={t("탭 닫기")} className="rounded transition-colors hover:bg-hover">
-              <Icon name="close" size={14} />
-            </Link>
-          )}
-        </FileTab>
-      </TabBar>
+      <OpenTabs title={title} icon={icon} isHome={isHome} hasProblem={hasProblem} isLoading={isLoading} />
       <div className={cn(minimap && "@container relative")}>
         <div className={cn("-mb-3 flex lg:mb-0", minimap && "lg:@min-[700px]:pr-minimap")}>
           <nav aria-label={t("현재 위치")} className="min-w-0 flex-1 truncate px-4 py-3 text-sm text-text-dim lg:py-[5px] lg:text-[13px]">

@@ -32,7 +32,7 @@ export function PageSkeleton({ path }: { path: string }) {
   const { kind, icon, title, crumbs } = describePage(path, folders);
   const aside = { home: <PopularTags />, section: <PopularTags />, detail: <FactsSkeleton />, post: undefined }[kind];
   return (
-    <EditorPage title={title} isHome={kind === "home"} icon={<PageIcon name={icon} />} crumbs={crumbs} homeTab={kind === "post"} aside={aside} minimap={kind === "post" && <MinimapStrip />} isLoading>
+    <EditorPage title={title} isHome={kind === "home"} icon={<PageIcon name={icon} />} crumbs={crumbs} aside={aside} minimap={kind === "post" && <MinimapStrip />} isLoading>
       <div role="status" aria-label={t("불러오는 중")}>
         {kind === "home" && <HomeSkeleton isFirst={samePath(path, "/")} />}
         {kind === "post" && (

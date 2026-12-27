@@ -9,8 +9,9 @@ This is what your visitors see. They can read it as a blog even if they have nev
 
 | Place | What it does |
 | :-- | :-- |
-| Top | Search posts. Pressing `/` opens it too |
-| Far left | Go to Home, Categories, Tags, Archives and About. Your profile and settings (gear) are at the bottom |
+| Top | Search for categories, tags and posts. Pressing `/` opens it too. The button on the right collapses and expands the left panel |
+| Far left | Post explorer, search, categories, tags and archives. Pressing one only changes the list beside it, so your post stays open. Your profile (About) and settings (the gear) are at the bottom |
+| Tabs | Home and the pages you have opened. Press one to go back to where you were |
 | Post explorer | Categories appear as folders and posts as files |
 | Outline | The headings of the current post. Press one to go to it |
 | Timeline | When the current post was published and edited. On other screens, recently changed posts |
