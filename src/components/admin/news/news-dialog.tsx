@@ -6,7 +6,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { ReleaseSections, ReleaseVersion } from "@/components/template/release-sections";
-import { BottomPanel, PromptLine } from "@/components/ui/bottom-panel";
+import { CommandLine } from "@/components/terminal/command-line";
+import { BottomPanel } from "@/components/ui/bottom-panel";
 import { buttonStyle } from "@/components/ui/button";
 import { Bone } from "@/components/state/bone";
 import { templateLinks } from "@/config/template";
@@ -84,7 +85,7 @@ function NewsPanel({ isNewer, canGoBack, open, onMute, onClose, children }: Fram
           content: (
             <>
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-5 break-keep">
-                <PromptLine command={isNewer ? "update" : "releases"} />
+                <CommandLine command={isNewer ? "update" : "releases"} />
                 <div className="mt-2">{children}</div>
               </div>
               {(isNewer || canGoBack) && (
