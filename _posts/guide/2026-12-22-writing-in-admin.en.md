@@ -13,13 +13,15 @@ Open your blog's address with `/admin/` at the end. If you have not connected it
 
 Press `/` in the text to insert headings, tables, callouts, photos and more. Keep typing, as in `/table`, to search. The **Syntax** tab has every form with an example.
 
-Press `Enter` in a quote or a list and the next line starts with the same `>` or `-`. Press it again on an empty line to finish. `Shift` + `Enter` only breaks the line.
+Press `Enter` in a quote or a list and the next line starts with the same `>` or `-`. A numbered list gets the next number, and adding an item in the middle renumbers the rest. Press it again on an empty line to finish. `Shift` + `Enter` only breaks the line.
 
 Select some text and paste a URL to turn it into a link. Select some text and press `` ` `` or `(` to wrap it instead of replacing it. Select text and press `*` for italics, press it again for bold, or press `~` for strikethrough.
 
 Links have their own window for the name and address. **Choose from my posts** lets you link to a published post from a list. Turn on **Open in a new window** and the link opens a new window without closing the post being read, with an icon next to the link. It turns on by itself when you enter an address on another site. To edit a link you already added, put the cursor on it and open the window again.
 
 Characters that are awkward to type work the same way. `/1` gives ①, `/->` gives →, and `/arrows` or `/special` lists several at once. You can also pick them under **Special characters** in the **Syntax** tab.
+
+For a quiz, insert options with `/choices`. Readers pick one, and press it again to clear it.
 
 To give readers a place to write, insert a box with `/memo` and name it. What they write is collected in the notes window and stays only in their own browser, separately for each post.
 
