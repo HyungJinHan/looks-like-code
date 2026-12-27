@@ -28,13 +28,12 @@ type BlogScreenProps = {
   token: string;
   account: Account;
   changeCount: number;
-  editPath?: string;
   postCount: number;
   onExpire: () => void;
 };
 
 /** 모든 방문자에게 적용되는 설정. 여기서는 고치기만 하고, 적용은 «변경 사항»에서 한다 */
-export function BlogScreen({ sha, draft, token, account, changeCount, editPath, postCount, onExpire }: BlogScreenProps) {
+export function BlogScreen({ sha, draft, token, account, changeCount, postCount, onExpire }: BlogScreenProps) {
   const { t } = useTranslation();
   const { document: form, update, changed, failure, retry } = useBlogForm({ sha, draft, token, onExpire });
   const hasFailed = useSaveFailed(blogStore);
@@ -48,7 +47,6 @@ export function BlogScreen({ sha, draft, token, account, changeCount, editPath, 
       account={account}
       screen="blog"
       changeCount={changeCount}
-      editPath={editPath}
       isLoading={isLoading}
       status={
         <>
@@ -79,7 +77,7 @@ export function BlogScreen({ sha, draft, token, account, changeCount, editPath, 
         {count > 0 && changed && <p className="border-t px-4 py-1.5 text-center text-[13px] text-hash">{t("고칠 곳이 {{count}}군데 있습니다", { count })}</p>}
         <DemoBar />
       </TopBar>
-      <main className="flex min-h-[calc(100dvh-var(--spacing-nav))] flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:min-h-0 lg:p-0">
+      <main className="flex min-h-[calc(100dvh-var(--spacing-nav))] flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-side lg:min-h-0 lg:p-0">
         <TabBar>
           <FileTab icon={<Icon name="sliders" size={14} />} title={t("블로그 설정")}>
             {changed && <ChangedDot />}

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/icons";
 import { ExplorerToggle } from "@/components/editor/explorer-toggle";
-import { CURRENT, SIDE_ITEM } from "@/components/editor/nav-style";
+import { SIDE_ITEM } from "@/components/editor/nav-style";
 import { SideLink, SideMenu } from "@/components/editor/side-menu";
 import { StatusFrame, StatusLoading } from "@/components/editor/status-frame";
 import { WindowButtons } from "@/components/editor/window-buttons";
@@ -29,8 +29,6 @@ type AdminShellProps = {
   screen: "list" | "edit" | "changes" | "update" | "about" | "blog" | "contact";
   /** 아직 올리지 않은 것의 수 */
   changeCount?: number;
-  /** 목록에서 글 쓰기 메뉴를 누르면 갈 곳 */
-  editPath?: string;
   /** 아래 상태 줄에 보일 것 */
   status: ReactNode;
   /** 진행 상황 창이 있는 화면. 상태 줄에 여닫는 버튼을 둔다 */
@@ -42,7 +40,7 @@ type AdminShellProps = {
 export const changesLabel = (count: number) => (count ? t("변경 사항 {{count}}개", { count }) : t("변경 사항"));
 
 /** 글 관리 화면의 PC 뼈대. 메뉴는 화면을 만들 때마다 하나씩 늘린다 */
-export function AdminShell({ account, screen, changeCount = 0, editPath, status, progress, isLoading, children }: AdminShellProps) {
+export function AdminShell({ account, screen, changeCount = 0, status, progress, isLoading, children }: AdminShellProps) {
   const { t } = useTranslation();
   return (
     <>
@@ -65,13 +63,9 @@ export function AdminShell({ account, screen, changeCount = 0, editPath, status,
           </>
         }
       >
+        <ExplorerToggle openClass="text-text-strong" />
         <nav aria-label={t("메뉴")}>
-          <SideLink icon="list" label={t("글 목록")} href={LIST_PATH} isCurrent={screen === "list"} />
-          {screen === "edit" ? (
-            <ExplorerToggle className={CURRENT} />
-          ) : (
-            editPath && <SideLink icon="files" label={t("글 쓰기")} href={editPath} />
-          )}
+          <SideLink icon="list" label={t("글 목록")} href={LIST_PATH} isCurrent={screen === "list" || screen === "edit"} />
           <SideLink icon="branch" label={t("변경 사항")} description={changesLabel(changeCount)} href={changesPath()} isCurrent={screen === "changes" || screen === "update"}>
             {changeCount > 0 && <CountBadge count={changeCount} />}
           </SideLink>

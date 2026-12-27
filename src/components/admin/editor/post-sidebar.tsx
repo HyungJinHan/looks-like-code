@@ -14,21 +14,21 @@ import { buildExplorer } from "@/lib/posts/explorer-tree";
 
 const ROOT_INDENT = 16;
 
-type PostSidebarProps = { target: Target; posts: ManagedPost[]; drafts: Draft[]; onNew: () => void };
+type PostSidebarProps = { target?: Target; posts: ManagedPost[]; drafts: Draft[]; onNew: () => void };
 
 export function PostSidebar({ target, posts, drafts, onNew }: PostSidebarProps) {
   const { t } = useTranslation();
   const folders = useMemo(() => buildExplorer(posts.toReversed().map((post) => ({ categories: post.categories, post }))), [posts]);
-  const { open, toggle, closeAll } = useOpenFolders(target.id, target.post?.categories ?? []);
+  const { open, toggle, closeAll } = useOpenFolders(target?.id ?? "", target?.post?.categories ?? []);
   const files = new Set(posts.map(({ file }) => file));
   const written = drafts.filter(({ id }) => !files.has(id)).map(({ id, document }) => ({ id, title: titleOf(document) }));
   // 아직 한 글자도 쓰지 않은 새 글
-  const isEmpty = isNew(target.id) && !target.draft && !isStarter(target.id);
+  const isEmpty = target && isNew(target.id) && !target.draft && !isStarter(target.id);
   const created = isEmpty ? [{ id: target.id, title: t("제목 없는 글") }, ...written] : written;
 
   return (
     <ExplorerFrame
-      className="shrink-0"
+      className="fixed top-title bottom-status left-12 z-10"
       tools={<ExplorerTool icon="plus" label={t("새 글 쓰기")} onClick={onNew} />}
       onCloseAll={closeAll}
       head={
@@ -39,14 +39,14 @@ export function PostSidebar({ target, posts, drafts, onNew }: PostSidebarProps) 
     >
       {/* 새 글은 카테고리를 정하기 전일 수 있어 폴더 위에 둔다 */}
       {created.map((item) => (
-        <PostLink key={item.id} {...item} current={item.id === target.id} indent={ROOT_INDENT} isPrivate />
+        <PostLink key={item.id} {...item} current={item.id === target?.id} indent={ROOT_INDENT} isPrivate />
       ))}
       <FolderTree
         folders={folders}
         open={open}
         onToggle={toggle}
         renderPost={({ file, title, status }, indent) => (
-          <PostLink key={file} id={file} title={title} current={file === target.id} indent={indent} isPrivate={status === "private"} />
+          <PostLink key={file} id={file} title={title} current={file === target?.id} indent={indent} isPrivate={status === "private"} />
         )}
       />
     </ExplorerFrame>

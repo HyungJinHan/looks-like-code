@@ -23,12 +23,10 @@ type EditorFrameProps = {
   account: Account;
   screen: "edit" | "about";
   changeCount: number;
-  editPath?: string;
   title: string;
   /** PC 의 탭에서 제목 앞과 뒤에 놓는 표시 */
   icon: ReactNode;
   badge?: ReactNode;
-  sidebar?: ReactNode;
   /** 쓰는 본문. 불러오는 중에는 없다 */
   body?: string;
   /** 불러오는 것의 이름 */
@@ -42,7 +40,7 @@ type EditorFrameProps = {
 };
 
 /** 글과 정보 화면을 쓰는 화면의 틀. 휴대폰은 화면 전체를 쓴다 */
-export function EditorFrame({ id, account, screen, changeCount, editPath, title, icon, badge, sidebar, body, failureTitle, failure, onRetry, isChanged, hasFailed, children }: EditorFrameProps) {
+export function EditorFrame({ id, account, screen, changeCount, title, icon, badge, body, failureTitle, failure, onRetry, isChanged, hasFailed, children }: EditorFrameProps) {
   const { t } = useTranslation();
   const area = useVisibleArea(!useIsDesktop());
   const isReady = body !== undefined;
@@ -53,7 +51,6 @@ export function EditorFrame({ id, account, screen, changeCount, editPath, title,
       account={account}
       screen={screen}
       changeCount={changeCount}
-      editPath={editPath}
       isLoading={!isReady && !failure}
       status={
         isReady && (
@@ -72,9 +69,8 @@ export function EditorFrame({ id, account, screen, changeCount, editPath, title,
         style={area}
         onDragOver={blockFileDrop}
         onDrop={blockFileDrop}
-        className="fixed inset-x-0 z-10 flex h-dvh bg-editor px-safe lg:top-title lg:bottom-status lg:left-12 lg:h-auto"
+        className="fixed inset-x-0 z-10 flex h-dvh bg-editor px-safe lg:top-title lg:bottom-status lg:left-side lg:h-auto"
       >
-        {sidebar}
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar
             // 화면 전체를 감싼 main 이 이미 양옆을 비운다

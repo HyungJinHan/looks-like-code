@@ -43,7 +43,6 @@ type ChangesScreenProps = {
   posts: ManagedPost[];
   token: string;
   account: Account;
-  editPath?: string;
   publisher: ReturnType<typeof usePublish>;
   updater: ReturnType<typeof useTemplateUpdate>;
   installed: string;
@@ -52,7 +51,7 @@ type ChangesScreenProps = {
 };
 
 /** 담은 것을 한꺼번에 올린다. 담은 것이 없으면 보고 있는 것 하나만 올린다. 쓰다 만 다른 글이 함께 올라가지 않는다 */
-export function ChangesScreen({ id, changes, posts, token, account, editPath, publisher, updater, installed, refresh, onExpire }: ChangesScreenProps) {
+export function ChangesScreen({ id, changes, posts, token, account, publisher, updater, installed, refresh, onExpire }: ChangesScreenProps) {
   const { t } = useTranslation();
   const { uploads, shown, isSaving, publish, revert, clear } = publisher;
   const picks = usePicks();
@@ -85,7 +84,6 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
       account={account}
       screen="changes"
       changeCount={changes.length}
-      editPath={editPath}
       progress={{ status }}
       isLoading={change && !checked && !failure}
       status={
@@ -99,7 +97,7 @@ export function ChangesScreen({ id, changes, posts, token, account, editPath, pu
         <DemoBar />
       </TopBar>
       <main className="px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex lg:p-0">
-        <div className="lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell">
+        <div className="lg:w-sidebar lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("변경 사항")}</div>
           {change && (
             <PublishForm
