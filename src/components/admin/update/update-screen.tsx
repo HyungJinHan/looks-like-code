@@ -35,7 +35,7 @@ type UpdateScreenProps = {
 /** 템플릿의 새 버전을 가져온다. 바뀔 내용을 먼저 보이고, 누르기 전에는 아무것도 바꾸지 않는다 */
 export function UpdateScreen({ updater, account, changeCount, editPath, postCount }: UpdateScreenProps) {
   const { t } = useTranslation();
-  const { plan, progress, picks, isLatest, failure, pick, revert, reload } = updater;
+  const { plan, progress, picks, failure, pick, revert, reload } = updater;
   const [selected, setSelected] = useState<string>();
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   /** 휴대폰에서 창으로 보고 있는 파일 */
@@ -50,7 +50,7 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
   const isChoosing = !progress && file !== undefined && clashKeys(file).length > 0;
   const viewed = files.find(({ path }) => path === opened);
   const versions = progress ?? plan;
-  const isLoading = !versions && !isLatest && !failure;
+  const isLoading = !versions && !failure;
 
   const question = useRevertQuestion(revert);
   /** 끝난 것을 화면에서 지웠다 */
@@ -145,7 +145,7 @@ export function UpdateScreen({ updater, account, changeCount, editPath, postCoun
           <ProgressPanel onClear={shown && isFinished ? () => setCleared(shown) : undefined}>
             <CommandLine command={shown ? `${shown.kind} ${shown.from} ${shown.to}` : ""} />
             {shown && <PublishStepList at={shown} />}
-            {(shown || !progress) && !isLatest && !failure && (
+            {(shown || !progress) && !failure && (
               <p className="break-keep text-text-dim">
                 <Result updater={updater} />
               </p>
