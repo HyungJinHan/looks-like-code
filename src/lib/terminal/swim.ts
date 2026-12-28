@@ -5,10 +5,17 @@ const TURTLE_RADIUS = 10;
 const GRAVITY = 640;
 const MAX_FALL = 290;
 const RISE = -215;
-const FIRST_SPEED = 150;
-const MAX_SPEED = 230;
-const SPEED_UP = 3;
+/** 괄호 50개를 지날 때까지 계속 빨라지고 틈도 좁아진다 */
+const FIRST_SPEED = 165;
+const MAX_SPEED = 300;
+const SPEED_UP = 2.7;
+const FIRST_GAP = 108;
+const LEAST_GAP = 92;
+const GAP_DOWN = 0.32;
+/** 빨라져도 위아래로 옮겨 갈 틈이 있게 괄호 사이도 조금씩 멀어진다 */
 const GATE_DISTANCE = 250;
+const MOST_DISTANCE = 320;
+const DISTANCE_UP = 1.4;
 /** 이웃한 틈의 높이 차이. 비슷한 높이가 이어지지 않으면서, 떠올라 닿을 수 있을 만큼만 달라진다 */
 const LEAST_SHIFT = 30;
 const MOST_SHIFT = 90;
@@ -16,7 +23,7 @@ const MOST_SHIFT = 90;
 const FORGIVENESS = 7;
 
 export type Size = { width: number; height: number };
-type Gate = { id: number; x: number; /** 틈의 가운데 */ center: number };
+type Gate = { id: number; x: number; /** 틈의 가운데 */ center: number; gap: number };
 export type Swim = {
   y: number;
   speedY: number;
@@ -31,17 +38,20 @@ export type Swim = {
 /** 거북이의 자리. 좁은 화면에서는 다가오는 괄호가 미리 보이게 왼쪽으로 옮긴다 */
 export const turtleX = ({ width }: Size) => Math.min(150, width * 0.235);
 
-export const gapOf = ({ height }: Size) => Math.min(108, height / 2);
+export const gapOf = (id: number, { height }: Size) => Math.min(Math.max(LEAST_GAP, FIRST_GAP - id * GAP_DOWN), height / 2);
 
 function addGates(gates: Gate[], size: Size, random: () => number) {
   const all = [...gates];
-  const margin = gapOf(size) / 2 + 18;
   for (;;) {
     const last = all.at(-1);
-    const x = last ? last.x + GATE_DISTANCE : Math.max(Math.min(420, size.width + 40), size.width * 0.42);
-    if (last && x > size.width + GATE_DISTANCE) return all;
+    const id = (last?.id ?? -1) + 1;
+    const distance = Math.min(MOST_DISTANCE, GATE_DISTANCE + id * DISTANCE_UP);
+    const x = last ? last.x + distance : Math.max(Math.min(420, size.width + 40), size.width * 0.42);
+    if (last && x > size.width + distance) return all;
+    const gap = gapOf(id, size);
+    const margin = gap / 2 + 18;
     const center = nextCenter(last?.center ?? size.height / 2, margin, size.height - margin, random);
-    all.push({ id: (last?.id ?? -1) + 1, x, center });
+    all.push({ id, x, center, gap });
   }
 }
 
@@ -85,9 +95,9 @@ export function step(swim: Swim, seconds: number, size: Size, random = Math.rand
     speedY: y === TURTLE_RADIUS ? Math.max(0, fall) : fall,
     gates: addGates(moved.filter(({ x }) => x > -GATE_WIDTH), size, random),
     score: swim.score + passed,
-    isOver: y > size.height - TURTLE_RADIUS || moved.some((gate) => hits(gate, y, size)),
+    isOver: y > size.height - TURTLE_RADIUS || moved.some((gate) => hits(gate, y, turtleX(size))),
   };
 }
 
-const hits = ({ x, center }: Gate, y: number, size: Size) =>
-  Math.abs(x - turtleX(size)) < GATE_WIDTH / 2 + TURTLE_RADIUS && Math.abs(y - center) > gapOf(size) / 2 - FORGIVENESS;
+const hits = ({ x, center, gap }: Gate, y: number, turtle: number) =>
+  Math.abs(x - turtle) < GATE_WIDTH / 2 + TURTLE_RADIUS && Math.abs(y - center) > gap / 2 - FORGIVENESS;

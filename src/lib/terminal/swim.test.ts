@@ -48,19 +48,19 @@ describe("헤엄치는 거북이", () => {
 
   it("틈이 화면을 벗어나지 않는다", () => {
     const random = seeded(3);
-    for (const { center } of play(random, 100).gates) {
-      expect(center - gapOf(size) / 2).toBeGreaterThan(0);
-      expect(center + gapOf(size) / 2).toBeLessThan(size.height);
+    for (const { center, gap } of play(random, 100).gates) {
+      expect(center - gap / 2).toBeGreaterThan(0);
+      expect(center + gap / 2).toBeLessThan(size.height);
     }
   });
 
   it.each([1, 2, 3])("휴대폰의 좁은 화면에서도 오래 헤엄칠 수 있다 (%i)", (seed) => {
     expect(turtleX(phone)).toBeLessThan(phone.width / 4);
-    expect(play(seeded(seed), 30, phone).score).toBe(30);
+    expect(play(seeded(seed), 100, phone).score).toBe(100);
   });
 
   it("이웃한 틈의 높이는 눈에 띄게, 그러나 닿을 수 있을 만큼 달라진다", () => {
-    const centers = newSwim({ ...size, width: 50_000 }, seeded(7)).gates.map(({ center }) => center);
+    const centers = newSwim({ ...size, width: 60_000 }, seeded(7)).gates.map(({ center }) => center);
     const shifts = centers.slice(1).map((center, index) => Math.abs(center - centers[index]));
     expect(shifts.length).toBeGreaterThan(100);
     expect(Math.min(...shifts)).toBeGreaterThanOrEqual(30);
@@ -70,12 +70,22 @@ describe("헤엄치는 거북이", () => {
   it.each([1, 2, 3, 4, 5])("잘하면 언제까지나 지나갈 수 있다 (%i)", (seed) => {
     const swim = play(seeded(seed), 100);
     expect(swim).toMatchObject({ score: 100, isOver: false });
-    expect(speedOf(swim)).toBe(230);
+    expect(speedOf(swim)).toBe(300);
+  });
+
+  it("괄호 50개를 지날 때까지 점점 빨라지고 틈이 좁아진다", () => {
+    const start = stroke(newSwim(size));
+    const speeds = [0, 10, 27, 40, 50].map((score) => speedOf({ ...start, score }));
+    const gaps = [0, 10, 27, 40, 50].map((id) => gapOf(id, size));
+    expect(speeds).toEqual(speeds.toSorted((a, b) => a - b));
+    expect([speeds[0], speeds.at(-1)]).toEqual([165, 300]);
+    expect(gaps).toEqual(gaps.toSorted((a, b) => b - a));
+    expect([gaps[0], gaps.at(-1)]).toEqual([108, 92]);
   });
 
   it("괄호에 부딪히면 끝난다", () => {
     const start = stroke(newSwim(size));
-    const gate = { id: 0, x: turtleX(size), center: size.height / 2 };
+    const gate = { id: 0, x: turtleX(size), center: size.height / 2, gap: 108 };
     expect(step({ ...start, gates: [gate] }, FRAME, size).isOver).toBe(false);
     expect(step({ ...start, gates: [{ ...gate, center: 200 }] }, FRAME, size).isOver).toBe(true);
   });
