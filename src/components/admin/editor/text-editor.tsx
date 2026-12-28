@@ -6,9 +6,10 @@ import { Icon } from "@/components/icons";
 import { useIsMac } from "@/hooks/use-is-mac";
 import type { useTextHistory } from "@/hooks/use-text-history";
 import { continueLine } from "@/lib/admin/continue-line";
-import { indent, moveLines, outdent, removeBold, toggleComment, type Edit } from "@/lib/admin/edit-lines";
+import { moveLines, removeBold, toggleComment, type Edit } from "@/lib/admin/edit-lines";
 import { BOLD, insertSnippet, replaceText, type Range } from "@/lib/admin/insert";
 import { readLines, type LineKind } from "@/lib/admin/lines";
+import { moveIn, moveOut } from "@/lib/admin/list-level";
 import { pasteTable } from "@/lib/admin/paste-table";
 import { readShortcut, type ShortcutId } from "@/lib/admin/shortcuts";
 import { searchAll } from "@/lib/admin/symbols";
@@ -46,8 +47,8 @@ const continueList = applyEdit((source, { from }) => continueLine(source, from))
 /** 본문의 글자를 바꾸는 단축키 */
 const EDITS: Partial<Record<ShortcutId, (field: HTMLTextAreaElement) => void>> = {
   bold: (field) => unbold(field) || insertSnippet(field, BOLD),
-  indent: applyEdit(indent),
-  outdent: applyEdit(outdent),
+  indent: applyEdit(moveIn),
+  outdent: applyEdit(moveOut),
   moveUp: applyEdit((source, selected) => moveLines(source, selected, "up")),
   moveDown: applyEdit((source, selected) => moveLines(source, selected, "down")),
   comment: applyEdit(toggleComment),
