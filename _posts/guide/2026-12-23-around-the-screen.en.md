@@ -20,7 +20,7 @@ This is what your visitors see. They can read it as a blog even if they have nev
 
 ## On a phone
 
-Use the menu at the bottom to move around. While you read a post, it also shows **Outline**. The menu at the top left opens the post explorer.
+The bottom menu has **Explorer**, **Search**, **Categories**, **Tags** and **Archives**. **Home** is at the top left, and the profile and gear are at the top right. While you read a post, the **Outline** is there too. When a panel is open, going back closes only the panel.
 
 ## Terminal
 

@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FileTab, TabBar } from "@/components/editor/tab-bar";
-import { TopBar } from "@/components/editor/top-bar";
 import { Icon } from "@/components/icons";
 import { CommandLine } from "@/components/terminal/command-line";
 import { BottomPanel } from "@/components/ui/bottom-panel";
@@ -14,6 +13,7 @@ import { t } from "@/lib/i18n";
 import { clashKeys } from "@/lib/update/plan";
 import { cn } from "@/lib/utils";
 import type { Account } from "../account-menu";
+import { AdminBar } from "../admin-bar";
 import { AdminShell } from "../admin-shell";
 import { ProgressPanel, ProgressRow } from "../changes/progress-panel";
 import { PublishStepList, type Status } from "../changes/step-list";
@@ -73,9 +73,9 @@ export function UpdateScreen({ updater, account, changeCount, postCount }: Updat
         </>
       }
     >
-      <TopBar as="h1" title={t("업데이트")}>
+      <AdminBar account={account} as="h1" title={t("업데이트")}>
         <DemoBar />
-      </TopBar>
+      </AdminBar>
       <main className="flex flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status lg:left-12 lg:flex-row lg:p-0">
         <div className="max-lg:contents lg:w-sidebar lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-shell lg:pb-3.5">
           <div className="hidden h-9 items-center px-3.5 text-[13px] text-text-dim lg:flex">{t("업데이트")}</div>

@@ -72,7 +72,7 @@ Deleted posts and earlier versions stay in the commit history on GitHub. **Commi
 
 ## Change About and blog settings
 
-In **About** in the left menu, edit your name, links and the text of the About page. In **Blog settings**, change the title, share image and favicon, and turn languages, comments, view counts and ads on or off. On a phone, both are under **Settings** at the bottom.
+In **About** in the left menu, edit your name, links and the text of the About page. In **Blog settings**, change the title, share image and favicon, and turn languages, comments, view counts and ads on or off. On a phone, both are in the bottom menu.
 
 They also appear in **Changes**, and the blog changes only after you press **Apply**. After you apply blog settings, press **Revert** under **Published** to go back to the previous settings. Posts you uploaded since then stay.
 
