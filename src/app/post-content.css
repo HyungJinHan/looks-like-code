@@ -639,6 +639,11 @@
     background: var(--selected);
   }
 
+  /* 번호와 돌아가는 화살표는 짧아서 밑줄이 지저분해 보인다 */
+  :is(a.footnote, a.reversefootnote):not(:has(img)) {
+    text-decoration: none;
+  }
+
   .footnote[data-peeked] {
     border-radius: 3px;
     background: var(--selected);
