@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { FileTab, TabBar } from "@/components/editor/tab-bar";
 import { BackLink, TOP_TEXT, TopBar } from "@/components/editor/top-bar";
 import { useIsDesktop } from "@/hooks/use-media";
-import { useVisibleArea } from "@/hooks/use-visible-area";
+import { useBlurWithKeyboard, useVisibleArea } from "@/hooks/use-visible-area";
 import { changesPath, LIST_PATH } from "@/lib/admin/route";
 import { cn } from "@/lib/utils";
 import type { Account } from "../account-menu";
@@ -42,8 +42,10 @@ type EditorFrameProps = {
 /** 글과 정보 화면을 쓰는 화면의 틀. 휴대폰에서 글은 화면 전체를 쓰고, 정보는 쓰기 시작할 때까지 아래 메뉴를 둔다 (globals.css) */
 export function EditorFrame({ id, account, screen, changeCount, title, icon, badge, body, failureTitle, failure, onRetry, isChanged, hasFailed, children }: EditorFrameProps) {
   const { t } = useTranslation();
-  const area = useVisibleArea(!useIsDesktop());
+  const isPhone = !useIsDesktop();
+  const area = useVisibleArea(isPhone);
   const isAbout = screen === "about";
+  useBlurWithKeyboard(isPhone && isAbout);
   const toChanges = (label: string) =>
     isChanged && (
       <a href={changesPath(id)} className={cn(TOP_TEXT, !isAbout && "px-3.5")}>
