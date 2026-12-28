@@ -13,6 +13,7 @@ import { AdminBar } from "../admin-bar";
 import { AdminShell } from "../admin-shell";
 import { ChangedDot } from "../changed-dot";
 import { DemoBar } from "../demo-badge";
+import { ListTab } from "../list-tab";
 import { MobileNav } from "../mobile-nav";
 import { UploadLink } from "../upload-link";
 import { blockFileDrop } from "./file-drop";
@@ -93,6 +94,7 @@ export function EditorFrame({ id, account, screen, changeCount, title, icon, bad
           )}
           {/* 오른쪽 절반에는 Writer 의 탭이 놓인다 */}
           <TabBar className={cn(isReady && "w-1/2 border-r")}>
+            <ListTab />
             <FileTab as="h1" icon={icon} title={title}>
               {badge}
               {isChanged && <ChangedDot />}

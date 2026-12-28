@@ -24,6 +24,7 @@ import { AdminShell } from "../admin-shell";
 import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
+import { ListTab } from "../list-tab";
 import { MobileNav } from "../mobile-nav";
 import { TemplateSection } from "../update/template-section";
 import { ChangeList } from "./change-list";
@@ -124,11 +125,10 @@ export function ChangesScreen({ id, changes, posts, token, account, publisher, u
           <CommitHistory commits={commits} className={cn(change && "max-lg:hidden")} />
         </div>
         <div className="lg:flex lg:min-w-0 lg:flex-1 lg:flex-col">
-          {change && (
-            <TabBar>
-              <FileTab icon={<Icon name={change.kind === "blog" ? "sliders" : "branch"} size={14} />} title={change.title} />
-            </TabBar>
-          )}
+          <TabBar>
+            <ListTab />
+            {change && <FileTab icon={<Icon name={change.kind === "blog" ? "sliders" : "branch"} size={14} />} title={change.title} />}
+          </TabBar>
           {change && !checked && !failure && <div aria-hidden="true" className="progress" />}
           <section aria-label={t("달라진 부분")} className="flex min-h-0 flex-1 flex-col py-3.5 lg:overflow-y-auto">
             {!change ? (

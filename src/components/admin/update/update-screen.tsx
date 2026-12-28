@@ -20,6 +20,7 @@ import { PublishStepList, type Status } from "../changes/step-list";
 import { ConfirmDialog, type Confirm } from "../confirm-dialog";
 import { AccountStatus, DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
+import { ListTab } from "../list-tab";
 import { MobileNav } from "../mobile-nav";
 import { useRevertQuestion } from "./template-section";
 import { fileName, UpdateFiles } from "./update-files";
@@ -116,11 +117,10 @@ export function UpdateScreen({ updater, account, changeCount, postCount }: Updat
           )}
         </div>
         <div className={cn("lg:flex lg:min-w-0 lg:flex-1 lg:flex-col", isChoosing ? "order-1" : "order-4")}>
-          {file && (
-            <TabBar>
-              <FileTab icon={<Icon name="branch" size={14} />} title={fileName(file.path)} hint={file.path} />
-            </TabBar>
-          )}
+          <TabBar>
+            <ListTab />
+            {file && <FileTab icon={<Icon name="branch" size={14} />} title={fileName(file.path)} hint={file.path} />}
+          </TabBar>
           {isLoading && <div aria-hidden="true" className="progress" />}
           <section
             ref={detail}

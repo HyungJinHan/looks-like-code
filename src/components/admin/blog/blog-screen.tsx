@@ -19,6 +19,7 @@ import { ChangedDot } from "../changed-dot";
 import { DemoBar } from "../demo-badge";
 import { LoadFailed } from "../editor/load-failed";
 import { SavedNotice, savedText } from "../editor/saved-notice";
+import { ListTab } from "../list-tab";
 import { MobileNav } from "../mobile-nav";
 import { UploadLink } from "../upload-link";
 import { BlogSettingsForm } from "./blog-settings-form";
@@ -80,6 +81,7 @@ export function BlogScreen({ sha, draft, token, account, changeCount, postCount,
       </AdminBar>
       <main className="flex min-h-[calc(100dvh-var(--spacing-nav))] flex-col px-safe pb-nav lg:fixed lg:inset-x-0 lg:top-title lg:bottom-status transition-[left] duration-200 lg:left-side lg:min-h-0 lg:p-0">
         <TabBar>
+          <ListTab />
           <FileTab icon={<Icon name="sliders" size={14} />} title={t("블로그 설정")}>
             {changed && <ChangedDot />}
           </FileTab>
