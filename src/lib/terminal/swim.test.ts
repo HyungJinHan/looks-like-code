@@ -56,7 +56,7 @@ describe("헤엄치는 거북이", () => {
 
   it.each([1, 2, 3])("휴대폰의 좁은 화면에서도 오래 헤엄칠 수 있다 (%i)", (seed) => {
     expect(turtleX(phone)).toBeLessThan(phone.width / 4);
-    expect(play(seeded(seed), 100, phone).score).toBe(100);
+    expect(play(seeded(seed), 200, phone).score).toBe(200);
   });
 
   it("이웃한 틈의 높이는 눈에 띄게, 그러나 닿을 수 있을 만큼 달라진다", () => {
@@ -68,19 +68,25 @@ describe("헤엄치는 거북이", () => {
   });
 
   it.each([1, 2, 3, 4, 5])("잘하면 언제까지나 지나갈 수 있다 (%i)", (seed) => {
-    const swim = play(seeded(seed), 100);
-    expect(swim).toMatchObject({ score: 100, isOver: false });
-    expect(speedOf(swim)).toBe(300);
+    const swim = play(seeded(seed), 200);
+    expect(swim).toMatchObject({ score: 200, isOver: false });
   });
 
-  it("괄호 50개를 지날 때까지 점점 빨라지고 틈이 좁아진다", () => {
+  it("언제까지나 빨라지되, 갈수록 천천히 빨라진다", () => {
     const start = stroke(newSwim(size));
-    const speeds = [0, 10, 27, 40, 50].map((score) => speedOf({ ...start, score }));
-    const gaps = [0, 10, 27, 40, 50].map((id) => gapOf(id, size));
-    expect(speeds).toEqual(speeds.toSorted((a, b) => a - b));
-    expect([speeds[0], speeds.at(-1)]).toEqual([165, 300]);
-    expect(gaps).toEqual(gaps.toSorted((a, b) => b - a));
-    expect([gaps[0], gaps.at(-1)]).toEqual([108, 92]);
+    const speeds = [0, 50, 100, 150, 200].map((score) => speedOf({ ...start, score }));
+    const rises = speeds.slice(1).map((speed, index) => speed - speeds[index]);
+    expect(rises.every((rise) => rise > 0)).toBe(true);
+    expect(rises).toEqual(rises.toSorted((a, b) => b - a));
+  });
+
+  it("틈은 괄호마다 너비가 다르고, 갈수록 조금씩 좁아진다", () => {
+    const random = seeded(11);
+    const gaps = (id: number) => Array.from({ length: 200 }, () => gapOf(id, phone, random));
+    const [first, last] = [gaps(0), gaps(100)];
+    expect(Math.max(...first) - Math.min(...first)).toBeGreaterThan(25);
+    expect(Math.min(...last)).toBeGreaterThanOrEqual(78);
+    expect(Math.max(...last)).toBeLessThan(Math.max(...first));
   });
 
   it("괄호에 부딪히면 끝난다", () => {
