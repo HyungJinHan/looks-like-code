@@ -10,7 +10,7 @@ This is what your visitors see. They can read it as a blog even if they have nev
 | Place | What it does |
 | :-- | :-- |
 | Top | Search for categories, tags and posts. Pressing `/` opens it too. The button on the right collapses and expands the left panel |
-| Far left | Post explorer, search, categories, tags and archives. Pressing one only changes the list beside it, so your post stays open. Your profile (About) and settings (the gear) are at the bottom |
+| Far left | Post explorer, search, categories, tags and archives. Pressing one only changes the list beside it, so your post stays open. Press it again to collapse the panel. Your profile (About) and settings (the gear) are at the bottom |
 | Tabs | Home and the pages you have opened. Press one to go back to where you were |
 | Post explorer | Categories appear as folders and posts as files |
 | Outline | The headings of the current post. Press one to go to it |
@@ -20,7 +20,7 @@ This is what your visitors see. They can read it as a blog even if they have nev
 
 ## On a phone
 
-Use the menu at the bottom to move around. While you read a post, it also shows **Outline**. The menu at the top left opens the post explorer.
+The bottom menu has **Explorer**, **Search**, **Categories**, **Tags** and **Archives**. **Home** is at the top left, and the profile and gear are at the top right. While you read a post, the **Outline** is there too. When a panel is open, going back closes only the panel.
 
 ## Terminal
 
