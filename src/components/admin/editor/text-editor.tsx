@@ -6,8 +6,8 @@ import { Icon } from "@/components/icons";
 import { useIsMac } from "@/hooks/use-is-mac";
 import type { useTextHistory } from "@/hooks/use-text-history";
 import { continueLine } from "@/lib/admin/continue-line";
-import { moveLines, removeBold, toggleComment, type Edit } from "@/lib/admin/edit-lines";
-import { BOLD, insertSnippet, replaceText, type Range } from "@/lib/admin/insert";
+import { moveLines, removeBold, toggleComment } from "@/lib/admin/edit-lines";
+import { applyEdit, BOLD, insertSnippet, replaceText, type Range } from "@/lib/admin/insert";
 import { readLines, type LineKind } from "@/lib/admin/lines";
 import { moveIn, moveOut } from "@/lib/admin/list-level";
 import { pasteTable } from "@/lib/admin/paste-table";
@@ -30,11 +30,6 @@ const COLORS: Record<LineKind, string | undefined> = {
   image: "text-link",
 };
 
-const applyEdit = <T extends unknown[]>(edit: (source: string, selected: Range, ...rest: T) => Edit | null) => (field: HTMLTextAreaElement, ...rest: T) => {
-  const result = edit(field.value, { from: field.selectionStart, to: field.selectionEnd }, ...rest);
-  if (result) replaceText(field, result.range, result.text, result.select);
-  return result !== null;
-};
 /** 커서 자리에서 줄 하나만 바꿨다. 붙여 넣거나 되돌린 것은 아니다 */
 const isNewLine = (before: string, { value, selectionStart: caret }: HTMLTextAreaElement) =>
   value[caret - 1] === "\n" && value.length === before.length + 1 && value.slice(0, caret - 1) + value.slice(caret) === before;

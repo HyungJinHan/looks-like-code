@@ -130,3 +130,11 @@ function moveLevel(source: string, selected: Range, direction: "in" | "out"): Ed
 
 export const moveIn = (source: string, selected: Range) => moveLevel(source, selected, "in");
 export const moveOut = (source: string, selected: Range) => moveLevel(source, selected, "out");
+
+/** 목록을 쓰는 중이면 안과 밖으로 옮길 수 있는지. 목록이 아니면 null */
+export function readMoves(source: string, selected: Range) {
+  const row = source.slice(0, selected.from).split("\n").length - 1;
+  const { text, kind } = readLines(source)[row];
+  if (kind === "code" || kind === "fence" || !readItem(text, row)) return null;
+  return { in: moveIn(source, selected) !== null, out: moveOut(source, selected) !== null };
+}

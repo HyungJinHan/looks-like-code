@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { renderKramdown } from "@/lib/markdown/kramdown/render";
 import { continueLine } from "./continue-line";
 import type { Edit } from "./edit-lines";
-import { moveIn, moveOut } from "./list-level";
+import { moveIn, moveOut, readMoves } from "./list-level";
 
 /** | 는 커서나 고른 글자의 양 끝 */
 function run(marked: string, edit: typeof moveIn) {
@@ -86,4 +86,14 @@ test("Tab 과 Enter 로 쓴 목록은 미리보기에서도 단계로 나뉜다"
   expect(flat).toBe("<ol><li>가<ol><li>나<ol><li>다</li><li>라</li></ol></li><li>마</li></ol></li><li>바</li></ol>");
   const tenth = renderKramdown(tab("9. 가\n10. 나\n11. 다|").replace("|", "")).replace(/\n/g, "");
   expect(tenth).toBe("<ol><li>가</li><li>나<ol><li>다</li></ol></li></ol>");
+});
+
+test("목록을 쓰는 동안에만 옮길 수 있는지 알려 준다", () => {
+  const at = (marked: string) => readMoves(marked.replace("|", ""), { from: marked.indexOf("|"), to: marked.indexOf("|") });
+  expect(at("1. 가|\n2. 나")).toEqual({ in: false, out: false });
+  expect(at("1. 가\n2. |")).toEqual({ in: true, out: false });
+  expect(at("1. 가\n    1. 나|")).toEqual({ in: false, out: true });
+  expect(at("- 가\n- [ ] 나|")).toEqual({ in: true, out: false });
+  expect(at("글|\n1. 가")).toBeNull();
+  expect(at("```\n1. 가|\n```")).toBeNull();
 });
