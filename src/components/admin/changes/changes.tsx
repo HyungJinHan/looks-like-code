@@ -78,8 +78,7 @@ export function Changes({ screen, id, sha, changes, posts, token, account, publi
   const targets = picked.length || !change ? picked : [change];
   const { checked, results, failure, retry } = usePlan({ change, targets, posts, token, refresh, onExpire, isReviewing: screen === "changes" });
   // 올리거나 업데이트해서 커밋이 늘면 다시 읽는다
-  const read = useCommits(token, `${uploads.filter(({ step }) => step !== "save").length} ${updater.progress?.sha} ${updater.isRunning}`);
-  const commits = read && withMade(read, updater.made);
+  const commits = useCommits(token, `${uploads.filter(({ step }) => step !== "save").length} ${updater.progress?.sha} ${updater.isRunning}`);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const undo = (target: Change) => {
     const question = toUndo(target);
@@ -139,8 +138,8 @@ export function Changes({ screen, id, sha, changes, posts, token, account, publi
   /** 다 올려서 남은 것이 없으면 방금 올린 커밋을 보인다. 휴대폰은 목록이 이어진다 */
   const uploaded = isWide && screen === "changes" && !change ? latest?.sha : undefined;
   const opened = sha ?? uploaded;
-  const commit = opened ? { sha: opened, known: (commits ?? updater.made).find((item) => item.sha === opened), posts, token, onExpire } : undefined;
-  const history = <CommitHistory commits={commits} current={opened} running={updater.isRunning ? updater.progress?.sha : undefined} />;
+  const commit = opened ? { sha: opened, known: withMade(commits ?? [], updater.made).find((item) => item.sha === opened), posts, token, onExpire } : undefined;
+  const history = <CommitHistory commits={commits} made={updater.made} current={opened} running={updater.isRunning ? updater.progress?.sha : undefined} />;
 
   return (
     <>
