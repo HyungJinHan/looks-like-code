@@ -22,10 +22,10 @@ export function toTime(iso: string) {
   return `${pad(date.getMonth() + 1)}.${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-type CommitHistoryProps = { /** 아직 읽는 중이면 없고, 읽지 못했으면 null */ commits?: Commit[] | null; /** 열어 둔 커밋 */ current?: string; className?: string };
+type CommitHistoryProps = { /** 아직 읽는 중이면 없고, 읽지 못했으면 null */ commits?: Commit[] | null; /** 열어 둔 커밋 */ current?: string; /** 아직 블로그에 반영하고 있는 커밋 */ running?: string; className?: string };
 
 /** 블로그 저장소의 최근 커밋. 누르면 거기에서 바뀐 내용을 연다 */
-export function CommitHistory({ commits, current, className }: CommitHistoryProps) {
+export function CommitHistory({ commits, current, running, className }: CommitHistoryProps) {
   const { t } = useTranslation();
   const notice = commits === undefined ? t("커밋 기록을 불러오는 중입니다.") : !commits ? t("커밋 기록을 불러오지 못했습니다. GitHub에서는 볼 수 있습니다.") : !commits.length && t("아직 커밋이 없습니다.");
   return (
@@ -40,9 +40,13 @@ export function CommitHistory({ commits, current, className }: CommitHistoryProp
               <a href={commitPath(sha)} title={title} aria-current={isCurrent ? "true" : undefined} className={cn(ROW, isCurrent ? "bg-selected text-text-strong" : LINK)}>
                 <Dot first={index === 0} last={index === commits.length - 1} />
                 <span className="min-w-0 flex-1 truncate">{title}</span>
-                <time dateTime={committer.date} className="shrink-0 text-[13px] text-text-dim tabular-nums lg:text-xs">
-                  {toTime(committer.date)}
-                </time>
+                {sha === running ? (
+                  <span className="shrink-0 text-[13px] text-link lg:text-xs">{t("반영 중")}</span>
+                ) : (
+                  <time dateTime={committer.date} className="shrink-0 text-[13px] text-text-dim tabular-nums lg:text-xs">
+                    {toTime(committer.date)}
+                  </time>
+                )}
               </a>
             </li>
           );

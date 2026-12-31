@@ -1567,5 +1567,9 @@
   "제각각인 틈": "Gaps of every size",
   "괄호마다 틈의 너비가 달라요. 어디는 넉넉하고 어디는 빠듯하니 방심은 금물이에요. 최고 기록은 그대로 두었으니 새 거북이로 넘어 보세요": "Every pair of brackets now leaves a different gap. Some are roomy and some are tight, so stay sharp. Your best score is still there, so try to beat it with the new tortoise",
   "거북이의 체력": "Tortoise stamina",
-  "멀리 가면 지쳐서 더 빨라지지 않던 문제를 고쳤어요. 이제 갈수록 빨라지고, 지칠 줄을 몰라요": "The tortoise used to run out of steam on long swims and stop getting faster. Now it speeds up the further it goes and never gets tired"
+  "멀리 가면 지쳐서 더 빨라지지 않던 문제를 고쳤어요. 이제 갈수록 빨라지고, 지칠 줄을 몰라요": "The tortoise used to run out of steam on long swims and stop getting faster. Now it speeds up the further it goes and never gets tired",
+  "반영 중": "Going live",
+  "업데이트하는 중": "Updating",
+  "되돌리는 중": "Reverting",
+  "되돌리는 내용 보기": "View revert"
 }
