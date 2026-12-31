@@ -29,6 +29,20 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.22.0",
+    date: "2026-12-31",
+    title: "내 글, 얼마나 보였을까",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "검색 실적", text: "글 정보의 주소 아래에서 그 글이 구글에 얼마나 보이고 눌렸는지 바로 열어 볼 수 있어요. 네이버 서치어드바이저로도 바로 갈 수 있어요" },
+          { title: "블로그 설정", text: "구글과 네이버 검색 확인 칸 아래에서 블로그 전체의 검색 실적으로 바로 갈 수 있어요" },
+        ],
+      },
+    ],
+  },
+  {
     version: "1.21.1",
     date: "2026-12-31",
     title: "길을 잃어도 반듯하게",
