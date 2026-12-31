@@ -7,7 +7,7 @@ A Next.js blog template that looks like VS Code. Write posts in Markdown and pub
 ![looks-like-code, a blog template that looks like a code editor](assets/img/share.png)
 
 - An editor-style layout with an explorer, tabs, a status bar and a terminal, on desktop and mobile
-- Four color themes (One, GitHub, Dracula, Catppuccin), each in light and dark
+- Eight color themes (One, GitHub, Dracula, Catppuccin, Solarized, Tokyo Night, Gruvbox, Everforest), each in light and dark
 - Search, categories, tags, RSS, a sitemap and link previews
 - Code highlighting, math and Mermaid diagrams
 - An interface in Korean, English and Japanese, and posts you can translate
@@ -88,7 +88,7 @@ The code is [MIT](LICENSE) licensed. Parts taken from other projects are listed 
 코드 편집기를 닮은 Next.js 블로그 템플릿입니다. 글은 마크다운으로 쓰고 GitHub Pages에 무료로 올립니다.
 
 - 탐색기, 탭, 상태 표시줄, 터미널이 있는 화면. PC와 휴대폰
-- 색 테마 네 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
+- 색 테마 여덟 가지, 밝은 화면과 어두운 화면. 추천은 One Dark이고, 근거는 개발자 본인의 취향입니다
 - 검색, 카테고리, 태그, RSS, 사이트맵, 공유 미리보기
 - 코드 강조, 수식, Mermaid 그래프
 - 한 번 연동하면 브라우저와 휴대폰에서 글을 쓰고, 설정을 바꾸고, 새 버전을 버튼으로 받는 글 관리 (선택 사항)
