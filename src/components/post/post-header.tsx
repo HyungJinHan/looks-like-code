@@ -67,7 +67,7 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
       </div>
       {post.image && (
         <div {...part("image")}>
-          <picture>
+          <picture className="on-white mx-auto block w-fit max-w-full rounded-md">
             {still && <source media="(prefers-reduced-motion: reduce)" srcSet={still} />}
             <img
               src={withBase(post.image.path)}
@@ -76,7 +76,7 @@ export function PostHeader({ post, minutes, isExample }: PostHeaderProps) {
               {...getImageSources(post.image.path)}
               fetchPriority={isExample ? undefined : "high"}
               loading={isExample ? "lazy" : undefined}
-              className="mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-md bg-white lg:max-h-[340px]"
+              className="h-auto max-h-[200px] w-auto max-w-full lg:max-h-[340px]"
             />
           </picture>
         </div>
