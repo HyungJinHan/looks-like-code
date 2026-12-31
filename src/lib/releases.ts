@@ -29,6 +29,21 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.21.1",
+    date: "2026-12-31",
+    title: "길을 잃어도 반듯하게",
+    sections: [
+      {
+        kind: "fix",
+        items: [
+          { title: "404와 오류 화면", text: "글자가 위로 붙고 아래가 텅 비어 보이던 문제를 고쳤어요. 404에서 터미널을 열면 두 개로 보이던 문제도 함께요" },
+          { title: "톱니 메뉴", text: "창 높이가 낮으면 맨 아래가 잘리던 문제를 고쳤어요" },
+          { title: "대표 이미지", text: "그림이 뜨기 전에 흰 상자가 먼저 보이던 문제, 글 정보에서 그림 양옆이 하얗게 남던 문제를 고쳤어요" },
+        ],
+      },
+    ],
+  },
+  {
     version: "1.21.0",
     date: "2026-12-31",
     title: "오늘은 무슨 색으로 쓸까요",
