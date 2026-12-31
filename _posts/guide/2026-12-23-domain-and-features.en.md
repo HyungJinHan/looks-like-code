@@ -98,4 +98,4 @@ The sitemap (`/sitemap.xml`) and RSS (`/rss.xml`) are made for you. All you have
 - **Google**: Register the address in [Search Console](https://search.google.com/search-console){: target="_blank" }. Paste the **HTML tag** line as it is into **Google search verification** in **Blog settings** and apply it. Once verified, submit the sitemap address.
 - **Naver**, a Korean search engine: Register the address in [Search Advisor](https://searchadvisor.naver.com){: target="_blank" }. Paste the **HTML tag** line as it is into **Naver search verification** in **Blog settings** and apply it. Once verified, submit the sitemap and RSS addresses.
 
-It takes from a few days to a few weeks to appear in search.
+It takes from a few days to a few weeks to appear in search. To see how often a post is shown and clicked, open **Search stats** in **Post info** in the post manager.
