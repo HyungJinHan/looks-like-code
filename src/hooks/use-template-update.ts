@@ -10,6 +10,7 @@ import { RequestError, TokenRejectedError } from "@/lib/admin/github";
 import { ConflictError } from "@/lib/admin/plan";
 import { changesPath, readRoute } from "@/lib/admin/route";
 import { t } from "@/lib/i18n";
+import { holdRenewal } from "@/lib/renew";
 import { compareVersions, particleOf } from "@/lib/template/versions";
 import type { Pick } from "@/lib/update/merge";
 import type { MadeCommit } from "@/lib/update/made";
@@ -219,11 +220,13 @@ export function useTemplateUpdate({ isOpen, isStatusOpen, sample, installed, tok
       const version = { version: to, particle: particleOf(to, "로") };
       const title = kind === "update" ? t("chore: 템플릿 {{version}}{{particle}} 업데이트", version) : t("chore: 템플릿 {{version}}{{particle}} 되돌리기", version);
       const message = kind === "update" ? markUpdate(title, from, to) : title;
-      const commit = await remote.current!.commit(message, async (now) => {
-        const shas = new Map(now.map(({ path, sha }) => [path, sha]));
-        if (files.some(({ path, mine }) => shas.get(path) !== mine)) throw new ConflictError();
-        return resolved.flatMap(({ path, content }) => (content === undefined ? [] : [{ path, content }]));
-      });
+      const commit = await holdRenewal(() =>
+        remote.current!.commit(message, async (now) => {
+          const shas = new Map(now.map(({ path, sha }) => [path, sha]));
+          if (files.some(({ path, mine }) => shas.get(path) !== mine)) throw new ConflictError();
+          return resolved.flatMap(({ path, content }) => (content === undefined ? [] : [{ path, content }]));
+        }),
+      );
       setMade((before) => [{ sha: commit, commit: { message, committer: { date: new Date().toISOString() } }, parents: [], files: remote.current!.changes?.(commit) }, ...before]);
       await follow(commit, first, signal);
     } catch (error) {
