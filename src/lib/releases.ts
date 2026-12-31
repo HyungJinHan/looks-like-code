@@ -29,6 +29,25 @@ export const SECTION_TITLE: Record<SectionKind, string> = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.21.0",
+    date: "2026-12-31",
+    title: "오늘은 무슨 색으로 쓸까요",
+    sections: [
+      {
+        kind: "new",
+        items: [
+          { title: "새 색 테마 넷", text: "짙은 청록의 Solarized, 도쿄의 밤을 닮은 Tokyo Night, 따뜻한 갈색의 Gruvbox, 숲을 닮은 Everforest가 들어왔어요. 모두 밝은 화면도 있어요" },
+        ],
+      },
+      {
+        kind: "ui",
+        items: [
+          { title: "보고 고르는 테마", text: "테마마다 제 색을 입고 있어서, 눌러 보지 않아도 어떤 색인지 보여요. 휴대폰에서도 여덟 가지가 한눈에 들어와요" },
+        ],
+      },
+    ],
+  },
+  {
     version: "1.20.0",
     date: "2026-12-31",
     title: "열었으면 닫을 수도 있어야죠",

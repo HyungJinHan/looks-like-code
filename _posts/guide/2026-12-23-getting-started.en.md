@@ -63,7 +63,7 @@ To write and upload posts in your browser, [connect the post manager]({{site.url
 
 ## Choose a color theme
 
-Use the gear at the bottom left to choose from four color themes, light or dark. On a phone, it is at the top right. Your choice is saved only in that browser.
+Use the gear at the bottom left to choose from eight color themes, light or dark. On a phone, it is at the top right. Your choice is saved only in that browser.
 
 > The theme we recommend most is **One Dark**. We looked for objective reasons and found none beyond the developer's own taste. Choose **One** and **Dark**.
 {: .prompt-tip }

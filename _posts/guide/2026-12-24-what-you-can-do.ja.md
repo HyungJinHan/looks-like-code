@@ -49,9 +49,9 @@ looks-like-code はコードのように見えますが、文章を書くため�
 
 ## コードエディターのような画面
 
-カラーテーマが 4 つあり、それぞれに明るい画面と暗い画面があります。訪問者が歯車から選びます。
+カラーテーマが 8 つあり、それぞれに明るい画面と暗い画面があります。訪問者が歯車から選びます。
 
-![One、GitHub、Dracula、Catppuccin テーマで見たホーム画面](/assets/img/posts/what-you-can-do/themes-ja.png)
+![One、GitHub、Dracula、Catppuccin、Solarized、Gruvbox、Tokyo Night、Everforest テーマで見たホーム画面](/assets/img/posts/what-you-can-do/themes-ja.png)
 
 - 記事エクスプローラー、タブ、検索、目次。スマートフォンでは下のメニュー
 - コマンドを打てるターミナルと、小さなゲームが 2 つ

@@ -49,9 +49,9 @@ Once connected, the post manager tells you when a new version is out. Press **Up
 
 ## A screen that looks like a code editor
 
-There are four color themes, each in light and dark, and your visitors pick one from the gear.
+There are eight color themes, each in light and dark, and your visitors pick one from the gear.
 
-![The home page in the One, GitHub, Dracula and Catppuccin themes](/assets/img/posts/what-you-can-do/themes-en.png)
+![The home page in the One, GitHub, Dracula, Catppuccin, Solarized, Gruvbox, Tokyo Night and Everforest themes](/assets/img/posts/what-you-can-do/themes-en.png)
 
 - A post explorer, tabs, search and an outline, with a menu at the bottom on phones
 - A terminal you can type commands into, and two small games

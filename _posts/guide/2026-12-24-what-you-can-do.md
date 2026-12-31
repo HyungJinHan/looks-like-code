@@ -57,9 +57,9 @@ GitHub와 처음에 한 번 연동하면 내 블로그에 관리자 화면인 **
 
 ## 코드 편집기를 닮은 화면
 
-색 테마 네 가지에 밝은 화면과 어두운 화면이 있고, 방문자가 톱니에서 직접 고릅니다.
+색 테마 여덟 가지에 밝은 화면과 어두운 화면이 있고, 방문자가 톱니에서 직접 고릅니다.
 
-![One, GitHub, Dracula, Catppuccin 테마로 본 첫 화면](/assets/img/posts/what-you-can-do/themes.png)
+![One, GitHub, Dracula, Catppuccin, Solarized, Gruvbox, Tokyo Night, Everforest 테마로 본 첫 화면](/assets/img/posts/what-you-can-do/themes.png)
 
 - 글 탐색기, 탭, 검색, 목차. 휴대폰에서는 아래쪽 메뉴
 - 명령을 칠 수 있는 터미널과 작은 게임 두 가지
